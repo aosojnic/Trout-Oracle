@@ -81,3 +81,21 @@ The Ontario site is blocked from this session's network, so the Zone 16 check ab
 ## What would raise confidence
 
 Catch logs (date, river, section, water temp, clarity, fish caught) would let the point weights be calibrated instead of set by judgment.
+
+## Float rig tab (reference only, no scoring)
+
+| Item | Source |
+|---|---|
+| Float set 6 to 18 in deeper than the water (builder uses +12 in); shot heavier to lighter; #6 to #8 bait hooks for worms | Ontario OUT of DOORS |
+| Thinner floats for slow water, thicker for fast; slip floats past 12 to 13 ft | Ontario OUT of DOORS, choosing a float |
+| Slip float past 6 ft | Gord Pyzer, Northern Ontario Travel |
+| Holes 5 to 12 ft; B or BB droppers spaced 2 to 4 in; 4 or 5 shot on small rivers, 6 to 8 on large; heavier shot just below the float | Great Lakes Angler, Brian Kelly |
+| Floats 2.8 to 8 g; larger shot near the float, smaller near the swivel | Great Lakes Angler, Roger Hinchcliff |
+| 8 to 10 lb mono mainline, micro swivel, 18 to 30 in fluorocarbon leader | Outdoor Canada (Ontario steelhead) |
+| Shirt-button and stacked shot patterns; float tip level with the surface | Great Lakes Angler, Dan Robson |
+| Bead 1½ to 2 in above the hook | Great Lakes Angler, Jim Bedford; In-Fisherman, Matt Straw |
+| Shot weights: SSG 1.6, AAA 0.8, BB 0.4, No.1 0.3, No.4 0.2, No.6 0.1 g | Angling Times shot chart; Raven BB 0.4 g confirmed on Ontario Fishing Forums |
+| Leader length and strength by visibility; hook size by bead size | Same tables as the Tackle tab |
+| Float size picked for a depth and current (3 g slow, 4 g walking, 6 g fast; -1 g under 4 ft, +1 g from 8 ft, +2 g past 11 ft; kept to 2 to 8 g); dropper count by depth; dropper spacing 4, 3 or 2 in by current; bulk position by current | Judgment within the sourced ranges above |
+
+The steelhead Tackle tab still lists 1/0 and #1 hooks for 4 to 6 in plastic pink worms. Those sizes come from Pacific Northwest guides; no Ontario source for plastic-worm hook size was found.
