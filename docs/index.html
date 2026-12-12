@@ -174,6 +174,7 @@ footer p{max-width:90ch}
 @keyframes hmist{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
 @keyframes hglow{from{opacity:.65;transform:translateY(0)}to{opacity:.9;transform:translateY(-4px)}}
 @media(prefers-reduced-motion:reduce){:root[data-sp=home] .top::before,:root[data-sp=home] .top .fish{animation:none}}
+.pf-x{margin-top:12px}.pf-x summary{cursor:pointer;font-weight:600;font-size:15px;color:var(--ink);padding:6px 0}
 .dst summary{cursor:pointer;color:var(--mute);font-size:14px;margin:2px 0 6px}.dsum{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 0;font-size:15px}
 </style>
 </head>
@@ -898,7 +899,7 @@ function renderProf(){
  const p=PROF[SP];if(!p){profEl.innerHTML='';return}
  const rk=ORDER.indexOf(SP)+1;
  profEl.innerHTML=`<div class="blk prof"><div class="pf-h"><span class="rk">${p.rar}</span><div><h2 style="margin:0">${esc(TR[SP].nm)}</h2><span class="sub">Rarity ${p.rar} / 10 (10 = rarest)</span></div></div>
- <div class="tiles pf-t" style="margin-top:12px"><div class="tile"><small>Where and when</small><b>${esc(p.find)}</b></div><div class="tile"><small>How likely</small><b>${esc(p.odds)}</b></div></div>${seasonHtml()}
+ <details class="pf-x"><summary>Where, when and how likely</summary><div class="tiles pf-t" style="margin-top:10px"><div class="tile"><small>Where and when</small><b>${esc(p.find)}</b></div><div class="tile"><small>How likely</small><b>${esc(p.odds)}</b></div></div></details>${seasonHtml()}
  <p class="note">Sources: ${p.src.map(([a,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a>`).join(' · ')}. Rarity and the how-common adjustment are judgment: no Ontario source counts catches by species for these waters.</p></div>`;
 }
 // dry-run scoring of every species, river and section for the current window
