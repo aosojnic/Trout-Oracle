@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trout Oracle</title>
+<meta name="claude:search" content="Trout Oracle: a river fishing conditions planner for southern Ontario trout streams. Pick a fish (steelhead, lake-run brown, resident brown, brook or resident rainbow trout), a river and a time window to get a fishability score, ranked holding water on a pool diagram, lure and tackle picks, and a map strip of public access spots. Works like a fishing forecast or trout conditions report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: neutral, analytical field assessment.
+IDEA: a fisheries desk conditions report, set like an instrument panel.
+PICTURE: score hero with banded meter; factor bars; pool map with ranked water.
+COLOUR and TYPE: deep river slate band, white panels on cool grey, steel-blue accent, steelhead-stripe rose only for rank markers. Inter throughout, tabular figures.
+LAYOUT: grouped input panels left, sticky report right above 900px; stacked on phone.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#eef1f0,#0c1312);--surf:light-dark(#ffffff,#131c1b);--surf2:light-dark(#f4f6f6,#182423);
+--ink:light-dark(#16211f,#e7eeec);--mute:light-dark(#5b6966,#94a6a2);--rule:light-dark(#dce3e1,#25332f);
+--band:light-dark(#22403b,#14282a);--bandInk:#eef4f2;--bandMute:#b3c9c3;
+--olive:light-dark(#4f6b45,#9fbd8c);--steel:light-dark(#2e5d6b,#8cc2cf);
+--slate:light-dark(#2e5d6b,#8cc2cf);--slateSoft:light-dark(#e4eef0,#1a3236);
+--rose:light-dark(#c4406b,#f08fb0);--roseSoft:light-dark(#fbe7ee,#3a1a26);
+--chrome:linear-gradient(180deg,light-dark(#ffffff,#1b2827) 0%,light-dark(#eef2f2,#152120) 55%,light-dark(#e2e8e8,#111b1a) 100%);
+--stripe:linear-gradient(90deg,#8a3a63 0%,#d4537e 22%,#ec8fae 55%,#f4c9d6 80%,#dfe6e7 100%);
+--pos:light-dark(#2e5d6b,#8cc2cf);--neg:light-dark(#b4533a,#e88d74);
+--red:light-dark(#b3261e,#ff8a80);--redSoft:light-dark(#fbe6e4,#3a1715);--amber:light-dark(#8a6100,#e6bd5c);--amberSoft:light-dark(#fbf1d8,#33290f);
+--good:light-dark(#2f7a4f,#7fd3a1);--goodSoft:light-dark(#e3f2e8,#133023);
+--w1:light-dark(#d9e8ea,#1a3438);--w2:light-dark(#a9c8cd,#295259);--w3:light-dark(#679ea7,#3b737b);--bank:light-dark(#f2f1ea,#172120);
+--sh:light-dark(0 1px 2px rgba(20,40,36,.06),0 0 0 transparent)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+h1,h2,h3{font-weight:650;line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(26px,4.4vw,36px)}h2{font-size:16px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.blk>h2::before{content:"";width:14px;height:4px;border-radius:2px;background:var(--stripe);flex:none}h3{font-size:13px;font-weight:600;color:var(--olive);margin:0 0 12px;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+a{color:var(--slate)}
+.top{position:relative;overflow:hidden;color:var(--bandInk);padding:22px max(4vw,16px) 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='90'%3E%3Cg fill='%23060d0c' fill-opacity='.38'%3E%3Cellipse cx='12' cy='14' rx='3.2' ry='2.4'/%3E%3Cellipse cx='47' cy='8' rx='2.2' ry='1.8'/%3E%3Cellipse cx='78' cy='22' rx='3.6' ry='2.6'/%3E%3Cellipse cx='118' cy='12' rx='2.6' ry='2'/%3E%3Cellipse cx='30' cy='40' rx='2' ry='1.6'/%3E%3Cellipse cx='63' cy='50' rx='3' ry='2.3'/%3E%3Cellipse cx='101' cy='44' rx='2.3' ry='1.8'/%3E%3Cellipse cx='132' cy='60' rx='3.1' ry='2.2'/%3E%3Cellipse cx='16' cy='72' rx='2.6' ry='2'/%3E%3Cellipse cx='86' cy='78' rx='2.1' ry='1.7'/%3E%3Cellipse cx='50' cy='84' rx='1.6' ry='1.3'/%3E%3C/g%3E%3C/svg%3E") 0 0/140px 90px,linear-gradient(170deg,light-dark(#2c4a37,#18291f) 0%,light-dark(#2a4d4c,#152b2c) 45%,light-dark(#2f5c6a,#183540) 100%)}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:var(--stripe)}
+.top .fish{position:absolute;right:max(2vw,8px);top:14px;width:min(46vw,300px);height:auto;opacity:.95;pointer-events:none}
+@media(max-width:600px){.top .fish{opacity:.35;top:8px}}
+.top>*{position:relative}
+.top>*:not(.fish){max-width:1240px;margin-left:auto;margin-right:auto}
+.top .k{font-size:13px;color:var(--bandMute);margin-bottom:6px}
+.tabs{display:flex;gap:4px;margin-top:18px}
+.sptabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.sptabs button{font:inherit;font-size:13px;font-weight:600;min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:var(--bandInk);cursor:pointer}.sptabs button[aria-pressed=true]{background:var(--bandInk);color:#14282a;border-color:var(--bandInk)}.sptabs button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:8px 8px 0 0;color:var(--bandMute);text-decoration:none;font-weight:600;font-size:14px}
+.tabs{margin-bottom:7px}.tabs a[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:inset 0 3px 0 var(--rose)}
+.tabs a:focus-visible,.btn:focus-visible,.best button:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.wrap{display:grid;gap:20px;padding:20px max(4vw,16px) 40px;max-width:1240px;margin:0 auto}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:24px}.rep{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto;padding-right:2px}}
+.grp,.blk,.hero{background:var(--surf);border:1px solid var(--rule);border-radius:12px;padding:18px;box-shadow:var(--sh)}
+.grp+.grp{margin-top:14px}
+.rep>*+*{margin-top:14px}
+.q{margin:0 0 16px}.q:last-child{margin-bottom:0}
+.q>label,.q>.lab{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border:1px solid var(--rule);border-radius:8px;cursor:pointer;font-size:14px;background:var(--surf2);color:var(--ink);transition:background .15s,border-color .15s}
+.seg label:hover{border-color:var(--rose)}
+.seg input:checked+label{border-color:var(--rose);background:var(--rose);color:light-dark(#fff,#2a0f1b);font-weight:600}
+.seg input:focus-visible+label{outline:2px solid var(--slate);outline-offset:2px}
+.tf{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.tf input[type=date]{flex:1 1 100%}.tf input[type=time]{flex:1 1 0}.tf .to{color:var(--mute);font-size:14px}
+select,input[type=number],input[type=date],input[type=time]{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--surf2);color:var(--ink);width:100%}
+select:focus,input:focus{outline:2px solid var(--slate);outline-offset:1px}
+.row{display:flex;gap:8px;align-items:center}.row>input{flex:1}
+.sub{font-size:13px;color:var(--mute);margin-top:6px}
+.auto{font-size:13px;color:var(--mute);border-top:1px solid var(--rule);padding-top:12px;margin-top:4px}
+.jump{display:none}
+@media(max-width:899px){.jump{display:flex;justify-content:center;align-items:center;min-height:48px;border-radius:10px;background:var(--rose);color:light-dark(#fff,#2a0f1b);font-weight:600;text-decoration:none;margin-top:14px}}
+/* hero */
+.hero{padding:20px;position:relative;overflow:hidden;background:var(--chrome)}
+.hero::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--stripe)}
+.hl{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.where strong{display:block;font-size:18px;font-weight:650}.where span{font-size:14px;color:var(--mute)}
+.hs{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 16px;margin:16px 0 12px}
+.hs .n{white-space:nowrap;font-size:clamp(52px,10vw,68px);font-weight:650;line-height:.85;letter-spacing:-.03em}
+.hs .n small{font-size:20px;font-weight:500;color:var(--mute);letter-spacing:0}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:650}
+.r-High{background:var(--goodSoft);color:var(--good)}.r-Moderate{background:var(--amberSoft);color:var(--amber)}.r-Unverified{background:var(--amberSoft);color:var(--amber)}.r-Low,.r-Closed{background:var(--redSoft);color:var(--red)}
+.when{font-size:13px;color:var(--mute);margin-top:6px}
+.meter{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--redSoft) 0 50%,var(--amberSoft) 50% 75%,var(--goodSoft) 75%)}
+.meter i{position:absolute;top:-4px;width:4px;height:18px;border-radius:2px;background:var(--ink);transform:translateX(-2px)}
+.scale{position:relative;height:16px;font-size:11px;color:var(--mute);margin-top:6px}
+.scale span{position:absolute;transform:translateX(-50%);white-space:nowrap}.scale span:first-child{transform:none}.scale span:last-child{transform:translateX(-100%)}
+.regl{font-size:13px;color:var(--mute);margin:12px 0 0;padding-top:12px;border-top:1px solid var(--rule)}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:650;white-space:nowrap}
+.p-open{background:var(--goodSoft);color:var(--good)}.p-closed{background:var(--red);color:#fff}.p-check{background:var(--amberSoft);color:var(--amber)}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-weight:600;color:var(--mute);font-size:12px;text-align:left;padding:0 8px 8px 0;border-bottom:1px solid var(--rule)}
+td{padding:9px 8px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;white-space:nowrap;font-weight:600}
+td.pos{color:var(--pos)}td.neg{color:var(--neg)}td.zero{color:var(--mute);font-weight:500}
+td.f{font-weight:550}td.in{color:var(--mute);font-size:13px}
+td.bar{width:26%;padding-right:0}
+.dv{position:relative;height:8px;margin-top:6px;background:var(--surf2);border-radius:4px}
+.dv::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--rule)}
+.dv i{position:absolute;top:0;bottom:0;border-radius:4px}
+tr.tot td{font-weight:650;border-top:2px solid var(--ink);border-bottom:0;padding-top:10px}
+.fig{position:relative;height:250px;margin:0 0 14px;border-radius:10px;overflow:hidden}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.rk{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--rose);color:#fff;font-size:12px;font-weight:650}
+.rank{list-style:none;margin:0;padding:0}
+.rank li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--rule)}.rank li:first-child{border-top:0;padding-top:0}
+.rank b{display:block;font-weight:600}.rank span.p{font-size:14px;color:var(--mute)}
+.mods{list-style:none;margin:12px 0 0;padding:12px;background:var(--slateSoft);border-radius:8px;font-size:14px}
+.mods li+li{margin-top:6px}.mods li::before{content:"Reach priority · ";color:var(--slate);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:var(--chrome);border:1px solid var(--rule);border-left:3px solid var(--rose);border-radius:8px;padding:10px 12px}.tile small{display:block;font-size:12px;color:var(--mute);margin-bottom:2px}.tile b{font-weight:600;font-size:15px}
+.seq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0;padding:0;list-style:none;counter-reset:s}
+.seq li{counter-increment:s;background:var(--surf2);border:1px solid var(--rule);border-radius:999px;padding:5px 12px;font-size:14px}
+.seq li::before{content:counter(s);display:inline-grid;place-items:center;width:18px;height:18px;margin-right:6px;border-radius:50%;background:var(--slate);color:var(--surf);font-size:11px;font-weight:650}
+.notes{margin:0;padding-left:18px;font-size:14px}.notes li+li{margin-top:6px}
+.note{font-size:12px;color:var(--mute);margin:10px 0 0}
+/* spots tab */
+.spots{padding:20px max(4vw,16px) 40px;max-width:1240px;margin:0 auto}
+.spots>.blk+.sg,.sg+.blk{margin-top:14px}
+.sg{display:grid;gap:14px}
+@media(min-width:900px){.sg{grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:24px}.stripw{position:sticky;top:12px;align-self:start}}
+.stripw{background:var(--surf);border:1px solid var(--rule);border-radius:12px;padding:18px}
+.fig.strip{height:540px;margin:0 0 8px}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)}
+.lg i{display:inline-block;width:18px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.card{background:var(--surf);border:1px solid var(--rule);border-radius:12px;padding:18px;scroll-margin-top:12px}
+.card+.card{margin-top:14px}
+.card h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px;font-size:16px;line-height:1.3;color:var(--ink);font-weight:650}
+.kv{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px;margin:0;font-size:14px}
+.kv dt{color:var(--mute)}.kv dd{margin:0}.kv a{overflow-wrap:anywhere}
+.fit{display:inline-flex;gap:3px;vertical-align:middle;margin-right:8px}.fit i{width:12px;height:12px;border-radius:3px;background:var(--rule)}.fit i.on{background:var(--slate)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--rule);border-radius:8px;background:var(--surf2);color:var(--ink);font:inherit;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--slate)}
+.best{list-style:none;margin:0;padding:0}
+.best button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;width:100%;min-height:44px;text-align:left;font:inherit;color:var(--ink);background:none;border:0;border-top:1px solid var(--rule);padding:12px 0;cursor:pointer}
+.best li:first-child button{border-top:0}
+.best .m{color:var(--mute);font-size:14px}
+@media(max-width:600px){.kv{grid-template-columns:6.5em minmax(0,1fr)}td.bar{width:22%}.grp,.blk,.hero,.card,.stripw{padding:14px}}
+footer{padding:0 max(4vw,16px) 40px;max-width:1240px;margin:0 auto;font-size:12px;color:var(--mute)}
+footer p{max-width:90ch}
+:root[data-sp=lb]{--rose:light-dark(#9a5a22,#e3aa6c);--roseSoft:light-dark(#f6ebdc,#33240f);--stripe:linear-gradient(90deg,#4a3a28 0%,#8a5a2a 22%,#c9a06a 50%,#e6dccb 78%,#dfe4e6 100%)}
+:root[data-sp=lb] .top{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='90'%3E%3Cg fill='%23060d0c' fill-opacity='.38'%3E%3Cellipse cx='12' cy='14' rx='3.2' ry='2.4'/%3E%3Cellipse cx='47' cy='8' rx='2.2' ry='1.8'/%3E%3Cellipse cx='78' cy='22' rx='3.6' ry='2.6'/%3E%3Cellipse cx='118' cy='12' rx='2.6' ry='2'/%3E%3Cellipse cx='30' cy='40' rx='2' ry='1.6'/%3E%3Cellipse cx='63' cy='50' rx='3' ry='2.3'/%3E%3Cellipse cx='101' cy='44' rx='2.3' ry='1.8'/%3E%3Cellipse cx='132' cy='60' rx='3.1' ry='2.2'/%3E%3Cellipse cx='16' cy='72' rx='2.6' ry='2'/%3E%3Cellipse cx='86' cy='78' rx='2.1' ry='1.7'/%3E%3Cellipse cx='50' cy='84' rx='1.6' ry='1.3'/%3E%3C/g%3E%3C/svg%3E") 0 0/140px 90px,linear-gradient(170deg,light-dark(#2c3436,#161b1c) 0%,light-dark(#3a3328,#1f1a12) 45%,light-dark(#4c3c28,#2a2015) 100%)}
+:root[data-sp=rb]{--rose:light-dark(#b4441c,#f2946e);--roseSoft:light-dark(#fbeadf,#3a1c12);--stripe:linear-gradient(90deg,#4a3518 0%,#8a5a1e 22%,#c8962e 48%,#e8c766 74%,#f3e3b0 100%)}
+:root[data-sp=rb] .top{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='90'%3E%3Cg fill='%23060d0c' fill-opacity='.38'%3E%3Cellipse cx='12' cy='14' rx='3.2' ry='2.4'/%3E%3Cellipse cx='47' cy='8' rx='2.2' ry='1.8'/%3E%3Cellipse cx='78' cy='22' rx='3.6' ry='2.6'/%3E%3Cellipse cx='118' cy='12' rx='2.6' ry='2'/%3E%3Cellipse cx='30' cy='40' rx='2' ry='1.6'/%3E%3Cellipse cx='63' cy='50' rx='3' ry='2.3'/%3E%3Cellipse cx='101' cy='44' rx='2.3' ry='1.8'/%3E%3Cellipse cx='132' cy='60' rx='3.1' ry='2.2'/%3E%3Cellipse cx='16' cy='72' rx='2.6' ry='2'/%3E%3Cellipse cx='86' cy='78' rx='2.1' ry='1.7'/%3E%3Cellipse cx='50' cy='84' rx='1.6' ry='1.3'/%3E%3C/g%3E%3C/svg%3E") 0 0/140px 90px,linear-gradient(170deg,light-dark(#3a3218,#1c180b) 0%,light-dark(#54421e,#2a2010) 45%,light-dark(#6a4a1c,#33240e) 100%)}
+:root[data-sp=bk]{--rose:light-dark(#cc4f1c,#ff9a6a);--roseSoft:light-dark(#fdeadf,#3a1b0f);--stripe:linear-gradient(90deg,#1f3a2a 0%,#3d5c3a 25%,#e07a2e 55%,#c8381f 80%,#ffffff 100%)}
+:root[data-sp=bk] .top{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='90'%3E%3Cg fill='%23060d0c' fill-opacity='.38'%3E%3Cellipse cx='12' cy='14' rx='3.2' ry='2.4'/%3E%3Cellipse cx='47' cy='8' rx='2.2' ry='1.8'/%3E%3Cellipse cx='78' cy='22' rx='3.6' ry='2.6'/%3E%3Cellipse cx='118' cy='12' rx='2.6' ry='2'/%3E%3Cellipse cx='30' cy='40' rx='2' ry='1.6'/%3E%3Cellipse cx='63' cy='50' rx='3' ry='2.3'/%3E%3Cellipse cx='101' cy='44' rx='2.3' ry='1.8'/%3E%3Cellipse cx='132' cy='60' rx='3.1' ry='2.2'/%3E%3Cellipse cx='16' cy='72' rx='2.6' ry='2'/%3E%3Cellipse cx='86' cy='78' rx='2.1' ry='1.7'/%3E%3Cellipse cx='50' cy='84' rx='1.6' ry='1.3'/%3E%3C/g%3E%3C/svg%3E") 0 0/140px 90px,linear-gradient(170deg,light-dark(#142a1f,#0a1610) 0%,light-dark(#1f3a2a,#10201a) 45%,light-dark(#2b4a2c,#16281a) 100%)}
+:root[data-sp=rr]{--rose:light-dark(#cf2f52,#ff8fa3);--roseSoft:light-dark(#fde6ec,#3a1420);--stripe:linear-gradient(90deg,#4f6b2a 0%,#8aa04a 22%,#e05a6e 50%,#f28aa0 74%,#f6e7c8 100%)}
+:root[data-sp=rr] .top{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='90'%3E%3Cg fill='%23060d0c' fill-opacity='.38'%3E%3Cellipse cx='12' cy='14' rx='3.2' ry='2.4'/%3E%3Cellipse cx='47' cy='8' rx='2.2' ry='1.8'/%3E%3Cellipse cx='78' cy='22' rx='3.6' ry='2.6'/%3E%3Cellipse cx='118' cy='12' rx='2.6' ry='2'/%3E%3Cellipse cx='30' cy='40' rx='2' ry='1.6'/%3E%3Cellipse cx='63' cy='50' rx='3' ry='2.3'/%3E%3Cellipse cx='101' cy='44' rx='2.3' ry='1.8'/%3E%3Cellipse cx='132' cy='60' rx='3.1' ry='2.2'/%3E%3Cellipse cx='16' cy='72' rx='2.6' ry='2'/%3E%3Cellipse cx='86' cy='78' rx='2.1' ry='1.7'/%3E%3Cellipse cx='50' cy='84' rx='1.6' ry='1.3'/%3E%3C/g%3E%3C/svg%3E") 0 0/140px 90px,linear-gradient(170deg,light-dark(#26361c,#121a0d) 0%,light-dark(#344a22,#1a2510) 45%,light-dark(#46582a,#222c13) 100%)}
+.tabs{overflow-x:auto;scrollbar-width:none}.tabs a{white-space:nowrap;flex:none}
+.profw{padding:20px max(4vw,16px) 0;max-width:1240px;margin:0 auto}.prof .pf-h{display:flex;gap:12px;align-items:center}.prof .pf-d{margin:12px 0}.pf-t{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.pf-t b{font-weight:500;font-size:14px}
+.hubb{display:grid;gap:4px 18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.spsep{width:1px;align-self:stretch;background:rgba(255,255,255,.35);margin:0 4px}.hubbtn{border-style:dashed!important}
+.wrap.solo{grid-template-columns:minmax(0,1fr)!important}.wrap.solo .rep{position:static;max-height:none;overflow:visible}
+.hubnav{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 16px;align-items:center}.hb-ref{margin-left:auto;display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}.hb-ref button{min-height:40px;padding:6px 16px;border-radius:8px;background:var(--bandInk);color:#14282a;font:inherit;font-weight:650;font-size:14px;border:1px solid rgba(255,255,255,.25);cursor:pointer}.hb-ref button:disabled{opacity:.6;cursor:default}.hb-ref button:focus-visible{outline:2px solid var(--bandInk);outline-offset:2px}#refStat{font-size:13px;color:var(--bandInk);opacity:.9}.hubnav a{display:inline-flex;align-items:center;min-height:40px;padding:6px 16px;border-radius:8px;background:rgba(255,255,255,.12);color:var(--bandInk);font-weight:650;font-size:14px;text-decoration:none;border:1px solid rgba(255,255,255,.25)}.hubnav a[aria-selected=true]{background:var(--bandInk);color:#14282a}.hubnav .hb-back{display:none}.hubmode .hubnav .hb-back{display:inline-flex}.hubnav a:focus-visible{outline:2px solid #fff;outline-offset:2px}.hubmode .sptabs{display:none}.hubmode .top{padding-bottom:30px}
+.best2{list-style:none;margin:14px 0;padding:0}.brow .b-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}.b-n{flex:1}.b-n b{display:block;font-size:17px}.b-s{display:flex;align-items:center;gap:8px}.b-sc{font-size:30px;font-weight:650}.b-w{margin:12px 0 6px}.spots>.blk+.blk,.spots>.blk+.best2,.best2+.blk{margin-top:14px}.scroll{overflow-x:auto}.hl li{font-size:15px}
+@media(prefers-reduced-motion:reduce){.seg label{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+<svg class="fish" viewBox="0 0 320 110" aria-hidden="true"><defs>
+<linearGradient id="fb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f5c45"/><stop offset=".33" stop-color="#6f8f86"/><stop offset=".5" stop-color="#d9e2e3"/><stop offset=".78" stop-color="#f6f8f8"/><stop offset="1" stop-color="#dfe5e6"/></linearGradient>
+<linearGradient id="fs" x1="0" x2="1"><stop offset="0" stop-color="#c94f7a" stop-opacity=".35"/><stop offset=".35" stop-color="#d9567f" stop-opacity=".85"/><stop offset=".8" stop-color="#e98fae" stop-opacity=".6"/><stop offset="1" stop-color="#f2b9cb" stop-opacity=".2"/></linearGradient>
+<clipPath id="fc"><path d="M30 58 C55 26 120 18 185 24 C222 27 248 38 262 52 C248 66 222 80 185 84 C120 92 55 88 30 58Z"/></clipPath></defs>
+<path d="M258 52 L312 18 C305 38 305 66 312 90 Z" fill="#6f8f86"/>
+<path d="M150 22 C160 8 182 6 196 20 Z" fill="#4f6b54"/><path d="M226 30 L236 22 L240 33 Z" fill="#4f6b54"/>
+<path d="M120 86 C126 98 140 100 146 88 Z" fill="#c9d3d3"/><path d="M200 82 C206 92 216 92 220 80 Z" fill="#c9d3d3"/><path d="M72 76 C70 90 84 96 92 82 Z" fill="#d7dede"/>
+<path d="M30 58 C55 26 120 18 185 24 C222 27 248 38 262 52 C248 66 222 80 185 84 C120 92 55 88 30 58Z" fill="url(#fb)"/>
+<g clip-path="url(#fc)"><path d="M28 54 C80 46 170 46 264 52 L264 62 C170 64 80 66 28 62Z" fill="url(#fs)"/>
+<g fill="#0f1714" fill-opacity=".8"><circle cx="70" cy="38" r="1.6"/><circle cx="92" cy="31" r="1.9"/><circle cx="110" cy="40" r="1.5"/><circle cx="128" cy="29" r="2"/><circle cx="146" cy="38" r="1.6"/><circle cx="160" cy="28" r="1.8"/><circle cx="176" cy="40" r="1.7"/><circle cx="192" cy="30" r="2"/><circle cx="206" cy="42" r="1.5"/><circle cx="222" cy="35" r="1.8"/><circle cx="238" cy="44" r="1.4"/><circle cx="118" cy="50" r="1.2"/><circle cx="168" cy="51" r="1.3"/><circle cx="212" cy="54" r="1.2"/><circle cx="84" cy="46" r="1.2"/></g></g>
+<g fill="#0f1714" fill-opacity=".75"><circle cx="276" cy="40" r="1.6"/><circle cx="288" cy="32" r="1.5"/><circle cx="296" cy="50" r="1.7"/><circle cx="284" cy="60" r="1.5"/><circle cx="300" cy="70" r="1.4"/><circle cx="290" cy="76" r="1.3"/><circle cx="172" cy="16" r="1.3"/><circle cx="184" cy="15" r="1.2"/></g>
+<path d="M56 48 C62 56 62 64 56 70" stroke="#9aa9a6" stroke-width="1.4" fill="none"/><circle cx="44" cy="54" r="3.4" fill="#1b2422"/><circle cx="45" cy="53" r="1" fill="#e9eeee"/><path d="M31 60 C36 64 44 65 50 63" stroke="#7c8b88" stroke-width="1.2" fill="none"/></svg>
+<nav class="hubnav" aria-label="Daily planning"><a href="#best" id="t-best" aria-selected="false">Best fish today</a><a href="#highlights" id="t-highlights" aria-selected="false">Spot highlights</a><a href="#plan" id="t-back" class="hb-back">Back to fish tabs</a><span class="hb-ref"><button type="button" id="refBtn">Refresh data</button><span id="refStat" aria-live="polite"></span></span></nav>
+<p class="k" id="kick">Western Lake Ontario and eastern Lake Erie tributaries · float fishing · Version 2.1</p>
+<h1 id="ttl">Steelhead conditions assessment</h1>
+<nav class="sptabs" id="spNav" aria-label="Fish"></nav>
+<nav class="tabs" aria-label="Views"><a href="#plan" id="t-plan" aria-selected="false">Plan</a><a href="#score" id="t-score" aria-selected="false">Score</a><a href="#water" id="t-water" aria-selected="false">Target water</a><a href="#bait" id="t-bait" aria-selected="false">Presentation</a><a href="#tackle" id="t-tackle" aria-selected="false">Tackle</a><a href="#rules" id="t-rules" aria-selected="false">Rules</a><a href="#spots" id="t-spots" aria-selected="false">Fishing spots</a></nav>
+</header>
+
+<section class="profw" id="prof" aria-label="Fish profile"></section>
+<section class="profw" id="hubBar" aria-label="Day and water" hidden><div class="blk hubb">
+ <div class="q"><span class="lab">Day and time</span><div class="tf"><input type="date" id="hDate" aria-label="Date"><input type="time" id="hStart" step="1800" aria-label="Start time"><span class="to">to</span><input type="time" id="hEnd" step="1800" aria-label="End time"></div></div>
+ <div class="q"><label for="hTemp">Water temperature, °C (optional)</label><input id="hTemp" type="number" inputmode="decimal" step="0.5" placeholder="Leave blank if unknown"></div>
+ <div class="q"><label for="hClar">Visibility</label><select id="hClar"><option value="mud">&lt; 1 ft</option><option value="stain">1 to 2 ft</option><option value="tint" selected>2 to 4 ft</option><option value="clear">&gt; 4 ft</option></select></div>
+ <p class="note" style="grid-column:1/-1;margin:0">Water temperature and visibility here apply to every river, so they rank waters only roughly. Weather, rain, flow and seasons come from the stored data and the date.</p></div></section>
+<main class="wrap" id="vCond">
+<section aria-label="Inputs">
+ <div class="grp"><h3>When and where</h3>
+  <div class="q"><span class="lab">Fishing timeframe</span><div class="tf"><input type="date" id="fDate" aria-label="Date"><input type="time" id="fStart" step="1800" aria-label="Start time"><span class="to">to</span><input type="time" id="fEnd" step="1800" aria-label="End time"></div><div class="sub" id="tfNote"></div></div>
+  <div class="q"><label for="river">River</label><select id="river"></select></div>
+  <div class="q"><label for="sect">Section</label><select id="sect"></select></div>
+ </div>
+ <div class="grp"><h3>Water</h3>
+  <div class="q"><label for="temp">Water temperature</label>
+    <div class="row"><input id="temp" type="number" inputmode="decimal" step="0.5" placeholder="Reading"><div class="seg" id="unit"></div></div>
+    <div class="sub" id="tempEcho"></div></div>
+  <div class="q"><span class="lab">Temperature vs. previous day</span><div class="seg" id="trend"></div></div>
+  <div class="q"><span class="lab">Visibility depth</span><div class="seg" id="clar"></div></div>
+  <div class="q"><span class="lab">Flow (override if observed)</span><div class="seg" id="flow"></div></div>
+ </div>
+ <div class="grp"><h3>Weather</h3>
+  <div class="q"><span class="lab">Conditions (override if observed)</span><div class="seg" id="sky"></div></div>
+  <div class="q"><span class="lab">Wind (override if observed)</span><div class="seg" id="wind"></div></div>
+  <div class="auto" id="auto"></div>
+ </div>
+  <a class="jump" href="#score">View score</a>
+</section>
+
+<section class="rep" id="rep" aria-live="polite"></section>
+</main>
+
+<section class="spots" id="vBest" aria-label="Best fish today" hidden>
+  <div class="blk"><h2>Best fish to go for</h2><p class="sub" id="bNote"></p></div>
+  <ol class="best2" id="bList"></ol>
+  <div class="blk"><h2>How the ranking works</h2><p class="note">Every river and section on each fish tab is scored with that fish's own model for the chosen window, using the weather, rain and gauge data stored on this page and the water readings you set on the Conditions tab. Each fish takes its best open section, then gets a likelihood adjustment for how common it is: steelhead, resident and lake-run brown 0, brook trout −0.5, resident rainbow −1. The adjustment is a judgment, not a measured catch rate. Closed sections score 0. Ties go to the more common fish.</p></div>
+</section>
+<section class="spots" id="vHi" aria-label="Day highlights" hidden>
+  <div class="blk"><h2>Spots with good odds</h2><p class="sub" id="hNote"></p></div>
+  <ol class="best2" id="hSpots"></ol>
+  <div class="blk"><h2>Conditions behind these picks</h2><ul class="notes hl" id="hList"></ul></div>
+  <div class="blk"><h2>Seasons and phases</h2><table><thead><tr><th>Fish</th><th>Phase</th><th class="num">Sections open</th></tr></thead><tbody id="hSeas"></tbody></table></div>
+  <div class="blk"><h2>Weather by area</h2><div class="scroll"><table><thead><tr><th>Area</th><th>Daytime forecast</th><th class="num">High</th><th class="num">Low before</th><th class="num">Wind km/h</th><th class="num">Rain 72 h before</th><th class="num">Rain in day</th></tr></thead><tbody id="hWx"></tbody></table></div><p class="note" id="hWxAge"></p></div>
+  <div class="blk"><h2>River flow now</h2><div class="scroll"><table><thead><tr><th>River</th><th>Gauge</th><th class="num">Status</th><th>Reading</th></tr></thead><tbody id="hFl"></tbody></table></div><p class="note" id="hFlAge"></p></div>
+</section>
+<section class="spots" id="vSpots" aria-label="Fishing spots" hidden>
+  <div class="blk"><h2>Best open spots right now</h2><p class="sub" id="spNote"></p><ol class="best" id="spBest"></ol></div>
+  <div class="sg">
+    <div class="stripw">
+      <div class="q"><label for="spRiver">River</label><select id="spRiver"></select></div>
+      <div class="fig strip" id="spFig"></div>
+      <div class="lg"><span><i style="background:var(--slate)"></i>Open</span><span><i style="background:var(--red)"></i>Closed</span><span><i style="background:var(--mute)"></i>Town: no shore fishing</span></div>
+      <p class="note">Schematic, not to scale. Lake at the bottom, upstream at the top. Ticks are the road crossings that set regulation boundaries.</p>
+    </div>
+    <div id="spCards"></div>
+  </div>
+  <div class="blk"><h2>How these spots were chosen</h2>
+    <p class="note">Each spot is public land (city park, conservation area, Ontario Parks or RBG) where an official or published source says you can reach or fish the water, checked against the Zone 16 rules and town bylaws. Water type comes from published descriptions and fixed features: weirs, dams, river mouths, marsh. No depth surveys exist for these creeks, so depth is inferred from the feature type, not measured. The fit rating uses the water temperature, flow and visibility from the Conditions tab and the same sources as the target-water ranking there. Confirm on Fish ON-Line and obey posted signs.</p></div>
+</section>
+
+<footer id="foot">
+<p><strong>Version 2.1</strong>, Dec 11, 2026. 2.1: Grand River, Big Creek (Norfolk) and Big Otter Creek added, with regulations checked against the 2026 Zone 16 and Zone 19 summaries, Water Survey of Canada gauges (Brantford, Walsingham, Calton), Environment Canada forecasts (Brantford, Haldimand County, Pine Grove, Tillsonburg), measured rain (Brantford Airport, Hamilton Airport, Delhi, Tillsonburg) and public access spots; forecast chances of precipitation under 60% no longer set the conditions; gauge readings are not applied to windows more than 72 h ahead. 2.0: full rule review; pale yellow beads limited to spring (when steelhead and sucker eggs are in the drift); method notes updated. 1.4: terminal tackle added (bead and worm hook sizes, bead position, leader strength and length, mainline, shot pattern); steelhead colour scheme. 1.3: flow set to Auto now comes from the Water Survey of Canada gauge on each river (provisional real-time data), classed against that month's daily flows since 1995: high at or above the 90th percentile, low below the 25th, rising on a 25% climb in 6 h, dropping when falling after a peak in the last 72 h that reached the 75th percentile. Grindstone's gauge reports level only. For windows more than 12 h after the reading, a rain-based estimate is used when rain is enough to change the river. Rain now uses measured daily totals from Environment Canada climate stations (Pearson, Toronto City, Hamilton RBG) with hourly timing and forecast amounts from Environment Canada's GEM model; the class thresholds are judgment, not calibrated. 1.2: bead size starts from the natural egg size for the run phase (fall 8 to 10 mm, other phases 6 to 8 mm), then steps up for low visibility and down for clear water with sun or water under 4 °C; under 2 ft visibility leads with fluorescent orange (US Navy and diver visibility trials); Credit water temperature and turbidity read from Credit Valley Conservation real-time sensors (lower river and Meadowvale), used only if the reading passes its 24 h range check and is under 6 h old, and a typed reading always overrides. 1.1: target-water positions rebuilt on Orvis reading-water principles.</p>
+<p><strong>Method.</strong> Score = 5.0 baseline + factor contributions, limited to 1 to 10; a closed section scores 0. Data is refreshed every hour by a scheduled script (no AI): Environment Canada city forecasts and observations, with rain amounts in mm where the forecast gives them, and Water Survey of Canada river gauges. Credit Valley Conservation water sensors are not pulled; type water temperature and clarity yourself. Any of these more than 6 hours old is not used. Pressure tendency is recorded but unweighted (insufficient evidence). Run phase is set by date (fall run Sep 15 to Nov 30, winter holdover Dec 1 to Feb 29, spring run Mar 1 to Apr 20, post-spawn dropbacks Apr 21 to May 31). In winter, a fresh-fish trigger (10 mm or more of rain, or a thaw to 5 °C or higher after sub-zero temperatures, in the 72 h before the window) adds 0.5 and moves fresh-fish water up the ranking. The fishing timeframe sets the window: time of day is averaged over its hours, wind and conditions use the forecast periods it overlaps, and rain is counted before and from its start. Factor weights are derived from published Great Lakes steelhead guidance (In-Fisherman, Fly Fisherman, Great Lakes Angler, FishUSA, Drift Outfitters) and have not yet been calibrated against catch data. Target water positions follow the Orvis Learning Center reading-water lessons (Tom Rosenbauer) and its West Coast steelheading lesson; presentation follows the steelhead sources above.</p>
+<p><strong>Regulations.</strong> Every section season was verified on Dec 11, 2026 word for word against the official 2026 Ontario Fishing Regulations Summary (Zone 16, effective Jan 1, 2026) and the general rule banning fishing within 23 m downstream of a fishway, obstruction or leap. Windows in 2027 show as unverified until the 2027 summary is checked. Regulations cover the water only; park rules, town bylaws, posted signs and private land still apply.</p>
+</footer>
+<footer id="tfoot" hidden></footer>
+
+<script>
+{
+let RIVERS=[
+ {id:'credit',n:'Credit River',z:16,s:[['Lake Ontario to Hwy 403','all'],['Hwy 403 to Britannia Rd','c403'],['Britannia Rd to Hwy 407','ext'],['Above Hwy 407','zone','Additional restrictions upstream of Old Baseline Rd.']]},
+ {id:'humber',n:'Humber River',z:16,s:[['Lake Ontario to Eglinton Ave','all'],['Eglinton Ave to Hwy 407','ext'],['Above Hwy 407','zone']]},
+ {id:'bronte',n:'Bronte Creek',z:16,s:[['Lake Ontario to Hwy 2 (Lakeshore Rd)','all'],['Hwy 2 to Hwy 407','ext'],['Hwy 407 to Progreston (CP rail)','zone']]},
+ {id:'oak',n:'Sixteen Mile (Oakville) Creek',z:16,s:[['Lake Ontario to Hwy 2 (Lakeshore Rd)','all'],['Hwy 2 to Hwy 407','ext']]},
+ {id:'etob',n:'Etobicoke Creek',z:16,s:[['Lake Ontario upstream','zone','No Etobicoke-specific exception in the Zone 16 summary; zone-wide rainbow trout season applies. Smaller run than the Credit; best on spring and fall freshets.']]},
+ {id:'grind',n:'Grindstone Creek',z:16,s:[['Hamilton Harbour to Hwy 2 (Plains Rd)','all'],['Hwy 2 (Plains Rd) to Waterdown Rd','zone','Fish sanctuary Jan 1 to the Friday before the fourth Saturday in April, and Oct 1 to Dec 31.']]},
+ {id:'grand',n:'Grand River',z:16,s:[['Brantford (pedestrian bridge above Brant CA) to Lake Erie','ext','Brown and rainbow trout combined: sport 1, conservation 0 from Oct 1 to Dec 31. No fishing within 23 m downstream of the Wilkes, Caledonia or Dunnville dams. Lake Erie waters off Port Maitland are Zone 19, where rainbow trout are open all year.'],['Paris (100 m below the Hwy 2 bridge) to the Brantford pedestrian bridge','ext','Artificial lures only, one barbless hook; brown and rainbow trout must be released (sport 0, conservation 0). The regulations do not say whether a pegged plastic bead counts as an artificial lure; confirm with the Ministry before fishing beads here.','lures']]},
+ {id:'bigc',n:'Big Creek (Norfolk)',z:16,s:[['Regional Rd 21 (Lynedoch) to Long Point Bay','all','Brown and rainbow trout: sport 5, conservation 2. The Big Creek National Wildlife Area at the mouth has seasonal access limits; check posted signs.'],['Quance Dam (Delhi) to Regional Rd 21','ext','Fish sanctuary Jan 1 to the Friday before the fourth Saturday in April. Above the Quance Dam to Teeterville is a sanctuary that is also closed Oct 1 to Dec 31.']]},
+ {id:'otter',n:'Big Otter Creek',z:16,s:[['Port Burwell piers (Lake Erie, Zone 19)','all','Lake Erie (Zone 19): rainbow trout open all year, sport 5, conservation 2.'],['Bayham Township (Lake Erie up to Tillsonburg)','ext','Little Otter Creek (east branch) in Bayham has the same extended season.'],['Tillsonburg','zone','Zone-wide rainbow trout season (fourth Saturday in April to Sep 30). Black’s Dam to the Oxford St bridge is also a fish sanctuary Jan 1 to the Friday before the fourth Saturday in April.']]},
+ {id:'spencer',n:'Spencer Creek',z:16,s:[['Hwy 102 (Cootes Dr) downstream','all'],['Above Hwy 102 (Cootes Dr)','zone','No exception listed for this reach, so the zone-wide rainbow trout season applies.']]}
+];
+const SH_RIVERS=RIVERS;
+// ---- Trout forms: rivers, sections and public spots (resident forms) ----
+const SRC={cvc:['CVC: fishing in our parks','https://cvc.ca/explore-activities/fishing/'],cvc2:['CVC: fishing at our parks','https://cvc.ca/conversations/fishing-at-our-parks/'],gca:['GRCA: fishing conservation areas','https://www.grandriver.ca/outdoor-recreation/fishing/fishing-grand-river-conservation-areas/'],grs:['GRCA: fishing rivers and streams','https://grandriver.ca/outdoor-recreation/fishing/fishing-rivers-and-streams'],gtw:['GRCA: tailwater fisheries','https://www.grandriver.ca/our-watershed/fisheries-management/tailwater-fisheries/'],drift:['Drift Outfitters: Grand tailwater','https://driftoutfitters.com/blogs/river-resources/grand-river-tailwater-section'],z16:['Zone 16 regulations','https://www.ontario.ca/document/ontario-fishing-regulations-summary/fisheries-management-zone-16']};
+const LURES='Artificial lures only; 1 barbless hook; brook, brown and rainbow trout must be released (S-0, C-0). The summary lists no separate season here, so the zone-wide trout season applies.';
+const RV={
+ ucredit:{id:'ucredit',n:'Credit River, upper (Caledon)',z:16,s:[['Hwy 407 to Old Baseline Rd','zone','Zone-wide trout season. Britannia Rd to Old Baseline Rd is also a fish sanctuary from Jan 1 to the Friday before the fourth Saturday in April.'],['Old Baseline Rd to Hwy 9 (Belfountain, Ken Whillans, Upper Credit)','zone','Artificial lures only; 1 single-pointed barbless hook; brook, brown and rainbow trout must be released (S-0, C-0). Closed Jan 1 to the Friday before the fourth Saturday in April and Oct 1 to Dec 31.','lures']]},
+ grandtw:{id:'grandtw',n:'Grand River tailwater (Shand Dam to West Montrose)',z:16,s:[['Outside the Fergus and Elora special sections','zone','Zone-wide trout season and limits. No fishing within 23 m downstream of Shand Dam. GRCA: river levels can change quickly with releases from Shand Dam.'],['Fergus section (West Garafraxa Second Line to Scotland St)','zone',LURES,'lures'],['Elora section (Elora Gorge boundary to Hwy 86)','zone',LURES,'lures']]},
+ cones:{id:'cones',n:'Conestogo River below Conestogo Dam',z:16,s:[['Below Conestogo Dam','zone','No Conestogo row in the Zone 16 summary, so zone-wide trout season and limits apply. No fishing within 23 m downstream of the dam.']]},
+ whit:{id:'whit',n:'Whitemans Creek',z:16,s:[['Outside the Robinson Rd to Cleaver Sideroad section','zone','Zone-wide season. Some tributaries (East Quarter Town Line Rd down to the Grand) are fish sanctuaries Jan 1 to the Friday before the fourth Saturday in April and Oct 1 to Dec 31. GRCA: in dry spells anglers may be asked to cut back voluntarily.'],['Robinson Rd to Cleaver Sideroad','zone','Artificial lures only; 1 barbless hook; brown or rainbow trout S-1 and C-1, must be greater than 50 cm.','lures']]},
+ blackck:{id:'blackck',n:'Black Creek (Limehouse, Credit tributary)',z:16,s:[['Limehouse Conservation Area','zone','No Black Creek row found in the Zone 16 summary, so the zone-wide brook trout season is assumed. Credit River sanctuary rows may cover tributaries; confirm on Fish ON-Line. CVC asks anglers to release brook trout.']]},
+ speed:{id:'speed',n:'Speed River above Guelph Lake',z:16,s:[['Above Guelph Lake','zone','No Speed River row in the Zone 16 summary, so zone-wide season and limits apply.']]},
+ eramosa:{id:'eramosa',n:'Eramosa River',z:16,s:[['Whole river','zone','No Eramosa row in the Zone 16 summary, so zone-wide season and limits apply. GRCA: most of the river is private land.']]}
+};
+const sp_=o=>['s',o];
+const SPT={
+ belfBk:sp_({id:'t1',sn:'Belfountain CA',n:'Belfountain Conservation Area, above the dam',q:'Belfountain Conservation Area, Caledon',w:['pool','run'],sec:1,r:'Section rules: artificial lures only, 1 barbless hook, release all trout. CVC: bring your own equipment; the park closes for winter.',f:'West Credit River. CVC: brook trout above the dam, brown trout below it; fly fishing.',c:'Not documented.',k:75,src:[SRC.cvc,SRC.cvc2,SRC.z16]}),
+ belfBr:sp_({id:'t2',sn:'Belfountain CA',n:'Belfountain Conservation Area, below the dam',q:'Belfountain Conservation Area, Caledon',w:['plunge','pool'],sec:1,r:'CVC: stay at least 50 m downstream of the dam. Section rules: artificial lures only, 1 barbless hook, release all trout. The park closes for winter.',f:'West Credit River below the dam. CVC: brown trout below the dam.',c:'Not documented.',k:75,src:[SRC.cvc,SRC.cvc2,SRC.z16]}),
+ kw:sp_({id:'t3',sn:'Ken Whillans',n:'Ken Whillans Conservation Area, Credit River',q:'Ken Whillans Conservation Area, Caledon',w:['run','pool'],sec:1,r:'Section rules: artificial lures only, 1 barbless hook, release all trout. CVC: closed for winter. The stocked rainbow trout are in Orchard Pond, not the river.',f:'CVC: brown trout in the Credit River here.',c:'Not documented.',k:70,src:[SRC.cvc,SRC.cvc2]}),
+ uc:sp_({id:'t4',sn:'Upper Credit CA',n:'Upper Credit Conservation Area',q:'Upper Credit Conservation Area, Caledon',w:['run','pool'],sec:1,r:'Section rules: artificial lures only, 1 barbless hook, release all trout.',f:'CVC: a critical coldwater stream that supports brook trout fishing; only limited places where you can reach the water.',c:'Not documented.',k:70,src:[SRC.cvc,SRC.cvc2]}),
+ lime:sp_({id:'t5',sn:'Limehouse CA',n:'Limehouse Conservation Area, Black Creek',q:'Limehouse Conservation Area, Halton Hills',w:['run','pool'],sec:0,r:'CVC: practise catch and release of brook trout. No ice fishing.',f:'Black Creek, a coldwater stream with brook trout (CVC).',c:'Not documented.',k:65,src:[SRC.cvc,SRC.cvc2]}),
+ belw:sp_({id:'t6',sn:'Below Shand Dam',n:'Belwood Lake CA, Grand River below Shand Dam',q:'Belwood Lake Conservation Area, Fergus',w:['plunge','run'],sec:0,r:'No fishing within 23 m downstream of the dam. River level can rise quickly with dam releases (GRCA).',f:'Cool water released from Belwood Lake. GRCA: brown trout in the river downstream of the dam.',c:'Not documented.',k:65,src:[SRC.gca,SRC.gtw]}),
+ elora:sp_({id:'t7',sn:'Elora Gorge CA',n:'Elora Gorge Conservation Area',q:'Elora Gorge Conservation Area, Elora',w:['run','pool'],sec:2,r:'At or near the start of the Elora special section: treat as artificial lures only, 1 barbless hook, release all trout. The exact boundary inside the park is not verified.',f:'GRCA: several access points inside the park, within the brown trout tailwater fishery.',c:'Not documented.',k:65,src:[SRC.gca,SRC.drift,SRC.z16]}),
+ cones:sp_({id:'t8',sn:'Below Conestogo Dam',n:'Conestogo Lake CA, river below the dam',q:'Conestogo Lake Conservation Area, Drayton',w:['plunge','run'],sec:0,r:'No fishing within 23 m downstream of the dam.',f:'GRCA: brown trout in the Conestogo River below the dam only; fishing there is popular.',c:'GRCA says it is popular.',k:65,src:[SRC.gca,SRC.gtw]}),
+ lion:sp_({id:'t9',sn:'Lion’s Park, Burford',n:'Whitemans Creek at Lion’s Park, Burford',q:'Lions Park, Maple Avenue, Burford, Ontario',w:['run','pool'],sec:0,r:'Where this park sits relative to the Robinson Rd to Cleaver Sideroad special section is not verified; check before fishing.',f:'GRCA names this park as access to a high-quality trout stream with brown, rainbow and brook trout.',c:'Not documented.',k:60,src:[SRC.grs,SRC.z16]})
+};
+const TR={
+ sh:{nm:'Steelhead',full:'steelhead',ttl:'Steelhead conditions assessment',kick:'Western Lake Ontario and eastern Lake Erie tributaries · float fishing · Version 2.1'},
+ lb:{nm:'Lake-run brown',full:'lake-run brown trout',ttl:'Lake-run brown trout conditions assessment',kick:'Western Lake Ontario and eastern Lake Erie tributaries · migratory brown trout · Trout 1.0'},
+ rb:{nm:'Resident brown',full:'resident brown trout',ttl:'Resident brown trout conditions assessment',kick:'Upper Credit and Grand River watershed trout streams · stream-resident brown trout · Trout 1.0',
+  rivers:[RV.ucredit,RV.grandtw,RV.cones,RV.whit],
+  spots:{ucredit:[['x','Hwy 407'],['x','Old Baseline Rd',1],SPT.belfBr,SPT.kw,['x','Hwy 9']],grandtw:[['x','Hwy 86 (West Montrose)',2],SPT.elora,['x','Elora Gorge boundary',0],['x','Scotland St',1],['x','W. Garafraxa 2nd Line',0],SPT.belw,['x','Shand Dam']],cones:[['x','Downstream'],SPT.cones,['x','Conestogo Dam']],whit:[['x','Grand River'],SPT.lion,['x','Robinson Rd',1],['x','Cleaver Sideroad',0]]}},
+ bk:{nm:'Brook trout',full:'brook trout',ttl:'Brook trout conditions assessment',kick:'Credit and Grand River watershed headwaters · stream-resident brook trout · Trout 1.0',
+  rivers:[RV.ucredit,RV.blackck,RV.whit,RV.speed,RV.eramosa],
+  spots:{ucredit:[['x','Hwy 407'],['x','Old Baseline Rd',1],SPT.belfBk,SPT.uc,['x','Hwy 9']],blackck:[['x','Silver Creek'],SPT.lime,['x','Upstream']],whit:[['x','Grand River'],SPT.lion,['x','Robinson Rd',1],['x','Cleaver Sideroad',0]],speed:[['x','Guelph Lake'],['x','Upstream']],eramosa:[['x','Speed River (Guelph)'],['x','Upstream']]}},
+ rr:{nm:'Resident rainbow',full:'resident rainbow trout',ttl:'Resident rainbow trout conditions assessment',kick:'Inland trout streams of the Grand and Credit watersheds · stream-resident rainbow trout · Trout 1.0',
+  rivers:[RV.whit,RV.grandtw,RV.ucredit],
+  spots:{whit:[['x','Grand River'],SPT.lion,['x','Robinson Rd',1],['x','Cleaver Sideroad',0]],grandtw:[['x','Hwy 86 (West Montrose)',2],['x','Elora Gorge boundary',0],['x','Scotland St',1],['x','W. Garafraxa 2nd Line',0],['x','Shand Dam']],ucredit:[['x','Hwy 407'],['x','Old Baseline Rd',1],['x','Hwy 9']]}}
+};
+let SP='sh';try{const v=localStorage.getItem('trSpecies');if(v&&TR[v])SP=v}catch(e){}
+if(TR[SP]&&TR[SP].rivers)RIVERS=TR[SP].rivers;
+const planKey=()=>SP==='sh'?'shPlan':'trPlan_'+SP,spotKey=()=>SP==='sh'?'shSpotRiver':'trSpot_'+SP;
+
+const WXMAP={ucredit:'georgetown',blackck:'georgetown',speed:'georgetown',eramosa:'georgetown',grandtw:'brantford',cones:'brantford',whit:'brantford',grand:'haldimand',bigc:'pinegrove',otter:'tillsonburg',credit:'mississauga',etob:'mississauga',humber:'toronto',bronte:'oakville',oak:'oakville',grind:'burlington',spencer:'dundas'};
+const WXSEC={'credit:3':'georgetown','grand:1':'brantford'};
+const esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=x=>typeof x==='number'&&isFinite(x)?x:null;
+let WX=null,WXstate='loading',SH=null,WQ=null,FL=null,RN=null;
+const WQSEC={'credit:0':'lower','credit:1':'lower','credit:2':'meadowvale'};
+const ZURL={19:'https://www.ontario.ca/document/ontario-fishing-regulations-summary/fisheries-management-zone-19',16:'https://www.ontario.ca/document/ontario-fishing-regulations-summary/fisheries-management-zone-16',17:'https://ontario.ca/document/ontario-fishing-regulations-summary/fisheries-management-zone-17'};
+const L={trend:{up:'Warmer',same:'Unchanged',down:'Colder',na:'Unknown'},clar:{mud:'< 1 ft',stain:'1 to 2 ft',tint:'2 to 4 ft',clear:'> 4 ft'},flow:{rising:'Rising',high:'High',dropping:'Dropping',normal:'Normal',low:'Low'},sky:{sun:'Sunny',mixed:'Sun and cloud',cloud:'Overcast',fog:'Fog',lrain:'Rain or drizzle',hrain:'Heavy rain',snow:'Snow',frz:'Freezing rain / sleet'},wind:{calm:'Calm',light:'Light (< 20 km/h)',mod:'Moderate (20 to 39)',strong:'Strong (40+)'}};
+
+const opts=(id,list)=>{document.getElementById(id).innerHTML=list.map(([v,l])=>`<input type="radio" name="${id}" id="${id}-${v}" value="${v}"><label for="${id}-${v}">${l}</label>`).join('')};
+opts('unit',[['c','°C'],['f','°F']]);
+opts('trend',Object.entries(L.trend));
+opts('clar',[['mud','< 1 ft'],['stain','1 to 2 ft'],['tint','2 to 4 ft'],['clear','> 4 ft']]);
+opts('flow',[['auto','Auto (gauge and rain)'],...Object.entries(L.flow)]);
+opts('sky',[['auto','Auto (forecast)'],...Object.entries(L.sky)]);
+opts('wind',[['auto','Auto (forecast)'],...Object.entries(L.wind)]);
+
+const rSel=document.getElementById('river'),sSel=document.getElementById('sect'),tIn=document.getElementById('temp');
+rSel.innerHTML=RIVERS.map(r=>`<option value="${r.id}">${r.n}</option>`).join('');
+const fillSect=()=>{const r=RIVERS.find(x=>x.id===rSel.value);sSel.innerHTML=r.s.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join('')};
+
+let st={river:'credit',sect:'0',unit:'c',temp:'',trend:'na',clar:'tint',flow:'auto',sky:'auto',wind:'auto',fDate:'',fStart:'',fEnd:''};
+try{const s=JSON.parse(localStorage.getItem(planKey())||'null');if(s)st={...st,...s}}catch(e){}
+if(!RIVERS.some(r=>r.id===st.river)){st.river=RIVERS[0].id;st.sect='0'}
+rSel.value=st.river;fillSect();sSel.value=st.sect;tIn.value=st.temp;
+for(const k of ['unit','trend','clar','flow','sky','wind']){const el=document.getElementById(k+'-'+st[k]);if(el)el.checked=true}
+const fD=document.getElementById('fDate'),fS=document.getElementById('fStart'),fE=document.getElementById('fEnd');
+const hm=d=>`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+{const n=new Date(),today=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;
+ fD.min=today;const mx=new Date(n.getTime()+5*864e5);fD.max=`${mx.getFullYear()}-${String(mx.getMonth()+1).padStart(2,'0')}-${String(mx.getDate()).padStart(2,'0')}`;
+ if(st.fDate&&st.fDate>=today&&st.fStart&&st.fEnd){fD.value=st.fDate;fS.value=st.fStart;fE.value=st.fEnd}
+ else if(n.getHours()<15){const a=new Date(n);a.setMinutes(a.getMinutes()<30?30:60,0,0);const b=new Date(Math.min(a.getTime()+3*36e5,new Date(n.getFullYear(),n.getMonth(),n.getDate(),23,30).getTime()));fD.value=today;fS.value=hm(a);fE.value=hm(b)}
+ else{const t=new Date(n.getTime()+864e5);fD.value=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;fS.value='07:00';fE.value='11:00'}}
+
+const fourthSat=y=>{const d=new Date(y,3,1);return new Date(y,3,1+((6-d.getDay()+7)%7)+21)};
+const fmt=d=>d.toLocaleDateString('en-CA',{month:'short',day:'numeric'});
+function regStatus(type,now){
+  const y=now.getFullYear(),o=fourthSat(y),D=(m,d)=>new Date(y,m,d),t=new Date(y,now.getMonth(),now.getDate());
+  if(now.getFullYear()>2026)return{open:null,msg:'2027 regulations not yet verified for this reach; check Fish ON-Line'};
+  if(type==='all')return{open:true,msg:'Open all year'};
+  if(type==='closed')return{open:false,msg:'Fish sanctuary, closed all year'};
+  if(type==='check')return{open:null,msg:'Season not verified for this reach'};
+  const win={ext:[[o,D(11,31)]],zone:[[o,D(8,30)]],c403:[[o,D(7,14)]],gana:[[o,D(7,31)],[D(9,15),D(11,31)]]}[type];
+  const label={ext:`${fmt(o)} to Dec 31`,zone:`${fmt(o)} to Sep 30`,c403:`${fmt(o)} to Aug 14`,gana:`${fmt(o)} to Aug 31; Oct 15 to Dec 31`}[type];
+  const open=win.some(([a,b])=>t>=a&&t<=b);
+  let next='';if(!open){const f=win.map(w=>w[0]).filter(a=>a>t);next=`; reopens ${f.length?fmt(f[0]):fmt(fourthSat(y+1))+', '+(y+1)}`}
+  let soon='';if(open){const cur=win.find(([a,b])=>t>=a&&t<=b),dl=Math.round((cur[1]-t)/864e5);if(dl<=30)soon=dl===0?'; closes after today':`; closes ${fmt(cur[1])} (in ${dl} day${dl>1?'s':''})`}
+  return{open,msg:`Season ${label}${next}${soon}`,closing:!!soon};
+}
+const val=n=>{const e=document.querySelector(`input[name=${n}]:checked`);return e?e.value:''};
+const ZN={head:'Pool head',seam:'Current seam',body:'Pool body',tail:'Tailout',inside:'Bank edge',eddy:'Rocks and wood',run:'Run'};
+const sg=x=>{const f=Math.round(Math.abs(x)*100)/100;return(x>0?'+':x<0?'−':'±')+f.toFixed(Number.isInteger(Math.round(f*100)/10)?1:2)};
+
+const DAYMS=864e5,HR=36e5;
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const pWin=k=>{const[ds,part]=k.split('|');const[y,mo,d]=ds.split('-').map(Number);const s=new Date(y,mo-1,d,part==='day'?6:18);return[s,new Date(s.getTime()+12*HR)]};
+function wxModel(loc,S,E){
+  const T=new Date((S.getTime()+E.getTime())/2);
+  const log=loc&&loc.log&&typeof loc.log==='object'?loc.log:{};
+  const keys=Object.keys(log).filter(k=>/^\d{4}-\d\d-\d\d\|(day|night)$/.test(k));
+  const rain=(a,b)=>Math.round(keys.reduce((s,k)=>{const[ps,pe]=pWin(k);const ov=Math.min(pe,b)-Math.max(ps,a);return ov>0?s+(num(log[k].mmMax)||0)*ov/(12*HR):s},0)*10)/10;
+  const typ=(a,b)=>keys.filter(k=>{const[ps,pe]=pWin(k);return pe>a&&ps<b}).map(k=>String(log[k].type||'').toLowerCase());
+  const at=keys.find(k=>{const[ps,pe]=pWin(k);return T>=ps&&T<pe});
+  const cur=at?log[at]:null;
+  const ovl=keys.filter(k=>{const[ps,pe]=pWin(k);return pe>S&&ps<E}).map(k=>log[k]);
+  const hi=d=>{const e=log[ymd(d)+'|day'];return e&&num(e.tempC)!==null?e.tempC:null};
+  const lo=d=>{const e=log[ymd(d)+'|night'];return e&&num(e.tempC)!==null?e.tempC:null};
+  const prev=new Date(T.getTime()-DAYMS);
+  return{
+    r24:rain(new Date(S-24*HR),S),r72:rain(new Date(S-72*HR),new Date(S-24*HR)),next:rain(S,new Date(S.getTime()+24*HR)),inWin:rain(S,E),
+    snow72:typ(new Date(S-72*HR),S).some(t=>t.includes('snow')),
+    cond:String((cur&&cur.cond)||loc&&loc.condition||''),
+    gust:Math.max(0,...ovl.map(e=>Math.max(num(e.gustKmh)||0,num(e.windKmh)||0))),windK:Math.max(0,...ovl.map(e=>num(e.windKmh)||0)),curMm:cur?num(cur.mmMax)||0:0,curType:cur?String(cur.type||''):'',
+    hiT:hi(T),hiP:hi(prev),lowPrev:lo(new Date(S.getTime()-(S.getHours()<6?0:DAYMS))),hasFc:ovl.length>0,thaw:(()=>{const v=[];for(let i=4;i>=0;i--){const d=new Date(S.getTime()-i*DAYMS);v.push({d,h:hi(d),l:lo(new Date(d.getTime()-DAYMS))})}let mn=Infinity,res=null;v.forEach(x=>{if(x.l!==null&&x.l<mn)mn=x.l;if(x.h!==null&&x.h<mn&&x.h<0)mn=Math.min(mn,x.h);if(x.d>=new Date(S.getTime()-3*DAYMS)&&x.h!==null&&x.h>=5&&mn<0&&!res)res={h:x.h,l:mn}});return res})(),
+    coverage:keys.filter(k=>pWin(k)[1]<=S).length
+  };
+}
+// hourly rain series (observed daily totals with model timing, then model forecast); value at t = mm in the hour ending t
+function rainSeries(locKey){
+  const L2=RN&&RN.locations&&RN.locations[locKey];if(!L2||!Array.isArray(L2.mm))return null;
+  const age=RN.updated?(Date.now()-new Date(RN.updated))/HR:null;if(age===null||age>6)return null;
+  const [d,t]=String(L2.start).split('T'),[y,mo,dd]=d.split('-').map(Number),[hh]=t.split(':').map(Number);
+  const t0=new Date(y,mo-1,dd,hh).getTime();
+  const sum=(a,b)=>{let x=0;L2.mm.forEach((v,i)=>{const e=t0+i*HR,s0=e-HR,ov=Math.min(e,+b)-Math.max(s0,+a);if(ov>0)x+=(num(v)||0)*ov/HR});return Math.round(x*10)/10};
+  return{sum,L:L2,age};
+}
+// measured river flow from the Water Survey of Canada gauge, classed against that month's daily-flow percentiles
+function gaugeFlow(rid,S,rs){
+  const g=FL&&FL.rivers&&FL.rivers[rid];if(!g||num(g.v)===null)return null;
+  const age=FL.updated?(Date.now()-new Date(FL.updated))/HR:null;if(age===null||age>6)return{stale:true,g,age};
+  const obsT=new Date(g.obs),lead=(S-obsT)/HR,m=S.getMonth()+1,b=g.base&&(g.base[m]||g.base[String(m)]);
+  const v=g.v,v6=num(g.v6),u=g.kind==='discharge'?'m³/s':'m level';
+  let cls=null;
+  if(g.kind==='discharge'&&b){const[p25,p50,p75,p90]=b;
+    if(v>=p90)cls='high';
+    else if(v6!==null&&v>=v6*1.25&&v-v6>=0.1*p50)cls='rising';
+    else if(v6!==null&&v<=v6&&g.max72>=Math.max(1.4*v,p75)&&v>=p25)cls='dropping';
+    else if(v<p25)cls='low';else cls='normal';
+  }else if(g.kind==='level'&&v6!==null){
+    if(v-v6>=0.05)cls='rising';else if(v<=v6&&g.max72-v>=0.1)cls='dropping';
+  }
+  const f2=x=>x>=10?x.toFixed(0):x>=1?x.toFixed(1):x.toFixed(2);
+  const typ=b?`; ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]} typical ${f2(b[0])} to ${f2(b[2])}, high above ${f2(b[3])} (${g.baseYears})`:'';
+  const read=`${g.name} ${g.kind==='discharge'?f2(v):v.toFixed(2)} ${u}${v6!==null?', '+(v>v6?'up':v<v6?'down':'steady')+' from '+(g.kind==='discharge'?f2(v6):v6.toFixed(2))+' 6 h before':''}${typ}`;
+  return{cls,read,lead,g};
+}
+function build(){
+  st={river:rSel.value,sect:sSel.value,unit:val('unit')||'c',temp:tIn.value,trend:val('trend'),clar:val('clar'),flow:val('flow'),sky:val('sky'),wind:val('wind'),fDate:fD.value,fStart:fS.value,fEnd:fE.value};
+  if(!DRY)try{localStorage.setItem(planKey(),JSON.stringify(st))}catch(e){}
+  const now=new Date();
+  const mk=(d,t)=>{const[y,mo,dd]=(d||'').split('-').map(Number),[hh,mi]=(t||'').split(':').map(Number);return y&&!isNaN(hh)?new Date(y,mo-1,dd,hh,mi||0):null};
+  let S=mk(st.fDate,st.fStart)||now,E=mk(st.fDate,st.fEnd),tfMsg='';
+  if(!E||E<=S){E=new Date(S.getTime()+3*HR);tfMsg='End time must be after start; using 3 hours.'}
+  if(E<now)tfMsg='This window has already passed.';
+  const T=new Date((S.getTime()+E.getTime())/2),tmr=S>now;
+  const m=T.getMonth()+1,h=S.getHours();
+  const hrs=[];for(let t=new Date(S);t<E;t=new Date(t.getTime()+HR))hrs.push(t.getHours());
+  const dlab=S.toLocaleDateString('en-CA',{weekday:'short',month:'short',day:'numeric'});
+  const whenLab=`${dlab}, ${hm(S)} to ${hm(E)}`;
+  const season=[9,10,11].includes(m)?'Fall':[12,1,2].includes(m)?'Winter':[3,4,5].includes(m)?'Spring':'Summer';
+  const md=m*100+T.getDate();
+  const phase=md>=915&&md<=1130?'Fall run':(md>=1201||md<=229)?'Winter holdover':md>=301&&md<=420?'Spring run':md>=421&&md<=531?'Post-spawn dropbacks':'Off-season';
+  const todOf=x=>x<9?'Early morning':x<12?'Late morning':x<15?'Midday':x<18?'Afternoon':'Evening';const tod=todOf(T.getHours());
+  let tC=parseFloat(st.temp);if(isNaN(tC))tC=null;else if(st.unit==='f')tC=(tC-32)*5/9;
+  document.getElementById('tempEcho').textContent=tC===null?'':`${tC.toFixed(1)} °C · ${(tC*9/5+32).toFixed(0)} °F`;
+  document.getElementById('auto').textContent=`Assessing ${whenLab} · ${season}`;
+
+  const river=RIVERS.find(r=>r.id===st.river),sec=river.s[+st.sect]||river.s[0],reg=regStatus(sec[1],T);
+  const loc=WX&&WX.locations&&(WX.locations[WXSEC[river.id+':'+st.sect]]||WX.locations[WXMAP[river.id]]);
+  const ageH=WX&&WX.updated?(now-new Date(WX.updated))/HR:null;
+  const fresh=!!loc&&ageH!==null&&ageH<=6;
+  // live CVC sensor (Credit only), with a 24 h range check
+  let wq=null,wqMsg='';
+  {const key=WQSEC[river.id+':'+st.sect],sn=key&&WQ&&WQ.stations&&WQ.stations[key];
+   if(key&&!WQ)wqMsg='No sensor reading stored yet.';
+   else if(sn){const age=WQ.updated?(now-new Date(WQ.updated))/HR:null,n=x=>num(x);
+     const tOk=n(sn.t)!==null&&n(sn.tMin)!==null&&n(sn.tMax)!==null&&sn.t>=sn.tMin&&sn.t<=sn.tMax&&sn.t>=-0.5&&sn.t<=30&&!(sn.t===0&&sn.tMin===0&&sn.tMax===0);
+     const nOk=n(sn.ntu)!==null&&n(sn.ntuMin)!==null&&n(sn.ntuMax)!==null&&sn.ntu>=sn.ntuMin&&sn.ntu<=sn.ntuMax&&tOk;
+     if(age!==null&&age<=6&&Math.abs(S-new Date(WQ.updated))>24*HR)wqMsg='Sensor reading is for now, not this window; not used.';
+     else if(age===null||age>6)wqMsg=`Sensor reading ${age===null?'undated':Math.round(age)+' h old'}; not used.`;
+     else if(!tOk)wqMsg=`${esc(sn.name)}: reading failed the 24 h range check; not used.`;
+     else wq={...sn,nOk,age}}}
+  const tSrc=tC!==null?'entered':wq?'sensor':'none';
+  if(tC===null&&wq){tC=wq.t;tIn.placeholder=`Sensor ${wq.t.toFixed(1)} °C`}else if(tC===null)tIn.placeholder='Reading';
+  document.getElementById('tempEcho').textContent=tSrc==='entered'?`${tC.toFixed(1)} °C · ${(tC*9/5+32).toFixed(0)} °F`+(wq?` · sensor ${wq.t.toFixed(1)} °C`:''):tSrc==='sensor'?`Using CVC sensor: ${wq.t.toFixed(1)} °C (24 h ${wq.tMin} to ${wq.tMax}), ${wq.name}. Type a reading to override.`:wqMsg;
+  const w0=fresh?wxModel(loc,S,E):null,w=w0&&w0.hasFc?w0:null;
+  const locKey=WXSEC[river.id+':'+st.sect]||WXMAP[river.id],rs=rainSeries(locKey);
+  if(w&&rs){w.r24=rs.sum(new Date(S-24*HR),S);w.r72=rs.sum(new Date(S-72*HR),new Date(S-24*HR));w.next=rs.sum(S,new Date(S.getTime()+24*HR));w.inWin=rs.sum(S,E);
+    const Tm=new Date((S.getTime()+E.getTime())/2);w.curMm=rs.sum(new Date(Tm-6*HR),new Date(Tm.getTime()+6*HR));w.rainSrc=true}
+  let gf=gaugeFlow(river.id,S,rs);if(gf&&!gf.stale&&gf.lead>72)gf=null;
+  if(w0&&!w0.hasFc)tfMsg=tfMsg||'No forecast published yet for this window; weather not scored.';
+
+  // derived inputs: flow and sky from weather when set to Auto
+  let flow=st.flow,flowNote='';
+  if(flow==='auto'){
+    let est=null,estNote='';
+    if(w){if(w.r24>=20){est='high';estNote=`${w.r24} mm rain in 24 h`}
+      else if(w.r24>=10){est='rising';estNote=`${w.r24} mm rain in 24 h`}
+      else if(w.r72>=10&&w.r24<3){est='dropping';estNote=`${w.r72} mm rain 1 to 3 days before`}}
+    if(gf&&gf.cls&&gf.lead<=12){flow=gf.cls;flowNote=`measured: ${gf.read}`}
+    else if(gf&&gf.cls&&est){flow=est;flowNote=`est. from ${estNote}; gauge now: ${gf.read}`}
+    else if(gf&&gf.cls){flow=gf.cls;flowNote=`gauge now, ${Math.round(gf.lead)} h before window: ${gf.read}`}
+    else if(est){flow=est;flowNote=`est. from ${estNote}`+(gf&&gf.g&&!gf.stale?`; gauge: ${gf.read}`:'')}
+    else if(!w){flow='normal';flowNote=gf&&gf.stale?'gauge data over 6 h old; assumed normal':'no weather data; assumed normal'}
+    else{flow='normal';flowNote='no significant rain'+(gf&&gf.g&&!gf.stale?`; gauge: ${gf.read}`:'')}
+  }
+  document.getElementById('tfNote').textContent=tfMsg||`${((E-S)/HR).toFixed(1).replace('.0','')} h on the water`;
+  let sky=st.sky,skyNote='';
+  if(sky==='auto'){
+    let c=w?w.cond.toLowerCase():'';
+    if(c.includes(' then ')&&(tmr||h>=11))c=c.split(' then ').pop();
+    const c0=c;if(c)c=c.replace(/\b([1-5]0) percent chance of [a-z ]+?(?=$|[.;,]| changing| then)/g,'').replace(/\s+with\s*$/,'').trim()||'cloudy';
+    sky=!c?'cloud':/freezing|ice pellets|sleet/.test(c)?'frz':/snow|flurries/.test(c)?'snow':/heavy|at times heavy/.test(c)||(/rain|showers/.test(c)&&w.curMm>=25)?'hrain':/rain|showers|drizzle/.test(c)?'lrain':/fog|mist/.test(c)?'fog':/sunny|clear/.test(c)&&!/cloud/.test(c)?'sun':/mix of sun|few clouds|sun and cloud|partly/.test(c)?'mixed':'cloud';
+    skyNote=c0?`forecast: ${c0}`:'no forecast; assumed overcast';
+  }
+  let wind=st.wind,windNote='';
+  if(wind==='auto'){
+    if(!w){wind='light';windNote='no forecast; assumed light'}
+    else{const g=w.gust,k=w.windK;wind=k>=40||g>=50?'strong':k>=20||g>=35?'mod':k>0?'light':'calm';windNote=`forecast ${k||'under 20'} km/h${g>k?', gusts '+g:''}`}
+  }
+  const low=['cloud','fog','lrain','hrain','snow','frz'].includes(sky);
+  if(SP!=='sh'){troutReport({S,E,T,now,tmr,m,h,hrs,dlab,whenLab,season,md,todOf,tC,tSrc,river,sec,reg,loc,ageH,fresh,wq,w,gf,flow,flowNote,sky,skyNote,wind,windNote});return}
+  const band=tC===null?'unk':tC<=1.5?'ice':tC<=3.5?'cold':tC<=5.5?'cool':tC<=9?'active':'warm';
+  const cold=band==='ice'||band==='cold',act=band==='active'||band==='warm';
+  const {clar,trend}=st,win=['Late morning','Midday','Afternoon'];
+  const frost=w&&w.lowPrev!==null&&w.lowPrev<=-5&&h<14;
+  const melt=w&&w.snow72&&w.hiT!==null&&w.hiT>=5;
+  const cooling=trend==='down'||melt||frost||sky==='snow';
+  SH={band,flow,clar,cooling,cold,T,tC,tmr,when:dlab,phase,trig:null};
+
+  // factor model
+  const F=[];const add=(f,r,p)=>F.push([f,r,p]);
+  add('Water temperature',tC===null?'Not entered':`${tC.toFixed(1)} °C`+(tSrc==='sensor'?' (CVC sensor)':''),{ice:-2,cold:-1,cool:0.5,active:1.5,warm:1,unk:0}[band]);
+  add('Water temp trend',L.trend[trend]||'Unknown',{up:1,down:-1}[trend]||0);
+  add('Visibility',(L.clar[clar]||'Unknown')+(wq&&wq.nOk?` (sensor ${wq.ntu} NTU, 24 h max ${wq.ntuMax})`:''),{mud:-3,stain:flow==='dropping'?1:0.5,tint:1.5,clear:-0.5}[clar]||0);
+  add('Flow',(L.flow[flow]||'Unknown')+(flowNote?` (${flowNote})`:''),{dropping:2,rising:0.5,high:-1.5,low:-1}[flow]||0);
+  add('Conditions',L.sky[sky]+(skyNote?` (${skyNote})`:''),{cloud:0.5,fog:0.5,lrain:0.5,mixed:0,hrain:-0.5,snow:0,frz:-1,sun:cold?0.5:(clar==='clear'||clar==='tint')?-0.5:0}[sky]);
+  const todPts=x=>{const t=todOf(x);return (season==='Winter'||cold)?(win.includes(t)?0.5:-0.5):season==='Fall'?(['Early morning','Evening'].includes(t)?0.5:0):season==='Spring'?(['Early morning','Late morning'].includes(t)?0.5:0):0};
+  const todAvg=Math.round(hrs.reduce((a,x)=>a+todPts(x),0)/Math.max(1,hrs.length)*20)/20;
+  add('Time of day',`${hm(S)} to ${hm(E)} (avg of ${hrs.length} h)`,todAvg);
+  if(season==='Summer')add('Season',season,-3);
+  add('Run phase',phase,0);
+  add('Wind',L.wind[wind]+(windNote?` (${windNote})`:''),{strong:-0.5,mod:-0.25}[wind]||0);
+  let trig=null;
+  if(phase==='Winter holdover'){
+    if(!w)add('Fresh-fish trigger','No weather data',0);
+    else{const r=Math.round((w.r24+w.r72)*10)/10;trig=r>=10?`${r} mm rain in 72 h`:w.thaw?`Thaw: high ${w.thaw.h} °C after ${w.thaw.l} °C`:null;
+      add('Fresh-fish trigger',trig||'None in 72 h',trig?0.5:0)}
+  }
+  SH.trig=trig;
+  if(w){
+    add('Rain, 24 h from start',w.next?`${w.next} mm forecast${w.inWin?`, ${w.inWin} mm in window`:''}`:'None forecast',w.next>=10?-1:w.next>=5?-0.5:0);
+    const dT=w.hiT!==null&&w.hiP!==null?w.hiT-w.hiP:null;
+    add('Air temp trend',dT===null?'Insufficient history':`High ${w.hiP} to ${w.hiT} °C`+(trend!=='na'?' (water trend used)':''),trend==='na'&&dT!==null?(dT>=3?0.5:dT<=-3?-0.5:0):0);
+    add('Overnight low',w.lowPrev===null?'Not available':`${w.lowPrev} °C`,frost?-0.5:0);
+    add('Snowmelt',melt?'Snow in 72 h, high ≥ 5 °C':'None indicated',melt?-0.5:0);
+    add('Pressure',loc.tendency?`${num(loc.pressureKpa)??''} kPa, ${loc.tendency} (unweighted)`:'Unweighted',0);
+  } else add('Forecast data',!loc?(WXstate==='loading'?'Loading':'Unavailable'):fresh?'No forecast for this window':`Data ${Math.round(ageH)} h old`,0);
+  const raw=5+F.reduce((a,f)=>a+f[2],0);
+  let sc=Math.max(1,Math.min(10,raw));if(reg.open===false)sc=0;
+  const rating=reg.open===false?'Closed':reg.open===null?'Unverified':sc>=7.5?'High':sc>=5?'Moderate':'Low';
+
+  // target water
+  const slow=cold||cooling;
+  let W;
+  const SHELF='Shelf where the bottom rises before the next riffle',HEADS='Shelf under the riffle and the seams either side of the main current',BANK='Banks with 2 to 6 ft of water and rocks, logs or shade',ROCK='In front of and beside boulders; outside point of fallen trees';
+  if(slow)W=[['body','Central current thread through the deepest, slowest water'],['tail',SHELF],['seam','Slow side of the seam beside the main current']];
+  else if(band==='cool'||band==='unk')W=[['seam','Slow side of the seam, 3 to 5 ft deep'],['tail',SHELF],['body','Central current thread of the pool']];
+  else W=[['run','3 to 5 ft, moderate straight flow, choppy surface'],['head',HEADS],['tail',SHELF]];
+  if(season==='Fall'&&!slow)W.unshift(['head',HEADS+' (fresh fall fish)']);
+  if(season==='Spring'&&act&&!cooling)W.unshift(['tail',SHELF+' (post-spawn fish, mid-water)']);
+  if(season==='Spring'&&!act)W.unshift(['body','Deep water just below spawning gravel']);
+  if(phase==='Winter holdover'){if(trig)W.unshift(['inside','Margins along the banks (fresh fish moving)']);else W.unshift(['body','Deep wintering pools: central current thread'])}
+  if(sky==='sun'&&(clar==='clear'||clar==='tint')){W.unshift(['head','Choppy surface under the riffle']);W.unshift(['body','Deepest water']);W.unshift(['eddy','Overhanging trees and big rocks'])}
+  if(clar==='stain')W.unshift(['inside',BANK]);
+  if(flow==='dropping'){W.unshift(['head',HEADS]);W.unshift(['tail',SHELF+' (fresh fish resting after the climb)'])}
+  if(flow==='high'||clar==='mud')W=[['inside','Shallow margins along the banks'],['eddy',ROCK],['body','Slower pools']];
+  else if(flow==='rising')W.unshift(['inside','Margins along the banks']);
+  else if(flow==='low')W=[['body','Deepest pools; fish concentrate in fewer places'],['eddy','Overhanging trees, big rocks, undercuts'],['head','Choppy surface under the riffle']];
+  if(!['high','low'].includes(flow)&&clar!=='mud'&&W.length<4)W.push(['eddy',ROCK]);
+  const seen=new Set();W=W.filter(([k])=>!seen.has(k)&&seen.add(k)).slice(0,3);
+  const mods=[];
+  if(trig)mods.push('Lower river: fresh fish entering after rain or thaw');
+  if(reg.closing)mods.push('Section closes soon; check the date before fishing');
+  if(wind==='strong'||wind==='mod')mods.push('Wind-sheltered reaches (high banks, tree cover)');
+  if(sky==='hrain')mods.push('Lower river; expect rise and colour during the day');
+  if(sky==='snow')mods.push('Slower water; falling snow cools the river');
+  if(frost)mods.push(`Slowest water until mid-day (overnight low ${w.lowPrev} °C)`);
+  if(melt)mods.push('Lower river; snowmelt cooling upper reaches');
+  if(w&&w.next>=10&&flow!=='high')mods.push(`Lower river before the rise (${w.next} mm forecast)`);
+  if(w&&flow==='dropping')mods.push('Upper reaches as well: fresh fish dispersing on the drop');
+  if(flow==='high'||flow==='rising')mods.push('At bends: inside of the bend');
+  else mods.push('At bends: mid-river or outside of the bend');
+  if(['credit','humber','grand'].includes(river.id)&&['high','rising','normal'].includes(flow))mods.push('Big river: banks may be the main holding water when the centre runs fast');
+
+  // presentation
+  const dirtyNext=w&&w.next>=10;
+  const worm=clar==='mud'||clar==='stain'||sky==='hrain'||((flow==='high'||flow==='rising')&&clar!=='clear');
+  // bead size: natural egg size for the run phase, then visibility, light and cold steps
+  const LAD=[6,8,10,12,14];
+  let lo=phase==='Fall run'?1:0,hi=lo+1;const why=[phase==='Fall run'?'Base 8 to 10 mm: salmon eggs in the drift':phase==='Winter holdover'?'Base 6 to 8 mm: few eggs left in the drift':phase==='Spring run'||phase==='Post-spawn dropbacks'?'Base 6 to 8 mm: steelhead and sucker eggs':'Base 6 to 8 mm'];
+  const step=(d,r)=>{lo=Math.max(0,Math.min(4,lo+d));hi=Math.max(0,Math.min(4,hi+d));why.push(r)};
+  if(clar==='mud')step(2,'up 2 for under 1 ft visibility');
+  else if(clar==='stain')step(1,'up 1 for 1 to 2 ft visibility');
+  else if(clar==='clear'&&sky==='sun')step(-1,'down 1 for clear water and sun');
+  if(tC!==null&&tC<4&&clar!=='mud'&&clar!=='stain')step(-1,'down 1 for water under 4 °C');
+  if(phase==='Winter holdover'&&(m===1||m===2)&&clar==='clear'&&LAD[hi]>6){hi=0;lo=0;why.push('6 mm: clear midwinter water')}
+  const mmTxt=(a,b)=>a===b?`${LAD[a]} mm`:`${LAD[a]} to ${LAD[b]} mm`;
+  const beadSize=mmTxt(lo,hi);
+  // colour: underwater visibility research (fluorescent orange most visible in murky water)
+  let col;
+  if(clar==='mud'||clar==='stain')col='Fluorescent orange first; then hot pink or chartreuse';
+  else if(clar==='tint')col=season==='Spring'?'Pale yellow, light orange (steelhead and sucker eggs)':'Orange or pink; chartreuse in green water';
+  else if(clar==='clear')col=season==='Spring'?'Pale yellow, peach (natural)':low&&sky!=='cloud'?'Light orange, peach (low light)':'Peach, pale orange, natural roe';
+  else col='Orange or pink (set visibility to refine)';
+  const wBead=beadSize;
+  const rainNow=sky==='hrain';
+  const P=worm
+   ?[['Primary','Pink worm'],['Size',flow==='high'||clar==='mud'?'5 to 6 in':'4 in'],['Colour','Bubblegum, hot pink'],['Secondary',`Bead, ${wBead}, fluorescent orange`]]
+   :[['Primary','Bead'],['Size',beadSize],['Colour',col],['Secondary',clar==='clear'?(lo>0?`Bead, ${LAD[lo-1]} mm, duller`:'Same bead size, duller colour'):dirtyNext?'Pink worm, 4 in (colour coming)':'Pink worm, 4 in']];
+  // terminal tackle
+  const HOOK={6:'#12 to #10',8:'#10 to #8',10:'#8 to #6',12:'#6 to #4',14:'#4 to #2'};
+  const hookTxt=lo===hi?`${HOOK[LAD[lo]]} for ${LAD[lo]} mm`:`${HOOK[LAD[lo]]} for ${LAD[lo]} mm; ${HOOK[LAD[hi]]} for ${LAD[hi]} mm`;
+  const big=flow==='high'||clar==='mud';
+  const LEAD={clear:['6 lb','30 in'],tint:['8 lb','24 in'],stain:['8 to 10 lb','18 to 24 in'],mud:['10 lb','18 in']}[clar]||['8 lb','24 in'];
+  if(flow==='high'&&clar!=='mud'){LEAD[0]='10 lb';LEAD[1]='18 in'}
+  const fastShot=flow==='high'||flow==='rising';
+  const T2=[
+    ['Hook, bead',`${hookTxt}`],
+    ...(worm?[['Hook, worm',big?'1/0 for a 5 to 6 in worm':'#1 for a 4 in worm']]:[]),
+    ['Bead position','Pegged 1 to 2 in above the hook'],
+    ['Leader',`${LEAD[0]} fluorocarbon, ${LEAD[1]}`],
+    ['Mainline','8 to 10 lb monofilament, micro-swivel to the leader'],
+    ['Shot',fastShot?'Bulk the shot together to get down fast':'Spread the shot out for a slow, natural fall']];
+  const seq=clar==='clear'?['Depth','Drift speed','Size down','Duller colour','Longer leader','Relocate']:['Depth','Drift speed','Brighter colour or switch bait','Size up','Relocate'];
+
+  const pc=reg.open===true?'p-open':reg.open===false?'p-closed':'p-check';
+  const ps=reg.open===true?'Open':reg.open===false?'Closed':'Unverified';
+  const notes=[reg.msg?'Season: '+reg.msg:'',sec[2],sec[3]==='lures'?'Live bait not permitted in this section.':'',season==='Spring'?'Spawning season: avoid wading on redds (clean gravel patches).':''].filter(Boolean);
+  const sg2=x=>x===0?'±0.0':sg(x);
+
+  if(DRY){LAST={sc,rating,reg,phase,F,shx:SH};return}
+  document.getElementById('rep').innerHTML=`
+   <div class="hero">
+    <div class="hl"><div class="where"><strong>${river.n}</strong><span>${sec[0]}</span></div><span class="pill ${pc}">${ps}</span></div>
+    <div class="hs"><div class="n">${sc.toFixed(1)}<small> / 10</small></div><div><span class="badge r-${rating}">${rating}</span><div class="when">Fishability · ${esc(whenLab)}</div></div></div>
+    <div class="meter" role="img" aria-label="Score ${sc.toFixed(1)} of 10"><i style="left:${sc*10}%"></i></div>
+    <div class="scale"><span style="left:0">0</span><span style="left:25%">Low</span><span style="left:50%">5</span><span style="left:62.5%">Mod.</span><span style="left:75%">7.5</span><span style="left:87.5%">High</span><span style="left:100%">10</span></div>
+    <p class="regl">${reg.msg}</p></div>
+   <div class="blk"><h2>Score breakdown</h2>
+    <table><thead><tr><th>Factor and input</th><th class="num">Points</th><th></th></tr></thead><tbody>
+     <tr><td class="f">Baseline</td><td class="num">5.0</td><td class="bar"></td></tr>
+     ${F.map(([f,r,p])=>{const wd=Math.min(Math.abs(p),3)/3*50;return`<tr><td class="f">${f}<div class="in">${esc(r)}</div></td><td class="num ${p>0?'pos':p<0?'neg':'zero'}">${sg2(p)}</td><td class="bar"><div class="dv"><i style="${p>=0?`left:50%;width:${wd}%;background:var(--pos)`:`right:50%;width:${wd}%;background:var(--neg)`}"></i></div></td></tr>`}).join('')}
+     <tr class="tot"><td>Total${reg.open===false?'<div class="in">Section closed</div>':raw!==sc?'<div class="in">Limited to 1 to 10</div>':''}</td><td class="num">${sc.toFixed(1)}</td><td></td></tr>
+    </tbody></table>
+    <p class="note">Weather: Environment Canada, ${esc(loc?loc.place:'n/a')}${WX&&WX.updated?', updated '+esc(new Date(WX.updated).toLocaleString('en-CA',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})):''}${loc&&!fresh?' (stale, not scored)':''}</p></div>
+   <div class="blk"><h2>Target water, ranked</h2>
+    <div class="fig">${pool(W.map(x=>x[0]))}</div>
+    <ol class="rank">${W.map(([k,t],i)=>`<li><span class="rk">${i+1}</span><div><b>${ZN[k]}</b><span class="p">${t}</span></div></li>`).join('')}</ol>
+    ${mods.length?`<ul class="mods">${mods.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>
+   <div class="blk"><h2>Presentation</h2>
+    <div class="tiles">${P.map(([a,b])=>`<div class="tile"><small>${a}</small><b>${b}</b></div>`).join('')}</div>
+    <p class="note">Bead size: ${why.join('; ')}${worm?' (applies to the secondary bead)':''}.</p></div>
+   <div class="blk"><h2>Terminal tackle</h2>
+    <div class="tiles">${T2.map(([a,b])=>`<div class="tile"><small>${a}</small><b>${b}</b></div>`).join('')}</div>
+    <p class="note">Hooks follow the TroutBeads bead-to-hook guide; worm hooks follow pink-worm rigging guides. Leader strength by clarity is a judgment call within the 6 to 10 lb fluorocarbon range guides recommend: lighter and longer in clear water, heavier and shorter in coloured or high water.</p></div>
+   <div class="blk"><h2>Adjustment sequence if no strikes</h2><ol class="seq">${seq.map(x=>`<li>${x}</li>`).join('')}</ol></div>
+   ${notes.length?`<div class="blk"><h2>Regulatory and site notes</h2><ul class="notes">${notes.map(x=>`<li>${x}</li>`).join('')}</ul><p class="note"><a href="${ZURL[river.z]}">Zone ${river.z} regulations summary</a></p></div>`:''}
+   ${notes.length?'':`<p class="note"><a href="${ZURL[river.z]}">Zone ${river.z} regulations summary</a></p>`}`;
+  if(typeof renderSpots==='function')renderSpots();
+}
+
+function pool(t){
+  const pos={head:[180,72],seam:[118,135],body:[190,135],tail:[180,205],inside:[62,150],eddy:[290,128],run:[180,245]};
+  const mk=t.map((k,i)=>{const[x,y]=pos[k];return`<circle cx="${x}" cy="${y}" r="12" fill="var(--rose)" stroke="var(--surf)" stroke-width="2.5"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" font-family="Inter">${i+1}</text>`}).join('');
+  const lab=(x,y,s,a)=>`<text x="${x}" y="${y}" text-anchor="${a||'middle'}" font-size="11" fill="var(--mute)" font-family="Inter">${s}</text>`;
+  return`<svg viewBox="0 0 360 260" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Schematic pool with ranked target water">
+   <rect width="360" height="260" fill="var(--bank)"/>
+   <path d="M125 0 L235 0 C248 35 298 62 322 108 C342 150 300 182 255 198 C232 210 226 228 222 260 L138 260 C134 228 128 210 105 198 C60 182 18 150 38 108 C62 62 112 35 125 0Z" fill="var(--w1)"/>
+   <path d="M152 50 C200 50 250 85 254 130 C256 170 214 182 180 182 C142 182 112 166 112 130 C112 90 122 55 152 50Z" fill="var(--w3)" opacity=".85"/>
+   <path d="M142 0 L218 0 L213 52 L147 52Z" fill="var(--w2)"/>
+   <path d="M150 224 L210 224 L216 260 L144 260Z" fill="var(--w2)" opacity=".8"/>
+   <circle cx="296" cy="112" r="7" fill="var(--mute)" opacity=".6"/>
+   <path d="M132 62 C112 106 114 152 140 182" fill="none" stroke="var(--mute)" stroke-dasharray="3 4" stroke-width="1.2"/>
+   ${lab(240,22,'Riffle','start')}${lab(304,98,'Boulder','start')}${lab(232,214,'Tailout','start')}${lab(46,100,'Bank edge','start')}${lab(100,252,'Flow ↓')}${lab(186,250,'Run','start')}
+   ${mk}</svg>`;
+}
+
+// ---- Fishing spots tab ----
+const WT={mouth:'River mouth / slow lower water',plunge:'Pool below a weir, dam or falls',pool:'Pool',run:'Run',bend:'Bend pool',marsh:'Slow marsh channel'};
+const R23='No fishing within 23 m downstream of a dam, weir, fishway or natural leap. Posted signs can set a longer distance.';
+const mkS=o=>['s',o];
+let SPOTS={
+credit:[['x','Lake Ontario'],['x','Lakeshore Rd'],
+ mkS({id:'c1',sn:'Port Credit',n:'Port Credit, west shore off Front St N',q:'Front Street North and Lakeshore Road West, Mississauga',w:['mouth'],sec:0,
+  f:'Lowest reach above the lake. Slow, lake-influenced water where fresh fish enter and rest.',c:'Busy for salmon at the mouth mid-July to September. Winter use not documented.',k:70,
+  src:[['Water Rangers site note','https://app.waterrangers.ca/locations/2002/notes'],['CRAA: below Hwy 403 open all year','https://www.craa.on.ca/fishing-regulations/'],['Port Credit mouth fishing','https://ontariofishingforums.com/articles.html/_/from-the-forum/port-credit-salmon-%e2%80%9cpier%e2%80%9d-fishing-tips-for-noobs-r36']]}),
+ ['x','QEW'],['x','Dundas St'],
+ mkS({id:'c2',sn:'Erindale Park',n:'Erindale Park',q:'Erindale Park, 1695 Dundas St W, Mississauga',w:['bend','pool'],sec:0,
+  f:'The river bends through the park. The city lists good pools and placed boulders. Ruins of the old hydro dam stand near the entrance.',c:'Heaviest on the river: up to about 250 anglers in a big run.',k:90,
+  src:[['City of Mississauga: fishing spots','https://www.mississauga.ca/?p=12175'],['Mississauga fisheries guide (PDF)','https://www.dev.visitmississauga.ca/wp-content/uploads/2021/07/fisheries.pdf'],['Fishing Hotspots: Credit River','https://thefishinguide.com/credit-river-fishing.php'],['Heritage Mississauga: Erindale dam','https://heritagemississauga.com/?p=13170']]}),
+ mkS({id:'c3',sn:'Riverwood',n:'Riverwood, east bank',q:'Riverwood, 4300 Riverwood Park Lane, Mississauga',w:['pool','run'],sec:0,
+  f:'Trails reach the east bank between Dundas St and Hwy 403. No published pool detail.',c:'Not documented.',k:75,
+  src:[['City of Mississauga: fishing spots','https://www.mississauga.ca/?p=12175'],['Study area Dundas St to Hwy 403 (PDF)','https://mississauga.ca/wp-content/uploads/2024/05/31141715/Appendix-C-Cultural-Heritage-Report.pdf']]}),
+ ['x','Hwy 403',1],
+ mkS({id:'c4',sn:'Streetsville',n:'Streetsville Memorial Park, below the dam',q:'Streetsville Memorial Park, Mississauga',w:['plunge','run'],sec:1,r:R23,
+  f:'Streetsville dam with the CRAA fish ladder. Wadeable water through the park.',c:'Not documented.',k:80,
+  src:[['CRAA: Streetsville fish ladder','https://www.craa.on.ca/?p=227'],['Visit Mississauga: fishing spots','https://visitmississauga.ca/family-fishing-week'],['23 m rule, MNR officer (2026)','https://www.cp24.com/news/2026/09/20/ont-man-fined-4500-suspended-from-fishing-for-5-years-after-conviction/']]}),
+ ['x','Britannia Rd',2],
+ mkS({id:'c5',sn:'Meadowvale CA',n:'Meadowvale Conservation Area',q:'Meadowvale Conservation Area, 1081 Old Derry Rd, Mississauga',w:['pool'],sec:2,
+  f:'Walk the bank between several pools.',c:'Not documented.',k:80,
+  src:[['Visit Mississauga: fishing spots','https://visitmississauga.ca/family-fishing-week']]}),
+ ['x','Hwy 407',3]],
+humber:[['x','Lake Ontario'],['x','Lakeshore Blvd'],
+ mkS({id:'h1',sn:"King's Mill Park",n:"King's Mill Park, south of Bloor St",q:"King's Mill Park, Toronto",w:['mouth','pool'],sec:0,
+  f:'Lowest reach below the weirs. Slower water down toward the marina and marshes.',c:'Not documented.',k:70,
+  src:[['Lower Humber guide','https://bluedotliving.com/explore-the-lower-humber-river/'],["King's Mill Park",'https://greatlakes.guide/points-of-interest/kings-mill-park']]}),
+ ['x','Bloor St'],
+ mkS({id:'h2',sn:'Old Mill',n:'Old Mill and Étienne Brûlé Park',q:'Etienne Brule Park, 13 Crosby Ave, Toronto',w:['plunge','pool'],sec:0,r:R23+' Signs at the Old Mill Dam were reported at 60 m.',
+  f:'About 1.5 m weir at the Old Mill Dam. Anglers fish the pool under the Old Mill Bridge. 5 to 6 more weirs below Eglinton Ave carry the same 23 m rule.',c:'Anglers cluster around the Old Mill bridge.',k:85,
+  src:[['Destination Ontario: Old Mill weir','https://www.destinationontario.com/en-ca/articles/where-watch-the-fall-salmon-run-ontario'],['MNR charges at Old Mill Dam','https://ontariofishingforums.com/threads/humber-river-fisherman-charged.14775'],['Toronto Star: pool under the bridge','https://keepcanadafishing.com/?p=572'],['Weirs below Eglinton','https://ontariofishingcommunity.com/topic/41793-when-does-old-mill-get-hot/page/2']]}),
+ ['x','Dundas St'],['x','Eglinton Ave',1],
+ mkS({id:'h3',sn:'Raymore Park',n:'Raymore Park fish ladder',q:'Raymore Park, 93 Raymore Dr, Toronto',w:['plunge','run'],sec:1,r:R23,
+  f:'TRCA fish ladder at the Raymore Park dam.',c:'Not documented.',k:75,
+  src:[['Raymore Park fish ladder','https://www.todocanada.ca/see-salmon-run-greater-toronto-area/amp/']]}),
+ ['x','Hwy 407',2]],
+bronte:[['x','Lake Ontario'],
+ mkS({id:'b1',sn:'Bronte west pier',n:'Bronte Harbour, west pier',q:'Bronte Harbour west pier, Oakville',w:['mouth'],sec:0,town:'oak',
+  f:'Creek mouth into the harbour. The only shore spot the town allows below Rebecca St.',c:'Not documented.',k:80,
+  src:[['Town of Oakville: where to fish','https://oakville.ca/culturerec/harbours.html']]}),
+ ['x','Lakeshore Rd',1,1],['x','Rebecca St'],
+ mkS({id:'b2',sn:'Petro Canada Park',n:'Petro Canada Park, north of Rebecca St',q:'Petro Canada Park, Oakville',w:['run','pool'],sec:1,
+  f:'Named by the town as a legal creek access. No published pool detail.',c:'Not documented.',k:75,
+  src:[['Town of Oakville: where to fish','https://oakville.ca/culturerec/harbours.html']]}),
+ ['x','QEW'],
+ mkS({id:'b3',sn:'Bronte Creek PP',n:'Bronte Creek Provincial Park, Half Moon Valley Trail',q:'Bronte Creek Provincial Park, 1219 Burloak Dr, Oakville',w:['pool','run'],sec:1,
+  f:'Creek at the bottom of a 50 m ravine. 1.5 km walk from parking lot F. Daily vehicle permit required.',c:'Park is busiest weekends 10 am to 4 pm (all visitors, not only anglers).',k:85,
+  src:[['Ontario Parks: trip planning','https://blog.ontarioparks.ca/?p=41396'],['Ontario Parks: Bronte Creek','https://ontarioparks.ca/park/brontecreek']]}),
+ ['x','Hwy 407',2],
+ mkS({id:'b4',sn:'Lowville Park',n:'Lowville Park',q:'Lowville Park, Burlington',w:['run','pool'],sec:2,
+  f:'Creek runs through the park. Fish sanctuary from Oct 1 to the Friday before the 4th Saturday in April.',c:'Not documented.',k:85,
+  src:[['Burlington Gazette: Lowville sanctuary','https://burlingtongazette.ca/bronte-creek-in-lowville-park-is-a-fish-sanctuary-poaching-is-however-taking-place-get-you-cell-phone-cameras-out']]}),
+ ['x','Progreston (CP rail)']],
+oak:[['x','Lake Ontario'],
+ mkS({id:'s1',sn:'Above harbour docks',n:'Lower Sixteen Mile, above Oakville Harbour docks',q:'Sixteen Mile Creek, Lakeshore Road East, Oakville',w:['mouth'],sec:0,town:'oak',r:'Town: at least 50 m above the last dock, not from a bridge or road. Tannery and Riverview park shorelines are off limits. The exact legal bank is not verified.',
+  f:'Slow lower creek between the harbour and Lakeshore Rd.',c:'Not documented.',k:45,
+  src:[['Town of Oakville: where to fish','https://oakville.ca/culturerec/harbours.html']]}),
+ ['x','Lakeshore Rd',1],['x','QEW'],
+ mkS({id:'s2',sn:'Lions Valley Park',n:'Lions Valley Park',q:'Lions Valley Park, 1227 Lions Valley Park Rd, Oakville',w:['run','pool'],sec:1,
+  f:'Wooded ravine under the Dundas St bridge. Trails follow the runs and pools.',c:'Not documented.',k:80,
+  src:[['Destination Ontario: Lions Valley','https://www.destinationontario.com/en-ca/articles/where-watch-the-fall-salmon-run-ontario'],['Halton: Lions Valley Park','https://halton.cioc.ca/record/OAK1672']]}),
+ ['x','Dundas St'],['x','Hwy 407']],
+etob:[['x','Lake Ontario'],
+ mkS({id:'e1',sn:'Marie Curtis Park',n:'Marie Curtis Park, creek mouth',q:'Marie Curtis Park, Toronto',w:['mouth'],sec:0,
+  f:'Creek mouth with sand beaches on either side.',c:'Not documented.',k:80,
+  src:[['blogTO: Etobicoke Creek Trail','https://media.blogto.com/city/2021/01/etobicoke-creek-trail-toronto'],['Etobicoke Creek','https://wikiwand.com/en/Etobicoke_Creek']]}),
+ ['x','Lakeshore Rd'],['x','CN rail'],
+ mkS({id:'e2',sn:'Etobicoke Valley Park',n:'Etobicoke Valley Park, east bank',q:'Etobicoke Valley Park, Toronto',w:['plunge','run'],sec:0,r:R23+' Anglers were reported fined for fishing below a structure on this creek in 2013.',
+  f:'East-bank park from the CN rail to the QEW. A waterfall and old dam sit beside the Toronto Golf Club.',c:'Not documented.',k:65,
+  src:[['Trail notes: Valley Park','https://mishylainescorneroftheworld.blogspot.com/2014/05/etobicoke-creek-trail-marie-curtis-and.html'],['Waterfall by Toronto Golf Club','https://en.wikipedia.com/wiki/Etobicoke_Creek'],['2013 fines report','https://ontariofishingcommunity.com/topic/70729-etobicoke-creek']]}),
+ ['x','QEW']],
+grind:[['x','Hamilton Harbour'],
+ mkS({id:'g1',sn:'Hendrie Valley',n:'Hendrie Valley (RBG), below Plains Rd',q:'Cherry Hill Gate, 1131 Plains Rd W, Burlington',w:['marsh','pool'],sec:0,
+  f:'Wide, slow channel through marsh and floodplain. RBG allows fishing at trail access points. Trails open 8 am to dusk; parking $3/h.',c:'Not documented.',k:70,
+  src:[['RBG: can I fish?','https://www.rbg.ca/?p=1764'],['RBG: Hendrie Valley','https://www.rbg.ca/visit/gardens-and-trails/nature-trails/hendrie-valley/'],['Grindstone channel','https://www.komoot.com/highlight/8134784']]}),
+ ['x','Plains Rd (Hwy 2)',1],['x','Waterdown Rd']],
+grand:[['x','Lake Erie'],
+ mkS({id:'gr1',sn:'Port Maitland',n:'Port Maitland, river mouth shoreline',q:'Port Maitland, Haldimand County, Ontario',w:['mouth'],sec:0,
+  f:'Grand River mouth at Lake Erie. GRCA lists shoreline fishing and a concrete ramp here. Fresh fish enter from the lake.',c:'Not documented.',k:65,r:'River water is Zone 16 (closes Dec 31); the lake off the piers is Zone 19.',
+  src:[['GRCA: fishing rivers and streams','https://grandriver.ca/outdoor-recreation/fishing/fishing-rivers-and-streams'],['Zone 19 regulations','https://www.ontario.ca/document/ontario-fishing-regulations-summary/fisheries-management-zone-19']]}),
+ mkS({id:'gr2',sn:'Byng Island CA',n:'Byng Island Conservation Area, below Dunnville Dam',q:'Byng Island Conservation Area, Dunnville',w:['plunge','pool'],sec:0,
+  f:'GRCA park with launches above and below the Dunnville Dam; rainbow trout listed among its species. About 7 km above Lake Erie.',c:'Not documented.',k:60,r:'No fishing within 23 m downstream of the dam. Park entry fees and winter hours not confirmed.',
+  src:[['GRCA: fishing conservation areas','https://grandriver.ca/outdoor-recreation/fishing/fishing-grand-river-conservation-areas']]}),
+ ['x','Dunnville Dam'],['x','Cayuga (Hwy 3)'],
+ mkS({id:'gr3',sn:'York Park',n:'York Park, below the Hwy 54 bridge',q:'York Park, Highway 54, York, Haldimand County',w:['run','pool'],sec:0,
+  f:'GRCA river access point just downstream of the bridge. Wide, wadeable water below Caledonia.',c:'Not documented.',k:75,
+  src:[['GRCA: river access points','https://www.grandriver.ca/en/outdoor-recreation/Routes-and-access-points.aspx'],['GRCA: fishing rivers and streams','https://grandriver.ca/outdoor-recreation/fishing/fishing-rivers-and-streams'],['Drift Outfitters: public access at York','https://driftoutfitters.com/blogs/river-resources/grand-river-middle-section']]}),
+ ['x','York (Hwy 54)'],
+ mkS({id:'gr4',sn:'Kinsmen Park, Caledonia',n:'Kinsmen Park, below the Caledonia Dam',q:'Kinsmen Park, Caithness Street East, Caledonia',w:['plunge','run'],sec:0,
+  f:'County-maintained river access just downstream of the dam. The water below the dam is the first barrier fresh fish reach.',c:'Very popular with steelhead anglers in fall (forum report).',k:80,r:'No fishing within 23 m downstream of the dam; obey GRCA dam signs.',
+  src:[['GRCA: river access points','https://www.grandriver.ca/en/outdoor-recreation/Routes-and-access-points.aspx'],['GRCA: caution at the Caledonia Dam','https://www.grandriver.ca/news/posts/grand-river-conservation-authority-grca-urges-caution-around-the-caledonia-dam/'],['Steelhead near the Caledonia dam (forum)','https://ontariofishingcommunity.com/topic/35515-river-rainbow-trout']]}),
+ ['x','Caledonia Dam'],
+ mkS({id:'gr5',sn:'Brant CA',n:'Brant Conservation Area, Brantford',q:'Brant Conservation Area, 1 Ballantyne Dr, Brantford',w:['plunge','run'],sec:0,
+  f:'GRCA park with river access at several places; rainbow trout listed. The Wilkes Dam is here.',c:'Not documented.',k:65,r:'Stay below the pedestrian bridge at the upstream (west) end of the park, or lures-only rules apply. No fishing within 23 m downstream of the Wilkes Dam. Fees and winter opening not confirmed.',
+  src:[['GRCA: fishing conservation areas','https://grandriver.ca/outdoor-recreation/fishing/fishing-grand-river-conservation-areas'],['GRCA: routes and dams','https://www.grandriver.ca/en/outdoor-recreation/Routes-and-access-points.aspx']]}),
+ ['x','Brant CA bridge',1],['x','Paris (Hwy 2)']],
+bigc:[['x','Long Point Bay'],['x','RR 21 Lynedoch',1],['x','Quance Dam']],
+otter:[['x','Lake Erie'],
+ mkS({id:'o1',sn:'Port Burwell piers',n:'Port Burwell piers',q:'Port Burwell pier, Bayham, Ontario',w:['mouth'],sec:0,
+  f:'Two piers on either side of the Big Otter Creek channel into Lake Erie. Fresh fish stage here before running the creek.',c:'Not documented.',k:70,r:'Lake Erie, Zone 19: rainbow trout open all year.',
+  src:[['Hooked Ontario: Port Burwell (FMZ 19)','https://www.hookedontario.ca/waters/port-burwell-lake-erie'],['Port Burwell piers','https://pixeoapp.com/location/port-burwell-pier/epm81w0my'],['Zone 19 regulations','https://www.ontario.ca/document/ontario-fishing-regulations-summary/fisheries-management-zone-19']]}),
+ mkS({id:'o2',sn:'Port Burwell village',n:'Big Otter Creek in Port Burwell (Hurley St)',q:'Hurley Street, Port Burwell, Ontario',w:['mouth'],sec:1,
+  f:'Lowest creek reach between the village and Port Burwell Provincial Park. Ontario Parks describes fishing along the creek mouth as limited.',c:'Not documented.',k:55,
+  src:[['Ontario Parks: Port Burwell activities','https://www.ontarioparks.ca/park/portburwell/activities'],['Hurley St creek access','https://www.todocanada.ca/port-burwell-provincial-park-2-5-km-long-beach-paradise-you-cant-miss/amp/']]}),
+ ['x','Hwy 19'],['x','Vienna'],['x','Tillsonburg line',1],['x','Black’s Dam']],
+spencer:[['x','Cootes Paradise'],
+ mkS({id:'p1',sn:'Below Cootes Dr',n:'Spencer below the Cootes Dr bridge (RBG)',q:'Cootes Drive bridge over Spencer Creek, Dundas',w:['marsh'],sec:0,
+  f:'Slow lower creek into Cootes Paradise marsh. RBG allows fishing only at trail access points.',c:'Not documented.',k:55,
+  src:[['RBG: can I fish?','https://www.rbg.ca/?p=1764'],['HCA: Lower Spencer','https://conservationhamilton.ca/wp-content/uploads/2017/01/Lower-Spencer-Fact-sheet.pdf']]}),
+ ['x','Cootes Dr (Hwy 102)',1],
+ mkS({id:'p2',sn:'HCA restored reach',n:'Lower Spencer trail, Thorpe St to Cootes Dr',q:'Spencer Creek Trail, Thorpe Street, Dundas',w:['pool','run'],sec:1,
+  f:'HCA dug new pools and spawning beds here in 2018 to restore bends; salmon habitat near Thorpe St.',c:'Not documented.',k:80,
+  src:[['Hamilton Spectator: restoration','https://www.pressreader.com/canada/the-hamilton-spectator/20181201/281629601336283'],['HCA project summary','https://conservationhamilton.ca/lower-spencer-fish-habitat-restoration-project-summary/']]}),
+ ['x','Thorpe St']]
+};
+const SH_SPOTS=SPOTS;if(TR[SP]&&TR[SP].spots)SPOTS=TR[SP].spots;
+const spList=rid=>SPOTS[rid].filter(x=>x[0]==='s').map(x=>x[1]);
+function spStat(rid,sp,T){
+  const r=RIVERS.find(x=>x.id===rid),reg=regStatus(r.s[sp.sec][1],T);
+  let open=reg.open,msg=reg.msg;
+  if(sp.town==='oak'){const md=T.getMonth()*100+T.getDate(),ok=md>=915||md<=415;
+    msg='Province: '+msg+'. Town: Oct 15 to May 15 only'+(ok?'':', closed now');if(!ok)open=false}
+  return{open,msg};
+}
+function fitOf(sp,pos){
+  if(SP!=='sh')return trFit(sp,pos);
+  const g=!SH||SH.band==='unk'?'mid':(SH.cold||SH.cooling)?'cold':(SH.band==='active'||SH.band==='warm')?'warm':'mid';
+  const W={cold:{pool:3,plunge:3,mouth:2,marsh:2,bend:2,run:1},mid:{pool:2,plunge:2,run:2,bend:2,mouth:2,marsh:1},warm:{run:3,plunge:2,pool:2,bend:2,mouth:1,marsh:1}}[g];
+  const t=sp.w.reduce((a,b)=>W[b]>W[a]?b:a);let s=W[t];
+  const why=[{cold:'cold water holds fish in deep, slow water',mid:'fish spread through pools and runs',warm:'active fish move into faster runs'}[g]];
+  const fl=SH?SH.flow:'normal',cl=SH?SH.clar:'';
+  if(fl==='high'||cl==='mud'){if(pos<0.4){s++;why.push('lower river gets fresh fish on high water')}if(t==='run')s--}
+  else if(fl==='dropping'){if(pos>=0.5){s++;why.push('fish spread upstream as it drops')}}
+  else if(fl==='low'){if(t==='pool'||t==='plunge'){s++;why.push('deepest water in low flow')}else if(t==='mouth'){s++;why.push('fish stage at the mouth waiting for rain')}else if(t==='run')s--}
+  if(SH&&SH.phase==='Winter holdover'){
+    if(SH.trig){if(pos<0.4){s++;why.push('fresh winter fish enter the lower river after rain or thaw')}}
+    else{if(t==='pool'||t==='plunge'){s++;why.push('winter holdovers in deep pools')}else if(t==='mouth'){s--}}
+  }
+  return{s:Math.max(0,Math.min(4,s)),t,why:WT[t]+': '+why.join('; ')};
+}
+const meter=s=>`<span class="fit" role="img" aria-label="Fit ${s} of 4">${[1,2,3,4].map(i=>`<i class="${i<=s?'on':''}"></i>`).join('')}</span>`;
+const vC=document.getElementById('vCond'),vS=document.getElementById('vSpots'),ft=document.getElementById('foot'),spSel=document.getElementById('spRiver'),spFig=document.getElementById('spFig');
+spSel.innerHTML=RIVERS.map(r=>`<option value="${r.id}">${r.n}</option>`).join('');
+try{const v=localStorage.getItem(spotKey());if(v&&SPOTS[v])spSel.value=v}catch(e){}
+function drawStrip(){
+  const rid=spSel.value,items=SPOTS[rid],T=SH?SH.T:new Date(),r=RIVERS.find(x=>x.id===rid);
+  const W=spFig.clientWidth||360,H=spFig.clientHeight||540,n=items.length,cx=Math.round(W*0.42);
+  const Y=i=>H-24-i*(H-48)/(n-1),X=i=>cx+(i%2?7:-7);
+  let sec=0,nf=false,segs='',marks='',k=0;
+  items.forEach((it,i)=>{
+    if(it[0]==='x'){if(it[2]!=null)sec=it[2];nf=!!it[3]}
+    if(i<n-1){const o=regStatus(r.s[sec][1],T).open;const col=nf?'var(--mute)':o===true?'var(--slate)':o===false?'var(--red)':'var(--amber)';
+      segs+=`<line x1="${X(i)}" y1="${Y(i)}" x2="${X(i+1)}" y2="${Y(i+1)}" stroke="${col}" stroke-width="8" stroke-linecap="round"${nf?' stroke-dasharray="2 9"':''}/>`}
+  });
+  items.forEach((it,i)=>{
+    const x=X(i),y=Y(i);
+    if(it[0]==='x')marks+=`<line x1="${x-15}" y1="${y}" x2="${x+15}" y2="${y}" stroke="var(--ink)" stroke-width="2"/><text x="${x-21}" y="${y+4}" text-anchor="end" font-size="12" fill="var(--mute)" font-family="Inter">${esc(it[1])}</text>`;
+    else{k++;const s=spStat(rid,it[1],T),c=s.open===true?'var(--slate)':s.open===false?'var(--red)':'var(--amber)';
+      marks+=`<circle cx="${x}" cy="${y}" r="12" fill="var(--surf)" stroke="${c}" stroke-width="3"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)" font-family="Inter">${k}</text><text x="${x+20}" y="${y+4}" font-size="13" font-weight="600" fill="var(--ink)" font-family="Inter">${esc(it[1].sn)}</text>`}
+  });
+  spFig.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Schematic of ${esc(r.n)} with spots and regulation boundaries">${segs}${marks}</svg>`;
+}
+const roS=new ResizeObserver(()=>{if(!vS.hidden)drawStrip()});roS.observe(spFig);
+function renderSpots(){
+  if(!vS||vS.hidden)return;
+  const T=SH?SH.T:new Date(),when=SH?SH.when:'today';
+  const all=[];
+  RIVERS.forEach(r=>{const l=spList(r.id);l.forEach((sp,i)=>{const s=spStat(r.id,sp,T);all.push({rid:r.id,rn:r.n,sp,s,f:fitOf(sp,l.length>1?i/(l.length-1):0)})})});
+  const best=all.filter(a=>a.s.open===true).sort((a,b)=>b.f.s-a.f.s||b.sp.k-a.sp.k).slice(0,5);
+  document.getElementById('spNote').textContent=SH?`Ranked for ${when}: water ${SH.tC===null?'temperature not entered':SH.tC.toFixed(1)+' °C'}, flow ${(L.flow[SH.flow]||'normal').toLowerCase()}, visibility ${L.clar[SH.clar]||'unknown'}. Change these on the Conditions tab.`:'Set conditions on the Conditions tab to rank spots.';
+  document.getElementById('spBest').innerHTML=best.length?best.map((a,i)=>`<li><button type="button" data-go="${a.rid}:${a.sp.id}"><span class="rk">${i+1}</span><span><b>${esc(a.sp.n)}</b> <span class="m">· ${esc(a.rn)}</span><br>${meter(a.f.s)}<span class="m">${esc(a.f.why)}</span></span></button></li>`).join(''):'<li class="sub">No spots open on this date.</li>';
+  const rid=spSel.value,l=spList(rid);
+  document.getElementById('spCards').innerHTML=l.length?'':`<article class="card"><p style="margin:0 0 6px;font-weight:650">No verified public access spot yet</p><p class="sub" style="margin:0">I found no published source naming a public place to fish this river. Check the Ministry's Fish ON-Line map and conservation authority sites, and get landowner permission on private land.</p></article>`;document.getElementById('spCards').innerHTML+=l.map((sp,i)=>{
+    const s=spStat(rid,sp,T),f=fitOf(sp,l.length>1?i/(l.length-1):0);
+    const pc=s.open===true?'p-open':s.open===false?'p-closed':'p-check',ps=s.open===true?'Open':s.open===false?'Closed':'Unverified';
+    return`<article class="card" id="sp-${sp.id}"><h3><span class="rk">${i+1}</span>${esc(sp.n)}<span class="pill ${pc}">${ps} ${when}</span></h3>
+    <dl class="kv"><dt>Season</dt><dd>${esc(s.msg)}</dd>
+    ${s.open===false?'':`<dt>Fit ${when}</dt><dd>${meter(f.s)}${esc(f.why)}</dd>`}
+    <dt>Water</dt><dd>${sp.w.map(x=>WT[x]).join(', ')}</dd><dt>Features</dt><dd>${esc(sp.f)}</dd>
+    ${sp.r?`<dt>Rules</dt><dd>${esc(sp.r)}</dd>`:''}<dt>Crowding</dt><dd>${esc(sp.c)}</dd>
+    <dt>Confidence</dt><dd>${sp.k}% that this is legal public water with these features</dd>
+    <dt>Sources</dt><dd>${sp.src.map(([a,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a>`).join('<br>')}</dd></dl>
+    <div class="acts"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(sp.q)}" target="_blank" rel="noopener">Open in Google Maps</a><button type="button" class="btn" data-assess="${rid}:${sp.sec}">Assess conditions here</button></div></article>`}).join('');
+  drawStrip();
+}
+spSel.addEventListener('change',()=>{try{localStorage.setItem(spotKey(),spSel.value)}catch(e){}renderSpots()});
+vS.addEventListener('click',e=>{
+  const a=e.target.closest('[data-assess]'),g=e.target.closest('[data-go]');
+  if(a){const[rid,sec]=a.dataset.assess.split(':');rSel.value=rid;fillSect();sSel.value=sec;build();location.hash='#plan';window.scrollTo(0,0)}
+  else if(g){const[rid,id]=g.dataset.go.split(':');spSel.value=rid;try{localStorage.setItem(spotKey(),rid)}catch(e){}renderSpots();const c=document.getElementById('sp-'+id);if(c)c.scrollIntoView({behavior:'smooth',block:'start'})}
+});
+// ---- Profiles, Best fish today, Day highlights ----
+const ORDER=['sh','rb','lb','bk','rr'];
+const PROF={
+ sh:{rar:2,find:'Lake-run rainbow trout in the lower Credit, Bronte, Sixteen Mile, Grand and the other tributaries on this tab. In the rivers from the fall run (mid-September) through winter to the spring spawning run (to about late April); few in summer.',size:'Typical 35 to 60 cm (14 to 24 in), 5 to 15 lb. Ontario record 18.5 kg (40.7 lb).',odds:'Best of all five from fall to spring, when they are the main fish in these rivers. Off-season (May to mid-September) odds are low.',lik:0,src:[['Ontario: rainbow trout (Great Lakes)','https://www.ontario.ca/page/rainbow-trout-great-lakes']]},
+ rb:{rar:3,find:'Wild and stocked browns in the Grand tailwater (Fergus, Elora), upper Credit, Conestogo below the dam and Whitemans Creek. Open fourth Saturday in April to Sep 30.',size:'Typical 35 to 60 cm (14 to 24 in), 1 to 3 lb. The Grand tailwater gives up many over 24 in each year.',odds:'Best of the resident trout in season. Brown trout are the most abundant trout in these streams, and about 40,000 are stocked a year in the Grand and Conestogo tailwaters.',lik:0,src:[['Ontario: brown trout','https://www.ontario.ca/page/brown-trout-inland'],['GRCA: tailwaters','https://www.grandriver.ca/our-watershed/fisheries-management/tailwater-fisheries/'],['Drift Outfitters','https://driftoutfitters.com/blogs/river-resources/grand-river-tailwater-section']]},
+ lb:{rar:4,find:'Big browns fresh from Lake Ontario and Lake Erie in the lower Credit, Humber, Bronte, Sixteen Mile, Grand and others. In the rivers mainly mid-October through November; a few hold into winter.',size:'Most river fish 4 to 5 lb, some 8 to 12 lb. The biggest trout you can realistically hook here.',odds:'Good in late October and November, low the rest of the year. Ontario stocks about 165,000 brown trout yearlings a year into Lake Ontario.',lik:0,src:[['Wired2fish: Ontario feeders','https://www.wired2fish.com/trout/ontarios-great-lakes-feeder-rivers-and-streams-are-loaded-with-spawning-trout'],['Lake Ontario stocking strategy','https://ontario.ca/files/2026-09/mnr-stocking-strategy-lake-ontario-en-2026-08-10.pdf']]},
+ bk:{rar:6,find:'Cold, spring-fed headwaters only: upper Credit (Belfountain above the dam, Upper Credit CA), Black Creek at Limehouse, Speed, Eramosa, Whitemans. Open fourth Saturday in April to Sep 30.',size:'Typical 15 to 40 cm (6 to 16 in), 1 to 3 lb at the top of that range.',odds:'Lower. Brook trout now hold only about 21% of their old range in the Lake Ontario basin, mostly headwaters, so there is less water to find them in.',lik:-0.5,src:[['Ontario: brook trout','https://www.ontario.ca/page/brook-trout'],['Wood, TRCA','https://trca.ca/app/uploads/2018/07/3-Wood-Brook-Trout-in-Ontario.pdf']]},
+ rr:{rar:8,find:'Listed in Whitemans Creek, the Grand tailwater and the upper Credit, but sources do not say whether these are true stream residents, stocked fish or young steelhead. Open fourth Saturday in April to Sep 30.',size:'Typical 20 to 40 cm (8 to 16 in), 1 to 3 lb.',odds:'Lowest and least certain of the five: no source documents a dependable resident rainbow fishery in these streams.',lik:-1,src:[['Ontario: rainbow trout','https://www.ontario.ca/page/rainbow-trout-inland'],['GRCA: rivers and streams','https://grandriver.ca/outdoor-recreation/fishing/fishing-rivers-and-streams']]}
+};
+const profEl=document.getElementById('prof');
+function seasonHtml(){
+ const now=new Date(),y=now.getFullYear(),o=fourthSat(y),o2=fourthSat(y+1);
+ const nextO=now>new Date(y,8,30,23,59)||now<o?(now<o?o:o2):null;
+ const dt=d=>d.toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'});
+ if(SP!=='lb'&&SP!=='sh'){const nm={rb:'Brown trout',bk:'Brook trout',rr:'Rainbow trout'}[SP],lim={rb:'S-5, C-2',bk:'S-5, C-2',rr:'S-2, C-1'}[SP];
+  return`<div class="blk" style="margin-top:12px;padding:14px"><h3 style="margin:0 0 6px">Open season</h3><p style="margin:0"><b>Fourth Saturday in April to Sep 30</b> on every water in this tab (zone-wide ${nm.toLowerCase()} season, limits ${lim}). ${nextO?`Closed now; next opener ${dt(nextO)}.`:`Open now; closes Sep 30.`}</p><p class="note">Special sections still change gear and limits (see Rules). Source: 2026 Zone 16 summary; ${y+1} dates are not verified until the ${y+1} summary is out.</p></div>`}
+ const G={all:['Open all year',[]],ext:['Fourth Saturday in April to Dec 31',[]],c403:['Fourth Saturday in April to Aug 14',[]],zone:['Fourth Saturday in April to Sep 30',[]]};
+ SH_RIVERS.forEach(r=>r.s.forEach(x=>{if(G[x[1]])G[x[1]][1].push(`${r.n}: ${x[0]}`)}));
+ return`<div class="blk" style="margin-top:12px;padding:14px"><h3 style="margin:0 0 6px">Open season, by section</h3>${Object.values(G).filter(g=>g[1].length).map(([h,l])=>`<p style="margin:8px 0 2px"><b>${h}</b></p><ul class="notes">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}<p class="note">Next fourth-Saturday opener: ${dt(now<o?o:o2)}. Grand River, Brantford to Lake Erie: brown and rainbow trout combined S-1, C-0 from Oct 1 to Dec 31. Some sections also have fish-sanctuary closures; see Rules. Source: 2026 Zone 16 summary.</p></div>`;
+}
+function renderProf(){
+ const p=PROF[SP];if(!p){profEl.innerHTML='';return}
+ const rk=ORDER.indexOf(SP)+1;
+ profEl.innerHTML=`<div class="blk prof"><div class="pf-h"><span class="rk">${p.rar}</span><div><h2 style="margin:0">${esc(TR[SP].nm)}</h2><span class="sub">Rarity ${p.rar} / 10 (10 = rarest)</span></div></div>
+ <div class="tiles pf-t" style="margin-top:12px"><div class="tile"><small>What you’ll find</small><b>${esc(p.find)}</b></div><div class="tile"><small>How big</small><b>${esc(p.size)}</b></div><div class="tile"><small>How likely</small><b>${esc(p.odds)}</b></div></div>${seasonHtml()}
+ <p class="note">Sources: ${p.src.map(([a,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a>`).join(' · ')}. Rarity is a judgment from these sources (steelhead 2, resident brown 3, lake-run brown 4, brook trout 6, resident rainbow 8); no Ontario source counts catches by species for these waters.</p></div>`;
+}
+// dry-run scoring of every species, river and section for the current window
+let DRY=false,LAST=null;
+function scoreAll(){
+ const keep={SP,RIVERS,SPOTS,SH,rh:rSel.innerHTML,rv:rSel.value,sh:sSel.innerHTML,sv:sSel.value,ph:tIn.placeholder,t:tIn.value,u:val('unit'),c:val('clar'),fd:fD.value,fs:fS.value,fe:fE.value};
+ const out=[],spots=[];const ck=n=>{const e=document.getElementById(n);if(e)e.checked=true};
+ const hubOn=!vB.hidden||!vH.hidden;
+ if(hubOn){tIn.value=hTemp.value;ck('unit-c');ck('clar-'+hClar.value);if(hDate.value){fD.value=hDate.value;fS.value=hStart.value||'07:00';fE.value=hEnd.value||'11:00'}}
+ try{for(const k of ORDER){SP=k;RIVERS=TR[k].rivers||SH_RIVERS;SPOTS=TR[k].spots||SH_SPOTS;
+  for(const r of RIVERS){rSel.innerHTML=`<option value="${r.id}">x</option>`;rSel.value=r.id;const res=[];
+   r.s.forEach((s,i)=>{sSel.innerHTML=`<option value="${i}">x</option>`;sSel.value=String(i);DRY=true;LAST=null;build();DRY=false;if(LAST){out.push({k,r,i,...LAST});res[i]=LAST}});
+   const l=spList(r.id);l.forEach((sp,j)=>{const R=res[sp.sec];if(!R)return;const st2=spStat(r.id,sp,R.shx.T);if(st2.open===false)return;
+    SH=R.shx;const f=fitOf(sp,l.length>1?j/(l.length-1):0);const adj=Math.max(0,Math.min(10,R.sc+PROF[k].lik+(f.s-2)*0.5));
+    spots.push({k,r,sp,sec:sp.sec,base:R.sc,adj,f,st:st2,R})})}}}
+ finally{DRY=false;SP=keep.SP;RIVERS=keep.RIVERS;SPOTS=keep.SPOTS;SH=keep.SH;rSel.innerHTML=keep.rh;rSel.value=keep.rv;sSel.innerHTML=keep.sh;sSel.value=keep.sv;tIn.placeholder=keep.ph;tIn.value=keep.t;ck('unit-'+(keep.u||'c'));ck('clar-'+(keep.c||'tint'));fD.value=keep.fd;fS.value=keep.fs;fE.value=keep.fe}
+ out.spots=spots;return out;
+}
+const hDate=document.getElementById('hDate'),hStart=document.getElementById('hStart'),hEnd=document.getElementById('hEnd'),hTemp=document.getElementById('hTemp'),hClar=document.getElementById('hClar'),hubBar=document.getElementById('hubBar');
+const vB=document.getElementById('vBest'),vH=document.getElementById('vHi');
+function renderBest(){
+ const all=scoreAll(),S=hDate.value?new Date(hDate.value+'T12:00'):new Date();
+ const rows=ORDER.map(k=>{const mine=all.filter(a=>a.k===k);const open=mine.filter(a=>a.reg.open!==false);const best=(open.length?open:mine).sort((a,b)=>b.sc-a.sc)[0];const lik=best.reg.open===false?0:PROF[k].lik;return{k,best,lik,adj:Math.max(0,best.sc+lik),nOpen:open.length,n:mine.length}}).sort((a,b)=>b.adj-a.adj||ORDER.indexOf(a.k)-ORDER.indexOf(b.k));
+ const tv=hTemp.value?`${hTemp.value} °C`:'not entered';
+ document.getElementById('bNote').textContent=`Ranked for ${S.toLocaleDateString('en-CA',{weekday:'short',month:'short',day:'numeric'})}, ${hStart.value} to ${hEnd.value}. Water temperature ${tv}, visibility ${L.clar[hClar.value]}.`;
+ document.getElementById('bList').innerHTML=rows.map((x,i)=>{const b=x.best,top=b.F.filter(f=>f[2]!==0).sort((p,q)=>Math.abs(q[2])-Math.abs(p[2])).slice(0,3);
+  return`<li class="card brow"><div class="b-h"><span class="rk">${i+1}</span><div class="b-n"><b>${esc(TR[x.k].nm)}</b><span class="sub">Rarity ${PROF[x.k].rar} / 10 · ${b.reg.open===false?'Closed everywhere on this date':`${x.nOpen} of ${x.n} sections open`} · ${esc(b.phase)}</span></div><div class="b-s"><span class="b-sc">${x.adj.toFixed(1)}</span><span class="badge r-${b.rating}">${b.rating}</span></div></div>
+  <div class="meter"><i style="left:${x.adj*10}%"></i></div>${x.lik?`<p class="sub" style="margin:8px 0 0">Conditions ${b.sc.toFixed(1)}, ${x.lik.toFixed(1)} for how common (${esc(PROF[x.k].odds.split(".")[0])})</p>`:""}
+  <p class="b-w">Best water: <b>${esc(b.r.n)}</b>, ${esc(b.r.s[b.i][0])}</p>
+  ${top.length?`<ul class="notes">${top.map(f=>`<li>${esc(f[0])} ${f[2]>0?'+':'−'}${Math.abs(f[2]).toFixed(1)}: ${esc(f[1])}</li>`).join('')}</ul>`:''}
+  <div class="acts"><button type="button" class="btn" data-open="${x.k}:${b.r.id}:${b.i}">Open ${esc(TR[x.k].nm)} conditions</button></div></li>`}).join('');
+}
+const openSec=e=>{const b=e.target.closest('[data-open]');if(!b)return;const[k,rid,i]=b.dataset.open.split(':');
+ try{const pk=k==='sh'?'shPlan':'trPlan_'+k;const s=JSON.parse(localStorage.getItem(pk)||'{}');s.river=rid;s.sect=i;localStorage.setItem(pk,JSON.stringify(s))}catch(e){}
+ location.hash='#plan';setSpecies(k);rSel.value=rid;fillSect();sSel.value=i;build();window.scrollTo(0,0)};vB.addEventListener('click',openSec);vH.addEventListener('click',openSec);
+function renderHi(){
+ const day=hDate.value||ymd(new Date()),[y,mo,d]=day.split('-').map(Number),D0=new Date(y,mo-1,d),S=new Date(y,mo-1,d,6),E=new Date(y,mo-1,d,18);
+ const dl=D0.toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric'});
+ const all=scoreAll(),sp=all.spots.sort((a,b)=>b.adj-a.adj||ORDER.indexOf(a.k)-ORDER.indexOf(b.k)||b.sp.k-a.sp.k);const good=sp.filter(x=>x.adj>=5).slice(0,10);
+ document.getElementById('hNote').textContent=`${dl}, ${hStart.value} to ${hEnd.value}. Every public spot on the fish tabs, scored for each fish that uses it. Showing spots at 5 / 10 or better.`;
+ const prob=x=>x>=7.5?'High':x>=5?'Moderate':'Low';
+ document.getElementById('hSpots').innerHTML=(good.length?good:sp.slice(0,3)).map((x,i)=>`<li class="card brow" data-k="${x.k}"><div class="b-h"><span class="rk">${i+1}</span><div class="b-n"><b>${esc(x.sp.n)}</b><span class="sub">${esc(TR[x.k].nm)} · ${esc(x.r.n)} · ${esc(x.r.s[x.sec][0])}</span></div><div class="b-s"><span class="b-sc">${x.adj.toFixed(1)}</span><span class="badge r-${prob(x.adj)}">${prob(x.adj)} odds</span></div></div>
+  <div class="meter"><i style="left:${x.adj*10}%"></i></div>
+  <dl class="kv" style="margin-top:12px"><dt>Why</dt><dd>${meter(x.f.s)}${esc(x.f.why)}</dd><dt>Score</dt><dd>Conditions ${x.base.toFixed(1)}${PROF[x.k].lik?`, ${PROF[x.k].lik} for how common`:''}, ${x.f.s>=2?'+':'−'}${Math.abs((x.f.s-2)*0.5).toFixed(1)} for spot fit</dd><dt>Season</dt><dd>${esc(x.st.msg)}</dd>${x.sp.r?`<dt>Rules</dt><dd>${esc(x.sp.r)}</dd>`:''}</dl>
+  <div class="acts"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.sp.q)}" target="_blank" rel="noopener">Open in Google Maps</a><button type="button" class="btn" data-open="${x.k}:${x.r.id}:${x.sec}">Open ${esc(TR[x.k].nm)} conditions</button></div></li>`).join('')+(good.length?'':'<li class="sub" style="padding:0 4px">No spot reaches 5 / 10 for this window; the three closest are shown.</li>');
+ const ageTxt=u=>{if(!u)return'no data stored';const a=(Date.now()-new Date(u))/HR;return a<1?'updated under 1 h ago':`updated ${Math.round(a)} h ago`+(a>6?' (older than 6 h: not used for scores)':'')};
+ const hl=[];
+ // seasons
+ const seas=ORDER.map(k=>{const rv=TR[k].rivers||SH_RIVERS;let o=0,n=0,cl=[];rv.forEach(r=>r.s.forEach(s=>{n++;const g=regStatus(s[1],D0);if(g.open!==false)o++;if(g.closing)cl.push(r.n)}));const md=(mo)*100+d;const ph=k==='sh'?(md>=915&&md<=1130?'Fall run':(md>=1201||md<=229)?'Winter holdover':md>=301&&md<=420?'Spring run':md>=421&&md<=531?'Post-spawn dropbacks':'Off-season'):(()=>{const keep=SP;SP=k;const p=trPhase(md);SP=keep;return p})();return{k,o,n,cl,ph}});
+ seas.filter(x=>x.cl.length).forEach(x=>hl.push(`${TR[x.k].nm}: closing soon on ${[...new Set(x.cl)].join(', ')}`));
+ seas.filter(x=>x.o===0).forEach(x=>hl.push(`${TR[x.k].nm}: closed on every listed water`));
+ // weather by area
+ const areas=[...new Set(ORDER.flatMap(k=>(TR[k].rivers||SH_RIVERS).map(r=>WXMAP[r.id])))].filter(Boolean);
+ const wrows=areas.map(a=>{const l=WX&&WX.locations&&WX.locations[a];if(!l)return null;const dy=l.log&&l.log[day+'|day'],nt=l.log&&l.log[ymd(new Date(D0-DAYMS))+'|night'];
+  const rs=rainSeries(a);const r72=rs?rs.sum(new Date(S-72*HR),S):null,r24=rs?rs.sum(S,E):null;
+  if(nt&&num(nt.tempC)!==null&&nt.tempC<=-5)hl.push(`Hard frost at ${l.place}: overnight low ${nt.tempC} °C. Slow water until mid-day.`);
+  if(r72!==null&&r72>=10)hl.push(`${r72} mm rain in the 72 h before at ${l.place}: rivers up, fresh lake-run fish likely.`);
+  if(dy&&Math.max(num(dy.gustKmh)||0,num(dy.windKmh)||0)>=50)hl.push(`Strong wind at ${l.place}: gusts ${dy.gustKmh||dy.windKmh} km/h. Pick sheltered reaches.`);
+  if(dy&&/heavy|thunder/i.test(dy.cond||''))hl.push(`${l.place}: ${dy.cond}. Rivers likely to rise and colour.`);
+  return`<tr><td class="f">${esc(l.place)}</td><td>${dy?esc(dy.cond||''):'No forecast'}</td><td class="num">${dy&&num(dy.tempC)!==null?dy.tempC+' °C':'n/a'}</td><td class="num">${nt&&num(nt.tempC)!==null?nt.tempC+' °C':'n/a'}</td><td class="num">${dy&&(dy.windKmh||dy.gustKmh)?`${dy.windKmh||''}${dy.gustKmh?' g'+dy.gustKmh:''}`:'n/a'}</td><td class="num">${r72===null?'n/a':r72+' mm'}</td><td class="num">${r24===null?'n/a':r24+' mm'}</td></tr>`}).filter(Boolean);
+ // flow
+ const frows=SH_RIVERS.map(r=>{const g=FL&&FL.rivers&&FL.rivers[r.id];if(!g)return null;const f=gaugeFlow(r.id,new Date(),null);const cls=f&&!f.stale&&f.cls?L.flow[f.cls]:f&&f.stale?'Stale':'Level only';
+  if(f&&!f.stale&&(f.cls==='dropping'))hl.push(`${r.n} is dropping after a rise: prime for lake-run fish.`);if(f&&!f.stale&&f.cls==='high')hl.push(`${r.n} is high: fish the banks, or another river.`);
+  return`<tr><td class="f">${esc(r.n)}</td><td>${esc(g.name)}</td><td class="num">${esc(cls)}</td><td class="in">${f&&f.read?esc(f.read.replace(g.name+' ','')):''}</td></tr>`}).filter(Boolean);
+ const best=(()=>{try{const a=all.filter(x=>x.reg.open!==false).map(x=>({...x,adj:Math.max(0,x.sc+PROF[x.k].lik)})).sort((p,q)=>q.adj-p.adj)[0];return a?`${TR[a.k].nm} on the ${a.r.n} (${a.r.s[a.i][0]}), ${a.adj.toFixed(1)} / 10`:null}catch(e){return null}})();
+ 
+ document.getElementById('hList').innerHTML=hl.length?hl.map(x=>`<li>${esc(x)}</li>`).join(''):'<li>No standout conditions in the stored data for this date.</li>';
+ document.getElementById('hSeas').innerHTML=seas.map(x=>`<tr><td class="f">${esc(TR[x.k].nm)}</td><td>${esc(x.ph)}</td><td class="num">${x.o} of ${x.n}</td></tr>`).join('');
+ document.getElementById('hWx').innerHTML=wrows.length?wrows.join(''):'<tr><td colspan="7" class="in">No weather stored for this page yet.</td></tr>';
+ document.getElementById('hWxAge').textContent=`Environment Canada forecasts, ${ageTxt(WX&&WX.updated)}; rain ${ageTxt(RN&&RN.updated)}.`;
+ document.getElementById('hFl').innerHTML=frows.length?frows.join(''):'<tr><td colspan="4" class="in">No gauge readings stored for this page yet.</td></tr>';
+ document.getElementById('hFlAge').textContent=`Water Survey of Canada gauges, ${ageTxt(FL&&FL.updated)}. Readings are the latest, not a forecast for the chosen date. No gauges are stored for the resident trout waters.`;
+}
+// ---- Trout forms: conditions engine ----
+const TB={
+ lb:[[1.5,'ice',-2],[4,'cold',-1],[7,'cool',0],[11,'run',1.5],[15,'mild',0.5],[Infinity,'warm',-0.5]],
+ rb:[[4,'cold',-1.5],[8,'cool',-0.5],[12,'fair',0.5],[18,'opt',1.5],[20,'stress',-1],[Infinity,'hot',-3]],
+ bk:[[4,'cold',-1.5],[8,'cool',-0.5],[11,'fair',0.5],[16,'opt',1.5],[18,'warm',0],[20,'stress',-1],[Infinity,'hot',-3]],
+ rr:[[4,'cold',-1.5],[8,'cool',-0.5],[12,'fair',0.5],[18,'opt',1.5],[20,'stress',-1],[Infinity,'hot',-3]]
+};
+const TBL={ice:'near freezing',cold:'cold',cool:'cool',run:'run and spawning range',mild:'mild',warm:'warm for in-river fish',fair:'fair',opt:'optimal range',stress:'stress zone',hot:'too warm to target trout'};
+function trPhase(md){
+ if(SP==='lb')return md>=915&&md<=1014?'Staging and early run':md>=1015&&md<=1130?'Peak fall run and spawn':(md>=1201||md<=229)?'Winter holdover':md>=301&&md<=430?'Spring (few lake-run browns)':'Off-season (fish in the lake)';
+ return md>=401&&md<=531?'Spring':md>=601&&md<=831?'Summer':md>=901&&md<=930?'Late season':'Outside the zone-wide season';
+}
+function troutReport(C){
+ const{S,E,T,now,tmr,m,h,hrs,dlab,whenLab,season,md,todOf,tC,tSrc,river,sec,reg,loc,ageH,fresh,wq,w,gf,flow,flowNote,sky,skyNote,wind,windNote}=C;
+ const{clar,trend}=st,lb=SP==='lb',res=!lb,lures=sec[3]==='lures';
+ const phase=trPhase(md),run=lb&&(phase.startsWith('Staging')||phase.startsWith('Peak'));
+ const bnd=tC===null?['','unk',0]:TB[SP].find(b=>tC<=b[0]);const band=bnd[1];
+ const cold=['ice','cold','cool'].includes(band)&&!(lb&&band==='cool'),hot=band==='hot',stress=band==='stress';
+ const g=band==='unk'?'mid':cold?'cold':(hot||stress)?'hot':['opt','run','mild','warm'].includes(band)?'warm':'mid';
+ const frost=w&&w.lowPrev!==null&&w.lowPrev<=-5&&h<14,melt=w&&w.snow72&&w.hiT!==null&&w.hiT>=5;
+ const lowLight=['cloud','fog','lrain'].includes(sky);
+ const F=[];const add=(f,r,p)=>F.push([f,r,p]);
+ add('Water temperature',tC===null?'Not entered':`${tC.toFixed(1)} °C, ${TBL[band]}`+(tSrc==='sensor'?' (CVC sensor)':''),bnd[2]);
+ let tp=0;if(lb&&run&&(tC===null||tC>=4))tp={down:1,up:-0.5}[trend]||0;else if(res&&tC!==null&&tC>=16)tp={down:1,up:-1}[trend]||0;else tp={up:1,down:-1}[trend]||0;
+ add('Water temp trend',(L.trend[trend]||'Unknown')+(lb&&run?' (falling water starts runs)':res&&tC!==null&&tC>=16?' (cooling helps in warm water)':''),tp);
+ const VIS={lb:{mud:-2,stain:flow==='dropping'?1.5:1,tint:1.5,clear:-0.5},rb:{mud:-2,stain:1,tint:1,clear:0},bk:{mud:-3,stain:-1,tint:1,clear:0.5},rr:{mud:-2.5,stain:0.5,tint:1.5,clear:0}}[SP];
+ add('Visibility',(L.clar[clar]||'Unknown')+(wq&&wq.nOk?` (sensor ${wq.ntu} NTU)`:''),VIS[clar]||0);
+ const FLP={lb:{dropping:2,rising:run?1:0.5,high:-1,low:-1},rb:{dropping:1,high:-1.5,low:-1},bk:{dropping:0.5,high:-1.5,low:-1},rr:{dropping:1,rising:0.5,high:-1.5,low:-1}}[SP];
+ add('Flow',(L.flow[flow]||'Unknown')+(flowNote?` (${flowNote})`:''),FLP[flow]||0);
+ const sunP=lb?(cold?0.5:(clar==='clear'||clar==='tint')?-0.5:0):SP==='rb'?((clar==='clear'||clar==='tint')?-1:-0.5):((clar==='clear'||clar==='tint')?-0.5:0);
+ add('Conditions',L.sky[sky]+(skyNote?` (${skyNote})`:''),{cloud:SP==='rb'?1:0.5,fog:0.5,lrain:0.5,mixed:0,hrain:-0.5,snow:0,frz:-1,sun:sunP}[sky]);
+ const todPts=x=>{const t=todOf(x),ww=['Late morning','Midday','Afternoon'].includes(t),edge=t==='Early morning'||t==='Evening';
+  if(lb)return (cold||phase==='Winter holdover')?(ww?0.5:-0.5):edge?0.25:0;
+  if(tC!==null&&tC<8)return ww?0.5:-0.25;
+  if(SP==='rb')return edge?1:t==='Midday'?-0.5:0;
+  if(tC!==null&&tC>=18)return t==='Early morning'?0.5:(t==='Midday'||t==='Afternoon')?-0.5:0;return 0};
+ const todAvg=Math.round(hrs.reduce((a,x)=>a+todPts(x),0)/Math.max(1,hrs.length)*20)/20;
+ add('Time of day',`${hm(S)} to ${hm(E)} (avg of ${hrs.length} h)`,todAvg);
+ add(lb?'Run phase':'Season phase',phase,lb?({'Peak fall run and spawn':1,'Staging and early run':0,'Winter holdover':-1}[phase]??(phase.startsWith('Spring')?-2:-3)):0);
+ add('Wind',L.wind[wind]+(windNote?` (${windNote})`:''),{strong:-0.5,mod:-0.25}[wind]||0);
+ let trig=null;
+ if(lb&&(run||phase==='Winter holdover')){
+  if(!w)add('Fresh-fish trigger','No weather data',0);
+  else{const r=Math.round((w.r24+w.r72)*10)/10;trig=r>=10?`${r} mm rain in 72 h`:(phase==='Winter holdover'&&w.thaw)?`Thaw: high ${w.thaw.h} °C after ${w.thaw.l} °C`:null;add('Fresh-fish trigger',trig||'None in 72 h',trig?0.5:0)}
+ }
+ if(w){
+  add('Rain, 24 h from start',w.next?`${w.next} mm forecast${w.inWin?`, ${w.inWin} mm in window`:''}`:'None forecast',w.next>=10?-1:w.next>=5?-0.5:0);
+  const dT=w.hiT!==null&&w.hiP!==null?w.hiT-w.hiP:null;
+  add('Air temp trend',dT===null?'Insufficient history':`High ${w.hiP} to ${w.hiT} °C`+(trend!=='na'?' (water trend used)':''),trend==='na'&&dT!==null?(dT>=3?0.5:dT<=-3?-0.5:0):0);
+  add('Overnight low',w.lowPrev===null?'Not available':`${w.lowPrev} °C`,frost?-0.5:0);
+  add('Snowmelt',melt?'Snow in 72 h, high ≥ 5 °C':'None indicated',melt?-0.5:0);
+  add('Pressure',loc.tendency?`${num(loc.pressureKpa)??''} kPa, ${loc.tendency} (unweighted)`:'Unweighted',0);
+ }else add('Forecast data',!loc?(WXstate==='loading'?'Loading':'Unavailable'):fresh?'No forecast for this window':`Data ${Math.round(ageH)} h old`,0);
+ const raw=5+F.reduce((a,f)=>a+f[2],0);
+ let sc=Math.max(1,Math.min(10,raw));if(res&&hot)sc=Math.min(sc,2);if(reg.open===false)sc=0;
+ const rating=reg.open===false?'Closed':reg.open===null?'Unverified':sc>=7.5?'High':sc>=5?'Moderate':'Low';
+ if(DRY){LAST={sc,rating,reg,phase,F,shx:{band,flow,clar,cooling:trend==='down',cold,T,tC,tmr,when:dlab,phase,trig,g,run}};return}
+ SH={band,flow,clar,cooling:trend==='down',cold,T,tC,tmr,when:dlab,phase,trig,g,run};
+
+ // target water
+ let W;const hiw=flow==='high'||clar==='mud';
+ const HIGH=[['inside','Current breaks along the banks and inside bends'],['eddy','Behind boulders and submerged logs'],['body','Slower pools']];
+ if(lb){
+  if(hiw)W=HIGH;
+  else if(flow==='low')W=[['body','Deepest pools; few fish move until rain'],['eddy','Undercut banks, root balls, dark water under bridges'],['tail','Tailouts']];
+  else if(flow==='dropping')W=[['run','Deeper runs as the river drops and clears'],['tail','Tailouts'],['eddy','Undercut banks, root balls, logs']];
+  else if(phase.startsWith('Staging'))W=[['body','Slow lower-river water ("frog water") where browns stage'],['eddy','Undercut edges, root balls, logs'],['tail','Tailouts']];
+  else if(cold||phase==='Winter holdover')W=[['body','Deep, slow pools'],['eddy','Undercut banks and wood'],['tail','Tailouts']];
+  else W=[['eddy','Undercut edges, root balls, logs, dark water under bridges'],['run','Deeper runs'],['tail','Tailouts']];
+  if(clar==='stain'&&!hiw)W.unshift(['inside','Shaded bank edges with wood and undercuts']);
+  if(sky==='sun'&&(clar==='clear'||clar==='tint'))W.unshift(['eddy','Shade: overhanging cover, dark water under bridges']);
+ }else if(hiw)W=[['inside','Slow bank margins'],['eddy','Behind boulders, logs and undercut banks'],['body','Slower pools']];
+ else if(SP==='bk'){
+  if(hot||stress||band==='warm'||phase==='Summer')W=[['head','Cold pool at the base of falls and rapids'],['eddy','Under overhanging branches, logs and rocks'],['body','Deep, cold pool water']];
+  else if(cold)W=[['body','Cool, quiet pools between runs of fast water'],['eddy','Cover: logs, rocks, overhanging branches'],['tail','Pool tail']];
+  else W=[['head','Riffles: trout move up from pools to feed on insects as water warms'],['body','Cool, quiet pools between runs of fast water'],['eddy','Overhanging trees, submerged wood, rocks']];
+ }else if(SP==='rb'){
+  if(hot||stress)W=[['head','Riffles and pool heads (most oxygen)'],['eddy','Shade and cover'],['body','Deeper pool body']];
+  else if(cold)W=[['body','Deep, slow pools'],['eddy','Slow water tight to cover'],['tail','Tailouts']];
+  else if(lowLight||hrs.some(x=>['Early morning','Evening'].includes(todOf(x))))W=[['head','Riffle and pool head: browns move out to feed in low light'],['tail','Tailout flats'],['eddy','Undercut banks and wood']];
+  else W=[['eddy','Slow water beside cover: undercut banks, root balls, logs, bottom hidden'],['seam','Slow side of seams below riffles'],['body','Pool body']];
+ }else{
+  if(hot||stress)W=[['head','Riffles and pool heads (most oxygen)'],['run','Shaded runs'],['seam','Seam beside the fast water']];
+  else if(cold)W=[['body','Pool body'],['tail','Tailouts'],['seam','Slow side of seams']];
+  else W=[['run','Swift, broken-surface runs'],['head','Riffles and pool heads'],['seam','Seam beside the fast water']];
+ }
+ const seen=new Set();W=W.filter(([k])=>!seen.has(k)&&seen.add(k)).slice(0,3);
+ const mods=[];
+ if(lb&&flow==='low')mods.push('River mouths: browns stage off the mouth waiting for rain');
+ if(trig)mods.push('Lower river: fresh fish entering after rain');
+ if(lb&&(flow==='dropping'||trig))mods.push('Best window: the first 24 to 48 h after a rain, once the water starts to clear');
+ if(reg.closing)mods.push('Section closes soon; check the date before fishing');
+ if(wind==='strong'||wind==='mod')mods.push('Wind-sheltered reaches (high banks, tree cover)');
+ if(sky==='hrain')mods.push('Expect the river to rise and colour during the day');
+ if(frost)mods.push(`Slowest water until mid-day (overnight low ${w.lowPrev} °C)`);
+ if(res&&(hot||stress))mods.push('Spring-fed and shaded reaches stay coldest');
+ if(SP==='rr'&&!hiw&&!cold)mods.push('Rainbows favour swift, turbulent water');
+ if(SP==='grandtw'||river.id==='grandtw')mods.push('Shand Dam releases can raise the river fast: watch the water level');
+
+ // presentation
+ const LAD=[6,8,10,12,14],HOOK={6:'#12 to #10',8:'#10 to #8',10:'#8 to #6',12:'#6 to #4',14:'#4 to #2'};
+ let P,T2,seq,why='';
+ if(lb){
+  const r={clear:[0,0],tint:[0,1],stain:[2,3],mud:[3,3]}[clar]||[0,1];let[lo,hi]=r;if(flow==='high'&&clar!=='mud'){lo=Math.max(lo,2);hi=3}
+  const bead=lo===hi?`${LAD[lo]} mm`:`${LAD[lo]} to ${LAD[hi]} mm`;
+  const col={clear:'Peach, natural cream, washed-out pink',tint:'Peach, light orange',stain:'Chartreuse, orange, peach',mud:'Chartreuse'}[clar]||'Peach';
+  why=`Bead size: smaller beads for low or clear water, larger for high or stained water (OnTheWater; Wired2fish).${sky==='snow'?' After snow, fly anglers report blue egg patterns working (OnTheWater).':''}`;
+  P=hiw?[['Primary','Spawn sac or big streamer'],['Size','Large; heavy streamer for deep, murky water'],['Colour','Chartreuse or orange sac; dark streamer (olive, brown, black)'],['Secondary','Bead, 12 mm, chartreuse']]
+   :[['Primary','Bead'],['Size',bead],['Colour',col],['Secondary',clar==='clear'?'Egg sac with a few eggs (finicky fish)':'In-line spinner #3 to #4: gold/orange, silver/blue, black/chartreuse']];
+  P.push(['Also','Nightcrawler on a #8 to #10 hook under a slip float']);
+  P.push(['Also',(cold||phase==='Winter holdover')?'Stonefly nymph, dead-drifted':'Woolly bugger: olive, brown or black']);
+  const LEAD={clear:'6 lb',tint:'8 lb',stain:'8 to 10 lb',mud:'10 to 12 lb'}[clar]||'8 lb';
+  T2=[['Hook, bead',lo===hi?`${HOOK[LAD[lo]]} for ${LAD[lo]} mm`:`${HOOK[LAD[lo]]} for ${LAD[lo]} mm; ${HOOK[LAD[hi]]} for ${LAD[hi]} mm`],['Bead position','Pegged 2 to 3 in above the hook'],['Leader',`${LEAD} fluorocarbon`],['Mainline','10 to 12 lb monofilament'],['Float rod','10 to 13 ft; smaller float on small creeks'],['Shot',(flow==='high'||flow==='rising')?'Bulk the shot to get down fast':'Spread the shot, ticking bottom on a drag-free drift']];
+  seq=clar==='clear'?['Depth','Drift speed','Size down','More natural colour','Lighter leader','Spinner or streamer','Relocate']:['Depth','Drift speed','Brighter colour (chartreuse)','Size up','Spawn sac or streamer','Relocate'];
+ }else{
+  const bait=lures?'Not allowed here: artificial lures only':'Allowed (zone-wide rules)';
+  if(SP==='rb'){
+   P=hiw?[['Primary','Streamer or minnow plug'],['Colour','Dark: black, olive, brown'],['Secondary',lures?'In-line spinner':'Worm']]
+    :clar==='stain'?[['Primary','Streamer'],['Colour','Olive, brown or black'],['Secondary','In-line spinner or small spoon']]
+    :(sky==='sun'&&clar==='clear')?[['Primary','Nymph, dead-drifted'],['Colour','Natural, drab'],['Secondary','Small spinner cast upstream']]
+    :[['Primary','Dry fly when fish are rising; nymph when not'],['Colour','Match the insects on the water'],['Secondary','Small minnow plug or spinner']];
+  }else if(SP==='bk'){
+   P=hiw?[['Primary',lures?'Small spinner':'Worm (natural bait works best in high water)'],['Colour','Bright in coloured water'],['Secondary',lures?'Small spoon or jig':'Small spinner']]
+    :(tC!==null&&tC>=11&&(clar==='clear'||clar==='tint'))?[['Primary','Flies (dry or nymph)'],['Colour','Match the insects on the water'],['Secondary','Small spinner']]
+    :[['Primary','Small spinner or spoon'],['Colour','Natural or bright, by clarity'],['Secondary',lures?'Jig or small plug':'Worm']];
+  }else{
+   P=hiw?[['Primary',lures?'Spinner or plug':'Worm or salmon-egg bait'],['Colour','Bright in coloured water'],['Secondary','Yarn fly']]
+    :cold?[['Primary',lures?'Yarn fly, dead-drifted':'Salmon-egg bait or yarn fly, dead-drifted'],['Colour','Orange, pink, natural'],['Secondary','Spinner, slow retrieve']]
+    :clar==='stain'?[['Primary','Spinner'],['Colour','Bright blade in coloured water'],['Secondary','Yarn fly']]
+    :[['Primary','Dry fly floated downstream with the current'],['Colour','Match the insects on the water'],['Secondary','Small spinner or spoon']];
+  }
+  P.push(['Bait',bait]);
+  T2=[['Rod','7 ft light-action spinning, or fly rod as water warms'],['Line','4 to 8 lb'],['Hook',lures?'1 barbless hook (required)':'Single hook; barbless makes release easier'],...(SP==='rb'&&river.id==='grandtw'?[['Net','Large: many browns over 24 in are caught each year']]:[])];
+  seq=['Depth','Drift or retrieve speed','Smaller fly or lure','Colour','Fish tighter to cover','Relocate'];
+  why=SP==='rb'?'Ontario lists spinners, spoons, jigs, small minnow plugs, flies, worms and roe for brown trout; Drift Outfitters: dries for rising browns, streamers and nymphs on the Grand tailwater. Fly sizes are not set because no source ties them to conditions.':SP==='bk'?'Ontario: worms, minnows, leeches and insects as bait; flies, plugs, spoons, jigs and spinners as lures; natural bait in high water; flies as the water warms.':'Ontario: rainbows rise readily to a dry fly floated downstream; they also take spinners, plugs, salmon-egg baits, yarn flies, spoons and worms.';
+ }
+ const pc=reg.open===true?'p-open':reg.open===false?'p-closed':'p-check',ps=reg.open===true?'Open':reg.open===false?'Closed':'Unverified';
+ const notes=[res&&hot?'Water above 20 °C: trout feed less and are very vulnerable to handling stress. Maryland DNR advises targeting other species until it cools.':'',res&&stress?'Stress zone (about 18 to 20 °C): fish early, keep fish in the water and release quickly (Maryland DNR).':'',sec[2],lures?'Live bait not permitted in this section.':'',lb&&(phase.startsWith('Peak')||phase==='Winter holdover')?'Brown trout spawn October to February: avoid wading on redds (clean gravel patches).':'',SP==='bk'&&phase==='Late season'?'Brook trout spawn in fall: avoid wading on clean gravel.':'',SP==='rr'?'Not verified: whether the rainbows in these waters are stream-resident, stocked or young steelhead. Sources list rainbow trout here but do not say which.':'',SP==='bk'?'Lake-run (coaster) brook trout: once in Lakes Ontario, Erie and Huron, now greatly reduced; no fishable run in southern Ontario is documented, so there is no lake-run tab.':''].filter(Boolean);
+ const sg2=x=>x===0?'±0.0':sg(x);
+ document.getElementById('rep').innerHTML=`
+   <div class="hero">
+    <div class="hl"><div class="where"><strong>${river.n}</strong><span>${sec[0]}</span></div><span class="pill ${pc}">${ps}</span></div>
+    <div class="hs"><div class="n">${sc.toFixed(1)}<small> / 10</small></div><div><span class="badge r-${rating}">${rating}</span><div class="when">${esc(TR[SP].nm)} fishability · ${esc(whenLab)}</div></div></div>
+    <div class="meter" role="img" aria-label="Score ${sc.toFixed(1)} of 10"><i style="left:${sc*10}%"></i></div>
+    <div class="scale"><span style="left:0">0</span><span style="left:25%">Low</span><span style="left:50%">5</span><span style="left:62.5%">Mod.</span><span style="left:75%">7.5</span><span style="left:87.5%">High</span><span style="left:100%">10</span></div>
+    <p class="regl">${reg.msg}${res?' (zone-wide trout season)':''}</p></div>
+   <div class="blk"><h2>Score breakdown</h2>
+    <table><thead><tr><th>Factor and input</th><th class="num">Points</th><th></th></tr></thead><tbody>
+     <tr><td class="f">Baseline</td><td class="num">5.0</td><td class="bar"></td></tr>
+     ${F.map(([f,r,p])=>{const wd=Math.min(Math.abs(p),3)/3*50;return`<tr><td class="f">${f}<div class="in">${esc(r)}</div></td><td class="num ${p>0?'pos':p<0?'neg':'zero'}">${sg2(p)}</td><td class="bar"><div class="dv"><i style="${p>=0?`left:50%;width:${wd}%;background:var(--pos)`:`right:50%;width:${wd}%;background:var(--neg)`}"></i></div></td></tr>`}).join('')}
+     <tr class="tot"><td>Total${reg.open===false?'<div class="in">Section closed</div>':res&&hot?'<div class="in">Capped at 2: water too warm</div>':raw!==sc?'<div class="in">Limited to 1 to 10</div>':''}</td><td class="num">${sc.toFixed(1)}</td><td></td></tr>
+    </tbody></table>
+    <p class="note">Weather: Environment Canada, ${esc(loc?loc.place:'n/a')}${res?' (nearest stored forecast)':''}${WX&&WX.updated?', updated '+esc(new Date(WX.updated).toLocaleString('en-CA',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})):''}${loc&&!fresh?' (stale, not scored)':''}${res?'. No river gauge is stored for this water; flow on Auto is estimated from rain.':''}</p></div>
+   <div class="blk"><h2>Target water, ranked</h2>
+    <div class="fig">${pool(W.map(x=>x[0]))}</div>
+    <ol class="rank">${W.map(([k,t],i)=>`<li><span class="rk">${i+1}</span><div><b>${ZN[k]}</b><span class="p">${esc(t)}</span></div></li>`).join('')}</ol>
+    ${mods.length?`<ul class="mods">${mods.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>
+   <div class="blk"><h2>Presentation</h2>
+    <div class="tiles">${P.map(([a,b])=>`<div class="tile"><small>${a}</small><b>${esc(b)}</b></div>`).join('')}</div>
+    <p class="note">${esc(why)}</p></div>
+   <div class="blk"><h2>Terminal tackle</h2>
+    <div class="tiles">${T2.map(([a,b])=>`<div class="tile"><small>${a}</small><b>${esc(b)}</b></div>`).join('')}</div>
+    <p class="note">${lb?'Bead hooks follow the TroutBeads bead-to-hook guide used on the steelhead tab; bead peg distance and leader range from OnTheWater and Wired2fish brown trout articles. Leader strength by clarity is a judgment call inside the 6 to 12 lb range those sources give.':'Rod and line follow the Ontario government brook trout guide (light 7 ft rod, 4 to 8 lb); no Ontario source gives separate tackle for resident browns or rainbows, so the same light setup is used.'}</p></div>
+   <div class="blk"><h2>Adjustment sequence if no strikes</h2><ol class="seq">${seq.map(x=>`<li>${x}</li>`).join('')}</ol></div>
+   <div class="blk"><h2>Regulatory and site notes</h2><ul class="notes">${notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="note"><a href="${ZURL[river.z]}">Zone ${river.z} regulations summary</a></p></div>`;
+ if(typeof renderSpots==='function')renderSpots();
+}
+function trFit(sp,pos){
+ const g=SH&&SH.g||'mid';
+ const W={cold:{pool:3,plunge:3,bend:2,run:1,mouth:2,marsh:1},mid:{pool:2,plunge:2,run:2,bend:2,mouth:2,marsh:1},warm:{run:3,plunge:2,pool:2,bend:2,mouth:1,marsh:1},hot:{plunge:2,run:2,pool:1,bend:1,mouth:0,marsh:0}}[g];
+ const t=sp.w.reduce((a,b)=>W[b]>W[a]?b:a);let s=W[t];
+ const why=[{cold:'cold water holds trout in deep, slow water',mid:'trout spread through pools and runs',warm:'active trout use runs and pool heads',hot:'warm water: only oxygenated, shaded water fishes, and fish are stressed'}[g]];
+ const fl=SH?SH.flow:'normal',cl=SH?SH.clar:'';
+ if(SP==='lb'){if(SH&&SH.run&&(t==='mouth'||pos<0.4)){s++;why.push('browns stage in slow lower-river water during the run')}
+  if((fl==='high'||cl==='mud')&&pos<0.4){s++;why.push('lower river gets fresh fish on high water')}else if(fl==='dropping'&&pos>=0.5){s++;why.push('fish spread upstream as it drops')}
+  if(SH&&!SH.run&&SH.phase!=='Winter holdover')s--;}
+ else{if(fl==='high'||cl==='mud'){s--;why.push('high or muddy water')}if(fl==='low'&&(t==='pool'||t==='plunge')){s++;why.push('deepest water in low flow')}}
+ return{s:Math.max(0,Math.min(4,s)),t,why:WT[t]+': '+why.join('; ')};
+}
+const TFOOT={
+ lb:`<p><strong>Trout 1.0</strong>, Dec 12, 2026. Lake-run brown trout use the same rivers, sections, gauges, sensors and access spots as the steelhead tab: the Zone 16 open-all-year and extended-season lists cover brown trout as well as rainbow trout (2026 Zone 16 summary). On the Grand from Brantford to Lake Erie, brown and rainbow trout combined are S-1, C-0 from Oct 1 to Dec 31; Paris to Brantford they must be released. The Credit from Hwy 403 to Britannia Rd closes Aug 15, so fall browns there are closed.</p>
+ <p><strong>Method.</strong> Score = 5.0 baseline + factor contributions, limited to 1 to 10; closed sections score 0. Run phase by date: staging Sep 15 to Oct 14 (browns enter from September and stage off river mouths waiting for rain, <a href="https://onthewater.com/the-giant-brown-trout-of-lake-ontario">OnTheWater</a>), peak run and spawn Oct 15 to Nov 30 (October to mid-November prime in Ontario feeders, <a href="https://www.wired2fish.com/trout/ontarios-great-lakes-feeder-rivers-and-streams-are-loaded-with-spawning-trout">Wired2fish</a>; November to early December on Lake Ontario's south shore, <a href="https://www.in-fisherman.com/editorial/lake-ontario-fall-tributary-fishing/156257">In-Fisherman</a>), winter holdover Dec 1 to Feb 29 (some stay into winter, OnTheWater). No source documents a spring lake-run brown fishery, so spring and summer score low. Temperature bands: spawning migrations begin at 6 to 7 °C and spawning happens at 7 to 9 °C, triggered by water dropping below 9 °C; winter hiding starts at 4 to 8 °C (<a href="https://www.arlis.org/docs/vol1/AK_Heritage/FWS/OBS/82/FWS-OBS-82-10-124.pdf">USFWS brown trout habitat model, Raleigh et al. 1984</a>); fish stage near mouths once water drops into the low 50s °F (<a href="https://www.wired2fish.com/fall-fishing/chasing-late-year-steelhead-and-brown-trout-in-the-great-lakes">Wired2fish</a>). During the run a falling water temperature adds points, because temperature drops start runs. Overcast days are prime and the best bite comes 24 to 48 h after rain (Wired2fish). Target water: high, stained water at current breaks, inside bends, boulders and logs; as it drops and clears, deeper runs, tailouts and undercut banks; browns favour undercut edges, root balls and dark water under bridges (Wired2fish); staging browns in slow lower water (In-Fisherman). Point weights are judgment from these sources and are not calibrated against catch data.</p>`,
+ rb:`<p><strong>Trout 1.0</strong>, Dec 12, 2026. Resident brown trout waters: upper Credit (Caledon), Grand River tailwater, Conestogo below the dam and Whitemans Creek. Seasons and special rules come from the 2026 Zone 16 summary: brown trout zone-wide season fourth Saturday in April to Sep 30, S-5 and C-2; Credit above Old Baseline Rd, Grand Fergus and Elora sections: artificial lures only, 1 barbless hook, all trout released; Whitemans Creek Robinson Rd to Cleaver Sideroad: lures only, brown or rainbow S-1 and C-1 over 50 cm.</p>
+ <p><strong>Method.</strong> Score = 5.0 baseline + factor contributions, limited to 1 to 10; closed sections score 0; water over 20 °C caps the score at 2. Temperature: optimal 12 to 19 °C for adult brown trout, winter hiding at 4 to 8 °C, near-lethal 27.2 °C (<a href="https://www.arlis.org/docs/vol1/AK_Heritage/FWS/OBS/82/FWS-OBS-82-10-124.pdf">USFWS brown trout habitat model</a>); trout fishing is good under about 18 °C, stressful 18 to 20 °C and harmful above 20 °C (<a href="https://dnr.maryland.gov/fisheries/Pages/trout/advisory.aspx">Maryland DNR</a>), so the optimal band here stops at 18 °C. Low light and early or late hours add points because mature brown trout are night feeders (USFWS model; <a href="https://www.ontario.ca/page/brown-trout-inland">Ontario: brown trout</a>). Holding water: cover with slow current, at least 15 cm deep and a hidden bottom (USFWS model). Presentation: <a href="https://www.ontario.ca/page/brown-trout-inland">Ontario</a> and <a href="https://driftoutfitters.com/blogs/river-resources/grand-river-tailwater-section">Drift Outfitters</a>. Weather uses the nearest stored Environment Canada forecast (Georgetown for the Credit, Brantford for the Grand watershed); no gauge is stored for these waters, so flow on Auto is a rain estimate. Point weights are judgment, not calibrated.</p>`,
+ bk:`<p><strong>Trout 1.0</strong>, Dec 12, 2026. Brook trout: zone-wide season fourth Saturday in April to Sep 30, S-5 and C-2; brook trout are not in the extended-season lists (2026 Zone 16 summary). Credit above Old Baseline Rd: artificial lures only, 1 single barbless hook, release all trout. <strong>Lake-run (coaster) brook trout:</strong> historically present in Lakes Ontario, Erie and Huron but greatly reduced by overfishing (<a href="https://trca.ca/app/uploads/2018/07/3-Wood-Brook-Trout-in-Ontario.pdf">Wood, TRCA</a>); the only self-sustaining coaster populations listed are in Lake Superior (<a href="https://www.tu.org/wp-content/uploads/2020/01/GreatLakes_BrookTrout.pdf">Trout Unlimited</a>). No fishable lake-run brook trout run in southern Ontario is documented, so it has no tab.</p>
+ <p><strong>Method.</strong> Score = 5.0 baseline + factor contributions, limited to 1 to 10; water over 20 °C caps the score at 2. Temperature: optimal 11 to 16 °C, upper tolerable 23.8 °C, spawning at 4.5 to 10 °C in fall; brook trout are sight feeders hurt by turbidity, so coloured water scores lower than for browns (<a href="https://www.govinfo.gov/content/pkg/GOVPUB-I49-PURL-LPS101790/pdf/GOVPUB-I49-PURL-LPS101790.pdf">USFWS brook trout habitat model, Raleigh 1982</a>); wild brook trout need water under 20 °C and groundwater (TRCA); stress zone from <a href="https://dnr.maryland.gov/fisheries/Pages/trout/advisory.aspx">Maryland DNR</a>. Holding water and seasons: river trout stay in cold pools at the base of falls and rapids in summer and spread out in spring and fall; as water warms they move from deep pools into riffles for insects; look near overhanging trees, wood and rocks (<a href="https://www.ontario.ca/page/brook-trout">Ontario: brook trout</a>). Point weights are judgment, not calibrated.</p>`,
+ rr:`<p><strong>Trout 1.0</strong>, Dec 12, 2026. <strong>Gap:</strong> lake-run rainbows are the steelhead tab. The Ontario Lake Ontario stocking strategy calls tributary rainbows "naturalized" and does not describe a separate stream-resident form. Rainbow trout are listed in Whitemans Creek (GRCA), in the Grand tailwater and upper Credit special rules (Zone 16), but no source says whether they are stream-resident, stocked or young steelhead. Treat this tab as lower confidence. Seasons: rainbow trout zone-wide fourth Saturday in April to Sep 30, S-2 and C-1.</p>
+ <p><strong>Method.</strong> Score = 5.0 baseline + factor contributions, limited to 1 to 10; water over 20 °C caps the score at 2. Temperature: optimal 12 to 18 °C, upper limit 25 °C for short periods only; spawning in spring (<a href="https://sitesreservoirproject.riptideweb.com/references/REF21/_Ch11_AquaticBiologicalResources/Raleigh_et_al_1984_USFWS_HSI_steelhead_rainbow_trout.pdf">USFWS rainbow trout habitat model, Raleigh et al. 1984</a>); stress zone from <a href="https://dnr.maryland.gov/fisheries/Pages/trout/advisory.aspx">Maryland DNR</a>. Holding water: rainbows prefer swift, turbulent water; presentation: dry flies floated downstream, spinners, plugs, salmon-egg baits, yarn flies (<a href="https://www.ontario.ca/page/rainbow-trout-inland">Ontario: rainbow trout</a>). Point weights are judgment, not calibrated.</p>`
+};
+const spNav=document.getElementById('spNav'),tft=document.getElementById('tfoot');
+spNav.innerHTML=ORDER.map(k=>[k,TR[k].nm]).map(([k,n])=>`<button type="button" data-sp="${k}">${n}</button>`).join('');
+// ---- Per-species fish illustrations (same outline, each species' own markings) ----
+const fishEl=document.querySelector('.top .fish'),SH_FISH=fishEl.innerHTML;
+const BODY='M30 58 C55 26 120 18 185 24 C222 27 248 38 262 52 C248 66 222 80 185 84 C120 92 55 88 30 58Z';
+const rnd=(n,seed,x0,x1,y0,y1)=>{let a=seed;const r=()=>(a=(a*9301+49297)%233280)/233280;return Array.from({length:n},()=>[x0+r()*(x1-x0),y0+r()*(y1-y0),r()])};
+function mkFish(o){
+ const g=o.grad.map(([off,c])=>`<stop offset="${off}" stop-color="${c}"/>`).join('');
+ const blk=rnd(o.nBlack,o.seed,62,250,28,o.blackMaxY).map(([x,y,r])=>o.xSpots?`<path d="M${(x-1.8).toFixed(1)} ${(y-1.8).toFixed(1)}l3.6 3.6M${(x+1.8).toFixed(1)} ${(y-1.8).toFixed(1)}l-3.6 3.6" stroke="#141a18" stroke-width="1.3" stroke-linecap="round"/>`:`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.2+r*1.1).toFixed(1)}" fill="#141a18" fill-opacity=".85"/>`).join('');
+ const red=o.nRed?rnd(o.nRed,o.seed+7,75,240,38,66).map(([x,y])=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="${o.halo}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.7" fill="${o.red}"/>`).join(''):'';
+ const verm=o.verm?Array.from({length:9},(_,i)=>{const x=62+i*21,y=30+(i%3)*4;return`<path d="M${x} ${y} q5 -5 10 0 t10 0" stroke="${o.verm}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`}).join(''):'';
+ const stripe=o.stripe?`<path d="M28 54 C80 46 170 46 264 52 L264 62 C170 64 80 66 28 62Z" fill="${o.stripe}" fill-opacity=".75"/>`:'';
+ const tailSp=o.tailSpots?rnd(o.tailSpots,o.seed+3,272,302,32,76).map(([x,y])=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.5" fill="#141a18" fill-opacity=".8"/>`).join(''):'';
+ const edge=o.finEdge?`stroke="${o.finEdge}" stroke-width="2"`:'';
+ return`<defs><linearGradient id="fb" x1="0" y1="0" x2="0" y2="1">${g}</linearGradient><clipPath id="fc"><path d="${BODY}"/></clipPath></defs>
+ <path d="M258 52 L312 18 C305 38 305 66 312 90 Z" fill="${o.tail}"/>
+ <path d="M150 22 C160 8 182 6 196 20 Z" fill="${o.dorsal}"/><path d="M226 30 L236 22 L240 33 Z" fill="${o.adipose||o.dorsal}"/>
+ <path d="M120 86 C126 98 140 100 146 88 Z" fill="${o.fin}" ${edge}/><path d="M200 82 C206 92 216 92 220 80 Z" fill="${o.fin}" ${edge}/><path d="M72 76 C70 90 84 96 92 82 Z" fill="${o.fin}" ${edge}/>
+ <path d="${BODY}" fill="url(#fb)"/>
+ <g clip-path="url(#fc)">${stripe}${verm}${blk}${red}</g>${tailSp}
+ <path d="M56 48 C62 56 62 64 56 70" stroke="#8a8f88" stroke-width="1.4" fill="none"/><circle cx="44" cy="54" r="3.4" fill="#1b2422"/><circle cx="45" cy="53" r="1" fill="#e9eeee"/><path d="M31 60 C36 64 44 65 50 63" stroke="#6c6f68" stroke-width="1.2" fill="none"/>`;
+}
+const FISHES={
+ // lake-run brown: silvery body, black X-shaped spots, little colour
+ lb:mkFish({seed:11,grad:[[0,'#4f5a5c'],[.35,'#9aa3a4'],[.55,'#dfe3e3'],[1,'#f6f7f7']],nBlack:26,blackMaxY:60,xSpots:true,tail:'#7d8687',dorsal:'#59615f',fin:'#c9ccc8'}),
+ // resident brown: olive-brown back, butter-yellow flanks, black spots and red spots with pale halos
+ rb:mkFish({seed:23,grad:[[0,'#4e3f1c'],[.35,'#8f6a2a'],[.6,'#d9ad4a'],[1,'#f4e2a8']],nBlack:22,blackMaxY:58,nRed:9,red:'#c8321e',halo:'#f3e6c4',tail:'#8a6a30',dorsal:'#6b5226',adipose:'#c8501e',fin:'#d9a94a'}),
+ // brook trout: dark olive back with pale worm-like marks, red spots in blue halos, orange belly, white-edged lower fins
+ bk:mkFish({seed:37,grad:[[0,'#24391f'],[.4,'#4a6236'],[.68,'#8a8a46'],[.82,'#e2782c'],[1,'#f2a058']],nBlack:0,blackMaxY:40,verm:'#cbd69a',nRed:10,red:'#d2341c',halo:'#4a86d6',tail:'#3e5532',dorsal:'#3a5230',fin:'#e2662a',finEdge:'#ffffff'}),
+ // resident rainbow: olive-green back, bold pink-red stripe, heavy black spots onto the tail
+ rr:mkFish({seed:51,grad:[[0,'#3f5a2a'],[.33,'#7f9452'],[.52,'#e7c9c4'],[1,'#f8f1ea']],stripe:'#e0466a',nBlack:34,blackMaxY:66,tailSpots:12,tail:'#6f8550',dorsal:'#4f6634',fin:'#d9c2a8'})
+};
+const SH_TTL=document.getElementById('ttl').textContent,SH_KICK=document.getElementById('kick').textContent;
+function applySpecies(){
+ spNav.querySelectorAll('[data-sp]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sp===SP)));spNav.querySelectorAll('[data-hub]').forEach(b=>b.setAttribute('aria-pressed','false'));fishEl.style.display='';
+ document.documentElement.dataset.sp=SP;fishEl.innerHTML=SP==='sh'?SH_FISH:FISHES[SP];document.getElementById('ttl').textContent=SP==='sh'?SH_TTL:TR[SP].ttl;document.getElementById('kick').textContent='Trout Oracle · '+(SP==='sh'?SH_KICK:TR[SP].kick);
+ document.title='Trout Oracle · '+(SP==='sh'?'Steelhead':TR[SP].nm);
+ tft.innerHTML=SP==='sh'?'':TFOOT[SP];if(typeof renderProf==='function')renderProf();
+}
+function setSpecies(k){
+ SP=k;try{localStorage.setItem('trSpecies',k)}catch(e){}
+ RIVERS=TR[k]&&TR[k].rivers?TR[k].rivers:SH_RIVERS;SPOTS=TR[k]&&TR[k].spots?TR[k].spots:SH_SPOTS;
+ rSel.innerHTML=RIVERS.map(r=>`<option value="${r.id}">${r.n}</option>`).join('');
+ spSel.innerHTML=RIVERS.map(r=>`<option value="${r.id}">${r.n}</option>`).join('');
+ try{const v=localStorage.getItem(spotKey());spSel.value=v&&SPOTS[v]?v:RIVERS[0].id}catch(e){spSel.value=RIVERS[0].id}
+ let s=null;try{s=JSON.parse(localStorage.getItem(planKey())||'null')}catch(e){}
+ const rid=s&&RIVERS.some(r=>r.id===s.river)?s.river:RIVERS[0].id;
+ rSel.value=rid;fillSect();sSel.value=s&&rid===s.river&&s.sect?s.sect:'0';if(!sSel.value)sSel.value='0';
+ applySpecies();build();route();
+}
+spNav.addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(!b)return;if(b.dataset.sp!==SP)setSpecies(b.dataset.sp);else route()});
+[hDate,hStart,hEnd,hTemp].forEach(x=>x.addEventListener('input',()=>route()));hClar.addEventListener('change',()=>route());
+applySpecies();
+
+const REPSEC={'Score breakdown':'score','Target water, ranked':'water','Presentation':'bait','Terminal tackle':'tackle','Adjustment sequence if no strikes':'tackle','Regulatory and site notes':'rules'};
+const repEl=document.getElementById('rep'),VIEWS=['plan','score','water','bait','tackle','rules','spots','best','highlights'];
+const curView=()=>{const h=location.hash.slice(1);return VIEWS.includes(h)?h:h==='conditions'||h===''?'plan':'plan'};
+function applySec(){const v=curView();for(const c of repEl.children){const h=c.querySelector('h2');const sec=c.classList.contains('hero')?'hero':h?REPSEC[h.textContent.trim()]||'rules':'rules';c.hidden=v==='plan'?sec!=='hero':v==='score'?!(sec==='hero'||sec==='score'):sec!==v}}
+const repObs=new MutationObserver(applySec);repObs.observe(repEl,{childList:true});
+function route(){
+  const v=curView(),hub=v==='best'||v==='highlights',sec=['score','water','bait','tackle','rules'].includes(v);
+  vC.hidden=!(v==='plan'||sec);vC.classList.toggle('solo',sec);vC.querySelector('section[aria-label=Inputs]').hidden=sec;
+  vS.hidden=v!=='spots';vB.hidden=v!=='best';vH.hidden=v!=='highlights';profEl.hidden=v!=='plan';hubBar.hidden=true;
+  ft.hidden=!(v==='score'&&SP==='sh');tft.hidden=!(v==='score'&&SP!=='sh');
+  VIEWS.forEach(k=>document.getElementById('t-'+k).setAttribute('aria-selected',String(v===k)));
+  applySec();document.querySelector('.tabs').hidden=hub;document.documentElement.classList.toggle('hubmode',hub);
+  if(hub){hDate.value=fD.value;hStart.value=fS.value;hEnd.value=fE.value;const t=parseFloat(tIn.value);hTemp.value=isNaN(t)?'':(val('unit')==='f'?((t-32)*5/9).toFixed(1):String(t));hClar.value=val('clar')||'tint';
+    document.documentElement.dataset.sp='hub';fishEl.style.display='none';
+    spNav.querySelectorAll('[data-sp]').forEach(b=>b.setAttribute('aria-pressed','false'));
+    document.getElementById('ttl').textContent=v==='best'?'Best fish today':'Spot highlights';
+    document.getElementById('kick').textContent='Trout Oracle · '+(v==='best'?'All five fish tabs, ranked':'Public spots with good odds for each fish')+' · uses the date, time and readings on the Plan tab';document.title='Trout Oracle · '+(v==='best'?'Best fish today':'Spot highlights');
+    if(v==='best')renderBest();else renderHi();
+  }else{applySpecies();if(v==='spots')renderSpots()}
+}
+addEventListener('hashchange',route);
+route();
+
+rSel.addEventListener('change',()=>{fillSect();build()});
+document.querySelector('main').addEventListener('change',build);
+tIn.addEventListener('input',build);
+[fD,fS,fE].forEach(x=>x.addEventListener('input',build));
+build();
+// ---- Data: site/data.json is rebuilt every hour by a scheduled script (no AI) from Environment Canada and Water Survey of Canada ----
+const refBtn=document.getElementById('refBtn'),refStat=document.getElementById('refStat');
+let dataGen=0,loading=false;
+async function loadData(manual){
+ if(loading)return;loading=true;if(manual){refBtn.disabled=true;refStat.textContent='Loading latest data...'}
+ try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);
+  const d=await r.json();WX=d.weather||null;FL=d.flow||null;RN=d.rain||null;dataGen=d.generated?+new Date(d.generated):0;
+  WXstate=WX?'ok':'none';build();refShow(1)}
+ catch(e){if(WXstate==='loading')WXstate='none';build();refStat.textContent='Could not load data ('+String(e.message||e).slice(0,60)+').'}
+ finally{loading=false;refBtn.disabled=false}
+}
+function refShow(re){
+ const u=[FL&&FL.updated,WX&&WX.updated].filter(Boolean).map(x=>+new Date(x));const t=u.length?Math.min(...u):0;
+ const fmt=d=>new Date(d).toLocaleString('en-CA',{weekday:'short',hour:'numeric',minute:'2-digit'});
+ const ago=t?Math.round((Date.now()-t)/60000):null,agoT=ago===null?'':ago<60?`${ago} min ago`:`${Math.round(ago/60)} h ago`;
+ refStat.textContent=t?`Data updated ${fmt(t)} (${agoT}), refreshed automatically every hour${ago>360?'. Too old to use in scores':''}`:'No data loaded yet';
+ if(re&&['best','highlights'].includes(curView()))route();
+}
+refBtn.addEventListener('click',()=>loadData(true));
+loadData();setInterval(()=>loadData(),15*60000);setInterval(refShow,60000);
+}
+</script>
+</body>
+</html>
