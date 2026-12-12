@@ -165,6 +165,12 @@ footer p{max-width:90ch}
 .hubnav{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 16px;align-items:center}.hb-ref{margin-left:auto;display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}.hb-ref button{min-height:40px;padding:6px 16px;border-radius:8px;background:var(--bandInk);color:#14282a;font:inherit;font-weight:650;font-size:14px;border:1px solid rgba(255,255,255,.25);cursor:pointer}.hb-ref button:disabled{opacity:.6;cursor:default}.hb-ref button:focus-visible{outline:2px solid var(--bandInk);outline-offset:2px}#refStat{font-size:13px;color:var(--bandInk);opacity:.9}.hubnav a{display:inline-flex;align-items:center;min-height:40px;padding:6px 16px;border-radius:8px;background:rgba(255,255,255,.12);color:var(--bandInk);font-weight:650;font-size:14px;text-decoration:none;border:1px solid rgba(255,255,255,.25)}.hubnav a[aria-selected=true]{background:var(--bandInk);color:#14282a}.hubnav .hb-back{display:none}.hubmode .hubnav .hb-back{display:inline-flex}.hubnav a:focus-visible{outline:2px solid #fff;outline-offset:2px}.hubmode .sptabs{display:none}.hubmode .top{padding-bottom:30px}
 .best2{list-style:none;margin:14px 0;padding:0}.brow .b-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}.b-n{flex:1}.b-n b{display:block;font-size:17px}.b-s{display:flex;align-items:center;gap:8px}.b-sc{font-size:30px;font-weight:650}.b-w{margin:12px 0 6px}.spots>.blk+.blk,.spots>.blk+.best2,.best2+.blk{margin-top:14px}.scroll{overflow-x:auto}.hl li{font-size:15px}
 @media(prefers-reduced-motion:reduce){.seg label{transition:none}}
+.orc{padding:26px 22px;text-align:center}.orc .og{font-variant:small-caps;letter-spacing:.18em;font-size:12px;color:var(--mute);margin:0 0 14px}
+.orc .ov{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:clamp(17px,2.4vw,21px);line-height:1.65;margin:0 auto;max-width:34em}
+.orc .ov span{display:block}.orc .ov .br{height:.7em}.orc .os{margin:16px 0 0;font-size:12px;letter-spacing:.16em;font-variant:small-caps;color:var(--mute)}
+.hgo{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.hgo a{display:block;padding:14px 16px;border:1px solid var(--rule);border-radius:10px;background:var(--surf);color:var(--ink);text-decoration:none;font-weight:600}.hgo a small{display:block;font-weight:400;color:var(--mute);font-size:13px;margin-top:3px}
+.dst td,.dst th{padding:7px 8px;vertical-align:top;text-align:left;font-size:14px}.dst .ok{color:var(--pos);font-weight:600}.dst .bad{color:var(--neg);font-weight:600}.dst .old{color:#b7791f;font-weight:600}.dst h3{margin:18px 0 6px}
+.dst summary{cursor:pointer;color:var(--mute);font-size:14px;margin:2px 0 6px}.dsum{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 0;font-size:15px}
 </style>
 </head>
 <body>
@@ -181,8 +187,8 @@ footer p{max-width:90ch}
 <g fill="#0f1714" fill-opacity=".8"><circle cx="70" cy="38" r="1.6"/><circle cx="92" cy="31" r="1.9"/><circle cx="110" cy="40" r="1.5"/><circle cx="128" cy="29" r="2"/><circle cx="146" cy="38" r="1.6"/><circle cx="160" cy="28" r="1.8"/><circle cx="176" cy="40" r="1.7"/><circle cx="192" cy="30" r="2"/><circle cx="206" cy="42" r="1.5"/><circle cx="222" cy="35" r="1.8"/><circle cx="238" cy="44" r="1.4"/><circle cx="118" cy="50" r="1.2"/><circle cx="168" cy="51" r="1.3"/><circle cx="212" cy="54" r="1.2"/><circle cx="84" cy="46" r="1.2"/></g></g>
 <g fill="#0f1714" fill-opacity=".75"><circle cx="276" cy="40" r="1.6"/><circle cx="288" cy="32" r="1.5"/><circle cx="296" cy="50" r="1.7"/><circle cx="284" cy="60" r="1.5"/><circle cx="300" cy="70" r="1.4"/><circle cx="290" cy="76" r="1.3"/><circle cx="172" cy="16" r="1.3"/><circle cx="184" cy="15" r="1.2"/></g>
 <path d="M56 48 C62 56 62 64 56 70" stroke="#9aa9a6" stroke-width="1.4" fill="none"/><circle cx="44" cy="54" r="3.4" fill="#1b2422"/><circle cx="45" cy="53" r="1" fill="#e9eeee"/><path d="M31 60 C36 64 44 65 50 63" stroke="#7c8b88" stroke-width="1.2" fill="none"/></svg>
-<nav class="hubnav" aria-label="Daily planning"><a href="#best" id="t-best" aria-selected="false">Best fish today</a><a href="#highlights" id="t-highlights" aria-selected="false">Spot highlights</a><a href="#plan" id="t-back" class="hb-back">Back to fish tabs</a><span class="hb-ref"><button type="button" id="refBtn">Refresh data</button><span id="refStat" aria-live="polite"></span></span></nav>
-<p class="k" id="kick">Western Lake Ontario and eastern Lake Erie tributaries · float fishing · Version 2.2</p>
+<nav class="hubnav" aria-label="Daily planning"><a href="#home" id="t-home" aria-selected="false">Home</a><a href="#best" id="t-best" aria-selected="false">Best fish today</a><a href="#highlights" id="t-highlights" aria-selected="false">Spot highlights</a><a href="#plan" id="t-back" class="hb-back">Back to fish tabs</a><a href="sources.pdf" target="_blank" rel="noopener" id="t-src">Sources (PDF)</a><span class="hb-ref"><button type="button" id="refBtn">Refresh data</button><span id="refStat" aria-live="polite"></span></span></nav>
+<p class="k" id="kick">Western Lake Ontario and eastern Lake Erie tributaries · float fishing · Version 2.3</p>
 <h1 id="ttl">Steelhead conditions assessment</h1>
 <nav class="sptabs" id="spNav" aria-label="Fish"></nav>
 <nav class="tabs" aria-label="Views"><a href="#plan" id="t-plan" aria-selected="false">Plan</a><a href="#score" id="t-score" aria-selected="false">Score</a><a href="#water" id="t-water" aria-selected="false">Target water</a><a href="#bait" id="t-bait" aria-selected="false">Presentation</a><a href="#tackle" id="t-tackle" aria-selected="false">Tackle</a><a href="#rules" id="t-rules" aria-selected="false">Rules</a><a href="#spots" id="t-spots" aria-selected="false">Fishing spots</a></nav>
@@ -220,6 +226,18 @@ footer p{max-width:90ch}
 <section class="rep" id="rep" aria-live="polite"></section>
 </main>
 
+<section class="spots" id="vHome" aria-label="Home" hidden>
+  <div class="blk orc"><p class="og">Χρησμός · what the oracle said</p>
+   <p class="ov"><span>Ask not the sky, stranger. Ask the river.</span><span>When the flood falls back and the water clears</span><span>to the green of old glass,</span><span>the silver ones leave the cold lake</span><span>and climb toward the gravel where they were born.</span><i class="br"></i><span>They do not lie where the current shouts.</span><span>They lie where it lowers its voice.</span><span>Read the seam. Let the drift run true.</span><i class="br"></i><span>The lake sends them. The river decides.</span></p>
+   <p class="os">Trout Oracle · southern Ontario</p></div>
+  <div class="blk"><h2>Where to go</h2><div class="hgo">
+   <a href="#best">Best fish today<small>All five fish, ranked for your window</small></a>
+   <a href="#highlights">Spot highlights<small>Public spots with good odds</small></a>
+   <a href="#plan" data-home-sp="sh">Steelhead<small>Conditions, water, bait, tackle</small></a>
+   <a href="#plan" data-home-sp="lb">Lake-run brown</a><a href="#plan" data-home-sp="rb">Resident brown</a><a href="#plan" data-home-sp="bk">Brook trout</a><a href="#plan" data-home-sp="rr">Resident rainbow</a>
+   <a href="sources.pdf" target="_blank" rel="noopener">Sources and references<small>PDF: where every input comes from</small></a></div></div>
+  <div class="blk dst" id="dStat"><h2>Data status</h2><p class="note">Loading...</p></div>
+</section>
 <section class="spots" id="vBest" aria-label="Best fish today" hidden>
   <div class="blk"><h2>Best fish to go for</h2><p class="sub" id="bNote"></p></div>
   <ol class="best2" id="bList"></ol>
@@ -249,7 +267,7 @@ footer p{max-width:90ch}
 </section>
 
 <footer id="foot">
-<p><strong>Version 2.2</strong>, Dec 12, 2026. 2.2: rule review against NYSDEC, USFWS habitat models, Maryland DNR and the 2026 Zone 16 summary: steelhead temperature bands moved to the NYSDEC 45 to 58 °F optimum and a too-warm band over 18 °C added; spring spawning run extended to Apr 30; sunny-day first and last light rule from NYSDEC replaces the spring-morning rule; lake-run brown peak extended to Dec 10; Humber S-2, C-1 trout limit above Eglinton added; fish profiles cut to where, when and how likely. 2.1: Grand River, Big Creek (Norfolk) and Big Otter Creek added, with regulations checked against the 2026 Zone 16 and Zone 19 summaries, Water Survey of Canada gauges (Brantford, Walsingham, Calton), Environment Canada forecasts (Brantford, Haldimand County, Pine Grove, Tillsonburg), measured rain (Brantford Airport, Hamilton Airport, Delhi, Tillsonburg) and public access spots; forecast chances of precipitation under 60% no longer set the conditions; gauge readings are not applied to windows more than 72 h ahead. 2.0: full rule review; pale yellow beads limited to spring (when steelhead and sucker eggs are in the drift); method notes updated. 1.4: terminal tackle added (bead and worm hook sizes, bead position, leader strength and length, mainline, shot pattern); steelhead colour scheme. 1.3: flow set to Auto now comes from the Water Survey of Canada gauge on each river (provisional real-time data), classed against that month's daily flows since 1995: high at or above the 90th percentile, low below the 25th, rising on a 25% climb in 6 h, dropping when falling after a peak in the last 72 h that reached the 75th percentile. Grindstone's gauge reports level only. For windows more than 12 h after the reading, a rain-based estimate is used when rain is enough to change the river. Rain now uses measured daily totals from Environment Canada climate stations (Pearson, Toronto City, Hamilton RBG) with hourly timing and forecast amounts from Environment Canada's GEM model; the class thresholds are judgment, not calibrated. 1.2: bead size starts from the natural egg size for the run phase (fall 8 to 10 mm, other phases 6 to 8 mm), then steps up for low visibility and down for clear water with sun or water under 4 °C; under 2 ft visibility leads with fluorescent orange (US Navy and diver visibility trials); Credit water temperature and turbidity read from Credit Valley Conservation real-time sensors (lower river and Meadowvale), used only if the reading passes its 24 h range check and is under 6 h old, and a typed reading always overrides. 1.1: target-water positions rebuilt on Orvis reading-water principles.</p>
+<p><strong>Version 2.3</strong>, Dec 12, 2026. 2.3: home page with the oracle, links to every tab, and a data status panel showing the last good pull and any error for each of the 15 forecasts, 10 gauges and 7 rain stations; sources and references PDF. 2.2: rule review against NYSDEC, USFWS habitat models, Maryland DNR and the 2026 Zone 16 summary: steelhead temperature bands moved to the NYSDEC 45 to 58 °F optimum and a too-warm band over 18 °C added; spring spawning run extended to Apr 30; sunny-day first and last light rule from NYSDEC replaces the spring-morning rule; lake-run brown peak extended to Dec 10; Humber S-2, C-1 trout limit above Eglinton added; fish profiles cut to where, when and how likely. 2.1: Grand River, Big Creek (Norfolk) and Big Otter Creek added, with regulations checked against the 2026 Zone 16 and Zone 19 summaries, Water Survey of Canada gauges (Brantford, Walsingham, Calton), Environment Canada forecasts (Brantford, Haldimand County, Pine Grove, Tillsonburg), measured rain (Brantford Airport, Hamilton Airport, Delhi, Tillsonburg) and public access spots; forecast chances of precipitation under 60% no longer set the conditions; gauge readings are not applied to windows more than 72 h ahead. 2.0: full rule review; pale yellow beads limited to spring (when steelhead and sucker eggs are in the drift); method notes updated. 1.4: terminal tackle added (bead and worm hook sizes, bead position, leader strength and length, mainline, shot pattern); steelhead colour scheme. 1.3: flow set to Auto now comes from the Water Survey of Canada gauge on each river (provisional real-time data), classed against that month's daily flows since 1995: high at or above the 90th percentile, low below the 25th, rising on a 25% climb in 6 h, dropping when falling after a peak in the last 72 h that reached the 75th percentile. Grindstone's gauge reports level only. For windows more than 12 h after the reading, a rain-based estimate is used when rain is enough to change the river. Rain now uses measured daily totals from Environment Canada climate stations (Pearson, Toronto City, Hamilton RBG) with hourly timing and forecast amounts from Environment Canada's GEM model; the class thresholds are judgment, not calibrated. 1.2: bead size starts from the natural egg size for the run phase (fall 8 to 10 mm, other phases 6 to 8 mm), then steps up for low visibility and down for clear water with sun or water under 4 °C; under 2 ft visibility leads with fluorescent orange (US Navy and diver visibility trials); Credit water temperature and turbidity read from Credit Valley Conservation real-time sensors (lower river and Meadowvale), used only if the reading passes its 24 h range check and is under 6 h old, and a typed reading always overrides. 1.1: target-water positions rebuilt on Orvis reading-water principles.</p>
 <p><strong>Method.</strong> Score = 5.0 baseline + factor contributions, limited to 1 to 10; a closed section scores 0. Data is refreshed every hour by a scheduled script (no AI): Environment Canada city forecasts and observations, measured hourly rain from the nearest Environment Canada automatic station (Toronto City, Hamilton RBG, Brantford Airport, Delhi, Guelph Turfgrass Institute, Oshawa Executive Airport or Cobourg), forecast rain amounts in mm where the forecast gives them, and Water Survey of Canada river gauges. Credit Valley Conservation water sensors are not pulled; type water temperature and clarity yourself. Any of these more than 6 hours old is not used. Pressure tendency is recorded but unweighted (insufficient evidence). Run phase is set by date (fall run Sep 15 to Nov 30, winter holdover Dec 1 to Feb 29, spring run and spawning Mar 1 to Apr 30, post-spawn dropbacks May 1 to May 31; NYSDEC for the same Lake Ontario fish: fish enter from mid-September, best late October through November, spawning mid-March to late April, drop-backs into mid-May). Water temperature: best 7 to 14.5 °C, the 45 to 58 °F migration optimum (<a href="https://dec.ny.gov/things-to-do/freshwater-fishing/places-to-fish/great-lakes-niagara-river-st-lawrence-river/steelhead-fishing-lake-ontario-tributaries">NYSDEC</a>); under 4.4 °C (40 °F) fish slow down (NYSDEC; <a href="https://www.glangler.com/blogs/articles/that-temperature-thing-for-steelhead-matt-straw">Great Lakes Angler</a>); over 18 °C scores low because few fish run in the 60s °F and 70 °F is a thermal barrier (Great Lakes Angler). Time of day: on sunny or partly sunny days the first and last hours fish best, and overcast or rainy days stay good all day (NYSDEC); in winter or water under 4.4 °C the warmest midday hours score higher (judgment, not sourced). In winter, a fresh-fish trigger (10 mm or more of rain, or a thaw to 5 °C or higher after sub-zero temperatures, in the 72 h before the window) adds 0.5 and moves fresh-fish water up the ranking. The fishing timeframe sets the window: time of day is averaged over its hours, wind and conditions use the forecast periods it overlaps, and rain is counted before and from its start. Factor weights are derived from published Great Lakes steelhead guidance (In-Fisherman, Fly Fisherman, Great Lakes Angler, FishUSA, Drift Outfitters) and have not yet been calibrated against catch data. Target water positions follow the Orvis Learning Center reading-water lessons (Tom Rosenbauer) and its West Coast steelheading lesson; presentation follows the steelhead sources above.</p>
 <p><strong>Regulations.</strong> Every section season was verified on Dec 11, 2026 word for word against the official 2026 Ontario Fishing Regulations Summary (Zone 16, effective Jan 1, 2026) and the general rule banning fishing within 23 m downstream of a fishway, obstruction or leap. Windows in 2027 show as unverified until the 2027 summary is checked. Regulations cover the water only; park rules, town bylaws, posted signs and private land still apply.</p>
 </footer>
@@ -295,7 +313,7 @@ const SPT={
  lion:sp_({id:'t9',sn:'Lion’s Park, Burford',n:'Whitemans Creek at Lion’s Park, Burford',q:'Lions Park, Maple Avenue, Burford, Ontario',w:['run','pool'],sec:0,r:'Where this park sits relative to the Robinson Rd to Cleaver Sideroad special section is not verified; check before fishing.',f:'GRCA names this park as access to a high-quality trout stream with brown, rainbow and brook trout.',c:'Not documented.',k:60,src:[SRC.grs,SRC.z16]})
 };
 const TR={
- sh:{nm:'Steelhead',full:'steelhead',ttl:'Steelhead conditions assessment',kick:'Western Lake Ontario and eastern Lake Erie tributaries · float fishing · Version 2.2'},
+ sh:{nm:'Steelhead',full:'steelhead',ttl:'Steelhead conditions assessment',kick:'Western Lake Ontario and eastern Lake Erie tributaries · float fishing · Version 2.3'},
  lb:{nm:'Lake-run brown',full:'lake-run brown trout',ttl:'Lake-run brown trout conditions assessment',kick:'Western Lake Ontario and eastern Lake Erie tributaries · migratory brown trout · Trout 1.0'},
  rb:{nm:'Resident brown',full:'resident brown trout',ttl:'Resident brown trout conditions assessment',kick:'Upper Credit and Grand River watershed trout streams · stream-resident brown trout · Trout 1.0',
   rivers:[RV.ucredit,RV.grandtw,RV.cones,RV.whit],
@@ -316,6 +334,7 @@ const WXSEC={'credit:3':'georgetown','grand:1':'brantford'};
 const esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=x=>typeof x==='number'&&isFinite(x)?x:null;
 let WX=null,WXstate='loading',SH=null,WQ=null,FL=null,RN=null;
+let DST=null,dLoadErr='',dLoadAt=0,dataGen=0;
 const WQSEC={'credit:0':'lower','credit:1':'lower','credit:2':'meadowvale'};
 const ZURL={19:'https://www.ontario.ca/document/ontario-fishing-regulations-summary/fisheries-management-zone-19',16:'https://www.ontario.ca/document/ontario-fishing-regulations-summary/fisheries-management-zone-16',17:'https://ontario.ca/document/ontario-fishing-regulations-summary/fisheries-management-zone-17'};
 const L={trend:{up:'Warmer',same:'Unchanged',down:'Colder',na:'Unknown'},clar:{mud:'< 1 ft',stain:'1 to 2 ft',tint:'2 to 4 ft',clear:'> 4 ft'},flow:{rising:'Rising',high:'High',dropping:'Dropping',normal:'Normal',low:'Low'},sky:{sun:'Sunny',mixed:'Sun and cloud',cloud:'Overcast',fog:'Fog',lrain:'Rain or drizzle',hrain:'Heavy rain',snow:'Snow',frz:'Freezing rain / sleet'},wind:{calm:'Calm',light:'Light (< 20 km/h)',mod:'Moderate (20 to 39)',strong:'Strong (40+)'}};
@@ -898,7 +917,7 @@ function scoreAll(){
  out.spots=spots;return out;
 }
 const hDate=document.getElementById('hDate'),hStart=document.getElementById('hStart'),hEnd=document.getElementById('hEnd'),hTemp=document.getElementById('hTemp'),hClar=document.getElementById('hClar'),hubBar=document.getElementById('hubBar');
-const vB=document.getElementById('vBest'),vH=document.getElementById('vHi');
+const vB=document.getElementById('vBest'),vH=document.getElementById('vHi'),vHm=document.getElementById('vHome');
 function renderBest(){
  const all=scoreAll(),S=hDate.value?new Date(hDate.value+'T12:00'):new Date();
  const rows=ORDER.map(k=>{const mine=all.filter(a=>a.k===k);const open=mine.filter(a=>a.reg.open!==false);const best=(open.length?open:mine).sort((a,b)=>b.sc-a.sc)[0];const lik=best.reg.open===false?0:PROF[k].lik;return{k,best,lik,adj:Math.max(0,best.sc+lik),nOpen:open.length,n:mine.length}}).sort((a,b)=>b.adj-a.adj||ORDER.indexOf(a.k)-ORDER.indexOf(b.k));
@@ -1198,23 +1217,23 @@ spNav.addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(!b)r
 applySpecies();
 
 const REPSEC={'Score breakdown':'score','Target water, ranked':'water','Presentation':'bait','Terminal tackle':'tackle','Adjustment sequence if no strikes':'tackle','Regulatory and site notes':'rules'};
-const repEl=document.getElementById('rep'),VIEWS=['plan','score','water','bait','tackle','rules','spots','best','highlights'];
-const curView=()=>{const h=location.hash.slice(1);return VIEWS.includes(h)?h:h==='conditions'||h===''?'plan':'plan'};
+const repEl=document.getElementById('rep'),VIEWS=['home','plan','score','water','bait','tackle','rules','spots','best','highlights'];
+const curView=()=>{const h=location.hash.slice(1);return VIEWS.includes(h)?h:h==='conditions'?'plan':'home'};
 function applySec(){const v=curView();for(const c of repEl.children){const h=c.querySelector('h2');const sec=c.classList.contains('hero')?'hero':h?REPSEC[h.textContent.trim()]||'rules':'rules';c.hidden=v==='plan'?sec!=='hero':v==='score'?!(sec==='hero'||sec==='score'):sec!==v}}
 const repObs=new MutationObserver(applySec);repObs.observe(repEl,{childList:true});
 function route(){
-  const v=curView(),hub=v==='best'||v==='highlights',sec=['score','water','bait','tackle','rules'].includes(v);
+  const v=curView(),hub=v==='best'||v==='highlights'||v==='home',sec=['score','water','bait','tackle','rules'].includes(v);
   vC.hidden=!(v==='plan'||sec);vC.classList.toggle('solo',sec);vC.querySelector('section[aria-label=Inputs]').hidden=sec;
-  vS.hidden=v!=='spots';vB.hidden=v!=='best';vH.hidden=v!=='highlights';profEl.hidden=v!=='plan';hubBar.hidden=true;
+  vS.hidden=v!=='spots';vHm.hidden=v!=='home';vB.hidden=v!=='best';vH.hidden=v!=='highlights';profEl.hidden=v!=='plan';hubBar.hidden=true;
   ft.hidden=!(v==='score'&&SP==='sh');tft.hidden=!(v==='score'&&SP!=='sh');
   VIEWS.forEach(k=>document.getElementById('t-'+k).setAttribute('aria-selected',String(v===k)));
   applySec();document.querySelector('.tabs').hidden=hub;document.documentElement.classList.toggle('hubmode',hub);
   if(hub){hDate.value=fD.value;hStart.value=fS.value;hEnd.value=fE.value;const t=parseFloat(tIn.value);hTemp.value=isNaN(t)?'':(val('unit')==='f'?((t-32)*5/9).toFixed(1):String(t));hClar.value=val('clar')||'tint';
     document.documentElement.dataset.sp='hub';fishEl.style.display='none';
     spNav.querySelectorAll('[data-sp]').forEach(b=>b.setAttribute('aria-pressed','false'));
-    document.getElementById('ttl').textContent=v==='best'?'Best fish today':'Spot highlights';
-    document.getElementById('kick').textContent='Trout Oracle · '+(v==='best'?'All five fish tabs, ranked':'Public spots with good odds for each fish')+' · uses the date, time and readings on the Plan tab';document.title='Trout Oracle · '+(v==='best'?'Best fish today':'Spot highlights');
-    if(v==='best')renderBest();else renderHi();
+    document.getElementById('ttl').textContent=v==='home'?'Trout Oracle':v==='best'?'Best fish today':'Spot highlights';
+    document.getElementById('kick').textContent=v==='home'?'Steelhead and trout conditions · western Lake Ontario and eastern Lake Erie tributaries · Version 2.3':'Trout Oracle · '+(v==='best'?'All five fish tabs, ranked':'Public spots with good odds for each fish')+' · uses the date, time and readings on the Plan tab';document.title=v==='home'?'Trout Oracle':'Trout Oracle · '+(v==='best'?'Best fish today':'Spot highlights');
+    hubBar.hidden=v==='home';document.getElementById('t-back').hidden=v==='home';if(v==='home')renderStatus();else if(v==='best')renderBest();else renderHi();
   }else{applySpecies();if(v==='spots')renderSpots()}
 }
 addEventListener('hashchange',route);
@@ -1227,13 +1246,13 @@ tIn.addEventListener('input',build);
 build();
 // ---- Data: site/data.json is rebuilt every hour by a scheduled script (no AI) from Environment Canada and Water Survey of Canada ----
 const refBtn=document.getElementById('refBtn'),refStat=document.getElementById('refStat');
-let dataGen=0,loading=false;
+let loading=false;
 async function loadData(manual){
  if(loading)return;loading=true;if(manual){refBtn.disabled=true;refStat.textContent='Loading latest data...'}
  try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);
-  const d=await r.json();WX=d.weather||null;FL=d.flow||null;RN=d.rain||null;dataGen=d.generated?+new Date(d.generated):0;
+  const d=await r.json();WX=d.weather||null;FL=d.flow||null;RN=d.rain||null;DST=d.status||null;dLoadErr='';dLoadAt=Date.now();dataGen=d.generated?+new Date(d.generated):0;
   WXstate=WX?'ok':'none';build();refShow(1)}
- catch(e){if(WXstate==='loading')WXstate='none';build();refStat.textContent='Could not load data ('+String(e.message||e).slice(0,60)+').'}
+ catch(e){dLoadErr='could not load data ('+String(e.message||e).slice(0,60)+')';if(WXstate==='loading')WXstate='none';build();if(curView()==='home')renderStatus();refStat.textContent='Could not load data ('+String(e.message||e).slice(0,60)+').'}
  finally{loading=false;refBtn.disabled=false}
 }
 function refShow(re){
@@ -1241,8 +1260,27 @@ function refShow(re){
  const fmt=d=>new Date(d).toLocaleString('en-CA',{weekday:'short',hour:'numeric',minute:'2-digit'});
  const ago=t?Math.round((Date.now()-t)/60000):null,agoT=ago===null?'':ago<60?`${ago} min ago`:`${Math.round(ago/60)} h ago`;
  refStat.textContent=t?`Data updated ${fmt(t)} (${agoT}), refreshed automatically every hour${ago>360?'. Too old to use in scores':''}`:'No data loaded yet';
- if(re&&['best','highlights'].includes(curView()))route();
+ if(re&&['best','highlights','home'].includes(curView()))route();else if(curView()==='home')renderStatus();
 }
+function renderStatus(){
+ const el=document.getElementById('dStat');if(!el)return;
+ const tm=x=>{if(!x)return'never';const d=new Date(x),t=d.toLocaleTimeString('en-CA',{hour:'numeric',minute:'2-digit'});return d.toDateString()===new Date().toDateString()?'today '+t:d.toLocaleDateString('en-CA',{weekday:'short',month:'short',day:'numeric'})+', '+t};
+ const ago=x=>{if(!x)return'';const m=Math.round((Date.now()-new Date(x))/60000);return m<60?`${m} min ago`:m<2880?`${Math.round(m/60)} h ago`:`${Math.round(m/1440)} days ago`};
+ const gen=dataGen?new Date(dataGen):null,genAge=gen?(Date.now()-gen)/HR:null;
+ let jobCls='ok',job='OK';if(dLoadErr){jobCls='bad';job='Error: '+dLoadErr}else if(!gen){jobCls='bad';job='No data file'}else if(genAge>2){jobCls='bad';job='Error: the hourly refresh has not run for '+Math.round(genAge)+' h'}else if(genAge>1.25){jobCls='old';job='Late: next run is overdue'}
+ const G=[['weather','Weather forecasts and current conditions','Environment Canada city forecasts (dd.weather.gc.ca)',WX&&WX.updated],['flow','River flow gauges','Water Survey of Canada real-time hydrometric data (wateroffice.ec.gc.ca)',FL&&FL.updated],['rain','Measured rain','Environment Canada automatic stations, hourly reports (api.weather.gc.ca)',RN&&RN.updated]];
+ let nOk=0,nBad=0;
+ const rows=G.map(([g,h,src,up])=>{const items=DST&&DST[g]?Object.values(DST[g]):[];
+  const body=items.length?items.map(x=>{const stale=x.ok&&x.checked&&(Date.now()-new Date(x.checked))/HR>2;if(x.ok&&!stale)nOk++;else nBad++;
+   const st=!x.ok?`<span class="bad">Error</span><div class="in">${esc(x.err||'')}${x.last?'; using the last good data from '+esc(tm(x.last)):'; no good data yet'}</div>`:stale?'<span class="old">Stale</span>':'<span class="ok">OK</span>';
+   return`<tr><td>${esc(x.name)}</td><td>${st}</td><td>${esc(tm(x.last))}<div class="in">${esc(ago(x.last))}${x.reading?' · latest reading '+esc(tm(x.reading)):''}</div></td></tr>`}).join(''):`<tr><td colspan="3" class="in">${up?'No per-source status in this data file yet; it appears after the next hourly run.':'No data loaded.'}</td></tr>`;
+  const bad=items.filter(x=>!x.ok||(x.checked&&(Date.now()-new Date(x.checked))/HR>2)).length;
+  return`<h3>${h}</h3><p style="margin:0 0 4px">${items.length?`<b class="${bad?'bad':'ok'}">${items.length-bad} of ${items.length} OK</b>${bad?`, <b class="bad">${bad} with errors</b>`:''} · `:''}last pull ${esc(tm(up))}${up?' ('+esc(ago(up))+')':''}</p><p class="note" style="margin:0 0 4px">${src}</p><details${bad?' open':''}><summary>Each source</summary><div class="scroll"><table><thead><tr><th>Source</th><th>Status</th><th>Last good pull</th></tr></thead><tbody>${body}</tbody></table></div></details>`}).join('');
+ el.innerHTML=`<h2>Data status</h2><div class="dsum"><span>Hourly refresh: <b class="${jobCls}">${esc(job)}</b></span><span>Last refresh: <b>${esc(tm(gen))}</b>${gen?' ('+esc(ago(gen))+')':''}</span><span>Page loaded data: ${esc(tm(dLoadAt))}</span>${DST?`<span>${nOk} sources OK, <b class="${nBad?'bad':'ok'}">${nBad} with errors or stale</b></span>`:''}</div>${rows}
+ <h3>Not pulled automatically</h3><p class="note" style="margin:0">Water temperature and visibility: you type them in (Credit Valley Conservation sensors are not pulled). Regulations: the 2026 Ontario Fishing Regulations Summary, built into the page and checked by hand.</p>
+ <p class="note">Status comes from the hourly script. A source marked Error keeps its last good data, and anything over 6 h old is left out of scores. <a href="sources.pdf" target="_blank" rel="noopener">Sources and references (PDF)</a></p>`;
+}
+vHm.addEventListener('click',e=>{const a=e.target.closest('[data-home-sp]');if(!a)return;e.preventDefault();location.hash='#plan';setSpecies(a.dataset.homeSp);window.scrollTo(0,0)});
 refBtn.addEventListener('click',()=>loadData(true));
 loadData();setInterval(()=>loadData(),15*60000);setInterval(refShow,60000);
 }

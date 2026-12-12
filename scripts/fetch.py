@@ -39,6 +39,17 @@ AREAS = {  # same places and coordinates as the AI refresh task
 }
 
 log_lines = []
+# per-source status for the page's Data status panel: {group: {key: {name, ok, last, err}}}
+STATUS = {"weather": {}, "flow": {}, "rain": {}}
+PREV_STATUS = {}
+def mark(group, key, name, ok, err=None, extra=None):
+    now = iso_utc(datetime.now(timezone.utc))
+    old = (PREV_STATUS.get(group) or {}).get(key) or {}
+    rec = {"name": name, "ok": ok, "checked": now, "last": now if ok else old.get("last"), "err": None if ok else str(err)[:160]}
+    if extra:
+        rec.update(extra)
+    STATUS[group][key] = rec
+
 def log(*a):
     s = " ".join(str(x) for x in a)
     log_lines.append(s)
@@ -255,8 +266,10 @@ def fetch_weather(prev):
             loc["log"] = dict(sorted(merged.items()))
             out[key] = loc
             log("weather", key, "<-", s.get("English Names"), code, "periods", len(loc["log"]))
+            mark("weather", key, f"{place} forecast ({s.get('English Names')}, {code})", True)
         except Exception as e:
             log("weather FAILED", key, repr(e))
+            mark("weather", key, f"{place} forecast", False, e)
             if prev and key in (prev.get("locations") or {}):
                 out[key] = prev["locations"][key]
     # Simcoe and Pine Grove forecast sites carry no current observations; weather.gc.ca shows
@@ -338,8 +351,10 @@ def fetch_flow(prev):
                         "max72": max(w72), "min72": min(w72)})
             out[rid] = rec
             log("flow", rid, g["id"], src, vl, "at", rec["obs"])
+            mark("flow", rid, f"{g.get('name', rid)} ({g['id']})", True, extra={"reading": rec["obs"]})
         except Exception as e:
             log("flow FAILED (kept previous)", rid, g["id"], repr(e)[:160])
+            mark("flow", rid, f"{g.get('name', rid)} ({g['id']})", False, e)
             if prev and rid in (prev.get("rivers") or {}):
                 out[rid] = prev["rivers"][rid]
     return {"source": "Water Survey of Canada real-time hydrometric data (provisional), via wateroffice.ec.gc.ca",
@@ -402,7 +417,15 @@ def rain_series(wx):
         if sid:
             try:
                 if sid not in cache:
-                    cache[sid] = measured_hours(sid)
+                    try:
+                        cache[sid] = measured_hours(sid)
+                        last = max(cache[sid]) if cache[sid] else None
+                        if last is None:
+                            raise RuntimeError("no hourly reports in the last 4 days")
+                        mark("rain", sid, f"{sname} rain gauge ({sid})", True, extra={"reading": iso_utc(last)})
+                    except Exception as e:
+                        mark("rain", sid, f"{sname} rain gauge ({sid})", False, e)
+                        raise
                 for t_end, v in cache[sid].items():  # hour ending t_end (UTC) -> local hour start
                     meas[t_end.astimezone(tz).replace(tzinfo=None) - timedelta(hours=1)] = v
             except Exception as e:
@@ -439,11 +462,14 @@ def main():
             prev = json.load(open(OUT))
         except Exception:
             prev = {}
+    PREV_STATUS.update(prev.get("status") or {})
     wx = fetch_weather(prev.get("weather"))
     fl = fetch_flow(prev.get("flow"))
     ok_w, ok_f = len(wx["locations"]), len(fl["rivers"])
     data = {"generated": iso_utc(datetime.now(timezone.utc)), "weather": wx, "flow": fl,
-            "rain": rain_series(wx), "log": log_lines[-60:]}
+            "rain": rain_series(wx)}
+    data["status"] = STATUS
+    data["log"] = log_lines[-60:]
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w") as f:
         json.dump(data, f, separators=(",", ":"))
