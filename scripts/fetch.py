@@ -345,34 +345,92 @@ def fetch_flow(prev):
     return {"source": "Water Survey of Canada real-time hydrometric data (provisional), via wateroffice.ec.gc.ca",
             "updated": iso_utc(now), "rivers": out}
 
-def rain_series(wx):
-    """Hourly rain series per area from forecast amounts (mm spread evenly over each 12 h period:
-    day 6 AM to 6 PM, night 6 PM to 6 AM local). Periods with no stated amount count as 0 mm."""
+# measured rain: nearest Environment Canada automatic station that reports hourly precipitation
+# (Pearson and Hamilton airport report only manual observations without hourly amounts)
+MEAS = {
+    "toronto": ("6158355", "Toronto City"), "mississauga": ("6158355", "Toronto City"),
+    "georgetown": ("6143092", "Guelph Turfgrass Institute"),
+    "oakville": ("6153301", "Hamilton RBG"), "burlington": ("6153301", "Hamilton RBG"),
+    "dundas": ("6153301", "Hamilton RBG"), "caledonia": ("6153301", "Hamilton RBG"),
+    "haldimand": ("6153301", "Hamilton RBG"), "brantford": ("6140942", "Brantford Airport"),
+    "simcoe": ("6131983", "Delhi"), "pinegrove": ("6131983", "Delhi"), "tillsonburg": ("6131983", "Delhi"),
+    "ajax": ("6155875", "Oshawa Executive Airport"), "newcastle": ("6155875", "Oshawa Executive Airport"),
+    "porthope": ("6151684", "Cobourg"),
+}
+SWOB = ("https://api.weather.gc.ca/collections/swob-realtime/items?f=json&limit=10000&msc_id-value={sid}"
+        "&datetime={a}/{b}&properties=date_tm-value,pcpn_amt_pst1hr")
+
+def measured_hours(sid, hours=97):
+    """{UTC hour end (datetime): mm} from the station's hourly AUTO reports."""
+    now = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0)
+    url = SWOB.format(sid=sid, a=(now - timedelta(hours=hours)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                      b=(now + timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%SZ"))
+    d = json.loads(get(url))
     out = {}
+    for f in d.get("features", []):
+        fid = str(f.get("id", ""))
+        if "minute" in fid:
+            continue
+        p = f.get("properties", {})
+        t = p.get("date_tm-value") or ""
+        v = num(p.get("pcpn_amt_pst1hr"))
+        if v is None or t[14:16] != "00":
+            continue
+        out[datetime.fromisoformat(t.replace("Z", "+00:00")).replace(microsecond=0)] = v
+    return out
+
+def rain_series(wx):
+    """Hourly rain per area. Past hours: measured at the nearest automatic station.
+    Later hours: forecast amounts (mm spread evenly over each 12 h period, day 6 AM to 6 PM,
+    night 6 PM to 6 AM local; periods with no stated amount count as 0 mm).
+    mm = what the page scores (measured, then forecast); fmm = forecast only, for comparison."""
+    from zoneinfo import ZoneInfo
+    tz = ZoneInfo("America/Toronto")
+    cache, out = {}, {}
+    now_l = datetime.now(tz).replace(tzinfo=None)
     for key, loc in (wx.get("locations") or {}).items():
         lg = loc.get("log") or {}
         if not lg:
             continue
-        first = min(lg)
-        d0 = datetime.fromisoformat(first[:10])
-        start = d0.replace(hour=6 if first.endswith("|day") else 18)
-        last = max(lg)
-        end = datetime.fromisoformat(last[:10]).replace(hour=18 if last.endswith("|day") else 6)
-        if last.endswith("|night"):
-            end += timedelta(days=1)
-        n = int((end - start).total_seconds() // 3600)
-        mm = [0.0] * n
+        # forecast series, indexed by local hour start
+        fc = {}
         for k, e in lg.items():
-            v = e.get("mmMax")
-            if not v:
-                continue
             ps = datetime.fromisoformat(k[:10]).replace(hour=6 if k.endswith("|day") else 18)
-            i0 = int((ps - start).total_seconds() // 3600)
-            for i in range(i0, min(i0 + 12, n)):
-                mm[i] = round(v / 12, 2)
-        # value i = mm in the hour ending start + (i+1) h, so shift start by 1 h
-        out[key] = {"start": (start + timedelta(hours=1)).strftime("%Y-%m-%dT%H:00"), "mm": mm}
-    return {"source": "Environment Canada forecast rain amounts", "updated": wx.get("updated"), "locations": out}
+            for i in range(12):
+                fc[ps + timedelta(hours=i)] = round((e.get("mmMax") or 0) / 12, 2)
+        meas, sid, sname = {}, *MEAS.get(key, (None, None))
+        if sid:
+            try:
+                if sid not in cache:
+                    cache[sid] = measured_hours(sid)
+                for t_end, v in cache[sid].items():  # hour ending t_end (UTC) -> local hour start
+                    meas[t_end.astimezone(tz).replace(tzinfo=None) - timedelta(hours=1)] = v
+            except Exception as e:
+                log("rain FAILED", key, sid, repr(e)[:160])
+        start = min(list(fc) + list(meas) + [now_l.replace(minute=0, second=0, microsecond=0) - timedelta(hours=96)])
+        start = max(start, now_l.replace(minute=0, second=0, microsecond=0) - timedelta(hours=96))
+        end = max(list(fc) + list(meas)) + timedelta(hours=1)
+        n = int((end - start).total_seconds() // 3600)
+        last_meas = max(meas) if meas else None
+        mm, fmm, src = [], [], []
+        for i in range(n):
+            h = start + timedelta(hours=i)
+            f = fc.get(h, 0.0)
+            fmm.append(f)
+            if last_meas is not None and h <= last_meas:
+                if h in meas:
+                    mm.append(meas[h]); src.append("m")
+                else:
+                    mm.append(f); src.append("f")  # station gap: forecast fills in
+            else:
+                mm.append(f); src.append("f")
+        rec = {"start": (start + timedelta(hours=1)).strftime("%Y-%m-%dT%H:00"), "mm": mm, "fmm": fmm,
+               "src": "".join(src), "station": sname,
+               "measuredTo": (last_meas + timedelta(hours=1)).strftime("%Y-%m-%dT%H:00") if last_meas else None}
+        out[key] = rec
+        log("rain", key, sname, "measured hours", src.count("m"))
+    return {"source": "Measured: Environment Canada automatic stations (hourly SWOB reports). Forecast: Environment Canada forecast rain amounts.",
+            "updated": wx.get("updated"), "locations": out}
 
 def main():
     prev = {}
