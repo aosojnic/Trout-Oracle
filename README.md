@@ -7,5 +7,4 @@ Fishing conditions planner for southern Ontario trout and steelhead streams.
 - `.github/workflows/refresh.yml`: runs the script every hour and publishes the page.
 
 Manual refresh: Actions tab, "Refresh fishing data", Run workflow.
-- `docs/sources.pdf`: every input and where it comes from. Rebuild after changing rules or sources: `pip install reportlab && python3 scripts/make_sources_pdf.py`.
 - `RULES.md`: each scoring rule, its source, and whether it is sourced or judgment.
