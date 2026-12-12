@@ -1,5 +1,7 @@
 # Trout Oracle rule review (Dec 12, 2026)
 
+Every source was also checked for fit with southern Ontario trout. Steelhead and lake-run brown rules use Lake Ontario and Great Lakes sources (NYSDEC, Great Lakes Angler, Wired2fish, In-Fisherman, OnTheWater). Sources built on ocean-run fish or other regions were replaced: the USFWS steelhead and rainbow model, Maryland DNR and the Orvis West Coast steelhead lesson.
+
 Every rule that turns inputs into outputs, the source behind it, and whether it is sourced, changed or still judgment.
 
 **Status key:** Sourced = matches a government, peer-reviewed or recognized expert source. Changed = was wrong or unsupported and has been fixed in this version. Judgment = no source sets the number; it stays a judgment call.
@@ -38,7 +40,7 @@ The Ontario site is blocked from this session's network, so the Zone 16 check ab
 | Sky: overcast, fog, light rain +0.5; sun in clear water −0.5, sun in cold water +0.5 | Sourced (direction) | NYSDEC (overcast keeps fish active) |
 | Winter fresh-fish trigger: 10 mm rain in 72 h or thaw to 5 °C after frost, +0.5 | Sourced (direction). 10 mm and 5 °C are judgment | NYSDEC: brief warming periods bring new fish in January and February |
 | Summer −3 | Sourced | NYSDEC: fish in tributaries October to May |
-| Holding water: runs 3 to 5 ft, seams, pool heads and tailouts; slow deep water when cold | Sourced | NYSDEC (3 to 4 ft, seams, pocket water, heads and tailouts); Straw (cold fish in tailouts and slow water); Orvis |
+| Holding water: runs 3 to 5 ft, seams, pool heads and tailouts; slow deep water when cold | Sourced | NYSDEC (3 to 4 ft, seams, pocket water, heads and tailouts); Straw (cold fish in tailouts and slow water); Orvis reading-water lessons. The Orvis West Coast (ocean-run) steelhead lesson was **removed** as a source |
 | Beads 6 to 10 mm normal, up to 12 to 14 mm in dirty water | 6 to 10 mm sourced (NYSDEC); larger sizes are judgment | |
 | Spawn note: avoid redds mid-March to late April | **Changed** (dates added) | NYSDEC; DFO in-water window for rainbow trout Mar 15 to Jun 15 |
 | Wind −0.25/−0.5, rain forecast −0.5/−1, frost −0.5, snowmelt −0.5, air-temp trend ±0.5 | Judgment | No source sets these |
@@ -49,7 +51,7 @@ The Ontario site is blocked from this session's network, so the Zone 16 check ab
 | Rule | Status | Source |
 |---|---|---|
 | Phases: staging Sep 15 to Oct 14, peak Oct 15 to Dec 10, winter Dec 11 to Feb 29 | **Changed** (peak ended Nov 30) | [NYSDEC guide](https://extapps.dec.ny.gov/docs/fish_marine_pdf/glfishing.pdf): spawning streams mid-October to early December; Wired2fish (Ontario feeders October to mid-November) |
-| Temp: run and spawn band 7 to 11 °C +1.5; cool 4 to 7 0; over 15 °C −0.5 | Sourced (bands) | USFWS brown trout HSI model, Raleigh, Zuckerman and Nelson 1986: migration from 6 to 7 °C, spawning 7 to 9 °C. Citation year **corrected** from 1984 |
+| Temp: run and spawn band 7 to 11 °C +1.5; cool 4 to 7 0; over 15 °C −0.5 | Sourced (bands). Raleigh is a species-wide model, not ocean-run; Great Lakes guidance agrees (Wired2fish: browns stage when water drops into the low 50s °F) | USFWS brown trout HSI model, Raleigh, Zuckerman and Nelson 1986: migration from 6 to 7 °C, spawning 7 to 9 °C. Citation year **corrected** from 1984 |
 | Falling water temperature during the run +1 | Sourced (direction) | Raleigh 1986: migrations linked to water dropping below 9 °C |
 | Redd note | **Changed** (said "October to February") | NYSDEC spawning dates; DFO in-water window for fall spawners Oct 1 to May 31 |
 | Low light, overcast, 24 to 48 h after rain | Sourced (direction) | Wired2fish; Raleigh (night feeders) |
@@ -58,10 +60,10 @@ The Ontario site is blocked from this session's network, so the Zone 16 check ab
 
 | Rule | Status | Source |
 |---|---|---|
-| Brown: optimal 12 to 18 °C | Sourced | Raleigh 1986: 12 to 19 °C; capped at 18 °C by Maryland DNR |
-| Brook: optimal 11 to 16 °C, 16 to 18 neutral | Sourced | USFWS brook trout HSI, Raleigh 1982: 11 to 16 °C |
-| Rainbow: optimal 12 to 18 °C | Sourced | USFWS rainbow HSI, Raleigh et al. 1984: 12 to 18 °C |
-| All: 18 to 20 °C stress −1; over 20 °C −3 and capped at 2 | Sourced | [Maryland DNR](https://dnr.maryland.gov/fisheries/Pages/trout/advisory.aspx): under 65 °F good, 65 to 67 °F fish mornings and keep fish wet, over 68 °F fishing poor, target other species |
+| Brown: best 10 to 18 °C | **Changed** (was 12 to 18, from a US-wide habitat model) | [Michigan DNR: brown trout](https://www.michigan.gov/dnr/education/michigan-species/fish/brown-trout): prefer 50 to 65 °F (Great Lakes state) |
+| Brook: best 11 to 16 °C, 16 to 18 neutral | Sourced | [Ontario MNRF, Jones and Schmidt 2019](https://www.publicdocs.mnr.gov.on.ca/mirb/Jones-Schmidt-2019-understanding-thermal-habitat-streams.pdf): growth optimum 15 °C for Ontario brook trout; USFWS brook trout HSI, Raleigh 1982: 11 to 16 °C (stream-resident brook trout) |
+| Rainbow: best 13 to 18 °C | **Changed** (was 12 to 18 from the USFWS steelhead and rainbow model, which mixes in ocean-run fish) | [Ontario OMAFRA rainbow trout profile](https://www.ontario.ca/document/species-profiles-aquaculture/rainbow-trout): optimal 13 to 18 °C |
+| All resident trout: 18 to 21 °C stress −1; over 21 °C −3 and capped at 2 | **Changed** (was 20 °C, from Maryland DNR) | [NYSDEC heat-stress advisory](https://content.govdelivery.com/accounts/NYSDEC/bulletins/2959c00): serious stress above 70 °F, avoid catch and release; Ontario MNRF (Jones and Schmidt 2019): brook trout stress markers at 21 °C |
 | Brook trout penalized more for coloured water | Sourced | Raleigh 1982: sight feeders, hurt by moderate turbidity |
 | Brown: low light, dawn and dusk score higher | Sourced | Raleigh 1986 (night feeders); Ontario brown trout page ("feed most aggressively at night") |
 | Holding water and lures by species | Sourced | Ontario species pages; Drift Outfitters (Grand tailwater) |
@@ -79,3 +81,21 @@ The Ontario site is blocked from this session's network, so the Zone 16 check ab
 ## What would raise confidence
 
 Catch logs (date, river, section, water temp, clarity, fish caught) would let the point weights be calibrated instead of set by judgment.
+
+## Float rig tab (reference only, no scoring)
+
+| Item | Source |
+|---|---|
+| Float set 6 to 18 in deeper than the water (builder uses +12 in); shot heavier to lighter; #6 to #8 bait hooks for worms | Ontario OUT of DOORS |
+| Thinner floats for slow water, thicker for fast; slip floats past 12 to 13 ft | Ontario OUT of DOORS, choosing a float |
+| Slip float past 6 ft | Gord Pyzer, Northern Ontario Travel |
+| Holes 5 to 12 ft; B or BB droppers spaced 2 to 4 in; 4 or 5 shot on small rivers, 6 to 8 on large; heavier shot just below the float | Great Lakes Angler, Brian Kelly |
+| Floats 2.8 to 8 g; larger shot near the float, smaller near the swivel | Great Lakes Angler, Roger Hinchcliff |
+| 8 to 10 lb mono mainline, micro swivel, 18 to 30 in fluorocarbon leader | Outdoor Canada (Ontario steelhead) |
+| Shirt-button and stacked shot patterns; float tip level with the surface | Great Lakes Angler, Dan Robson |
+| Bead 1½ to 2 in above the hook | Great Lakes Angler, Jim Bedford; In-Fisherman, Matt Straw |
+| Shot weights: SSG 1.6, AAA 0.8, BB 0.4, No.1 0.3, No.4 0.2, No.6 0.1 g | Angling Times shot chart; Raven BB 0.4 g confirmed on Ontario Fishing Forums |
+| Leader length and strength by visibility; hook size by bead size | Same tables as the Tackle tab |
+| Float size picked for a depth and current (3 g slow, 4 g walking, 6 g fast; -1 g under 4 ft, +1 g from 8 ft, +2 g past 11 ft; kept to 2 to 8 g); dropper count by depth; dropper spacing 4, 3 or 2 in by current; bulk position by current | Judgment within the sourced ranges above |
+
+The steelhead Tackle tab still lists 1/0 and #1 hooks for 4 to 6 in plastic pink worms. Those sizes come from Pacific Northwest guides; no Ontario source for plastic-worm hook size was found.
