@@ -95,7 +95,9 @@ Catch logs (date, river, section, water temp, clarity, fish caught) would let th
 | Shirt-button and stacked shot patterns; float tip level with the surface | Great Lakes Angler, Dan Robson |
 | Bead 1½ to 2 in above the hook | Great Lakes Angler, Jim Bedford; In-Fisherman, Matt Straw |
 | Shot weights: SSG 1.6, AAA 0.8, BB 0.4, No.1 0.3, No.4 0.2, No.6 0.1 g | Angling Times shot chart; Raven BB 0.4 g confirmed on Ontario Fishing Forums |
-| Leader length and strength by visibility; hook size by bead size | Same tables as the Tackle tab |
+| Hook size by bead size: 6 mm #12 to #10, 8 mm #12 to #6, 10 mm #8 to #6, 12 mm #6 to #4, 14 mm #4 to #2 | TroutBeads bead-to-hook guide (fishingworld.ca) |
+| Float loaded to about its gram rating | Ontario Fishing Forums; Gord Pyzer weighs his shot to the float |
+| Leader length and strength by visibility | Same table as the Tackle tab |
 | Float size picked for a depth and current (3 g slow, 4 g walking, 6 g fast; -1 g under 4 ft, +1 g from 8 ft, +2 g past 11 ft; kept to 2 to 8 g); dropper count by depth; dropper spacing 4, 3 or 2 in by current; bulk position by current | Judgment within the sourced ranges above |
 
 The steelhead Tackle tab still lists 1/0 and #1 hooks for 4 to 6 in plastic pink worms. Those sizes come from Pacific Northwest guides; no Ontario source for plastic-worm hook size was found.
