@@ -131,7 +131,9 @@ tr.tot td{font-weight:650;border-top:2px solid var(--ink);border-bottom:0;paddin
 .sg{display:grid;gap:14px}
 @media(min-width:900px){.sg{grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:24px}.stripw{position:sticky;top:12px;align-self:start}}
 .stripw{background:var(--surf);border:1px solid var(--rule);border-radius:12px;padding:18px}
-.fig.strip{height:540px;margin:0 0 8px}.spsecs{list-style:none;margin:6px 0 4px;padding:0;font-size:14px}.spsecs li{display:flex;gap:8px;align-items:baseline;margin:0 0 5px}.spsecs b{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:50%;color:#fff;font-size:11px;flex:none}.spsecs span.m{color:var(--mute)}
+.fig.strip{height:540px;margin:0 0 8px}input[type=search]{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--surf2);color:var(--ink);width:100%}.pkres{display:grid;gap:10px;margin-top:10px}.pkres:empty{display:none}.pkc{border:1px solid var(--rule);border-radius:10px;padding:10px 12px;background:var(--surf2)}.pkc h3{margin:0 0 4px;font-size:16px;text-transform:none;letter-spacing:0;color:var(--ink)}.pkc p{margin:2px 0;font-size:14px}.pkc .m{color:var(--mute)}.pkc .acts{margin-top:8px}.pkc .sl{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:50%;color:#fff;font-size:11px;font-weight:700;margin-right:4px;vertical-align:1px}
+.hrc svg{display:block;width:100%;height:auto}.hrc .note{margin:6px 0 0}
+.spsecs{list-style:none;margin:6px 0 4px;padding:0;font-size:14px}.spsecs li{display:flex;gap:8px;align-items:baseline;margin:0 0 5px}.spsecs b{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:50%;color:#fff;font-size:11px;flex:none}.spsecs span.m{color:var(--mute)}
 .lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)}
 .lg i{display:inline-block;width:18px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle}
 .card{background:var(--surf);border:1px solid var(--rule);border-radius:12px;padding:18px;scroll-margin-top:12px}
@@ -294,6 +296,7 @@ footer p{max-width:90ch}
   <p class="note">Sources (Ontario and Great Lakes): <a href="https://oodmag.com/depth-movement-visibility-mantra-for-steelhead-success" target="_blank" rel="noopener">Ontario OUT of DOORS</a> (float 6 to 18 in deeper than the water, shot heavier to lighter); <a href="https://oodmag.com/choosing-the-right-float" target="_blank" rel="noopener">Ontario OUT of DOORS, choosing a float</a> (thinner floats for slow water, thicker for fast; slip floats past 12 to 13 ft); <a href="https://www.glangler.com/blogs/articles/transition-steelhead-by-brian-kelly" target="_blank" rel="noopener">Great Lakes Angler, Brian Kelly</a> (holes 5 to 12 ft; B or BB shot spaced 2 to 4 in; 4 or 5 shot on small rivers, 6 to 8 on large; heavier shot just below the float); <a href="https://www.glangler.com/blogs/articles/hunting-steelhead-in-low-clear-water-by-roger-hinchcliff" target="_blank" rel="noopener">Great Lakes Angler, Roger Hinchcliff</a> (floats 2.8 to 8 g; larger shot near the float, smaller near the swivel); <a href="https://northernontario.travel/fishing/learn-float-fish-fishing-ontario-steelhead-lake-superior-and-lake-huron" target="_blank" rel="noopener">Gord Pyzer, Northern Ontario Travel</a> (slip float past 6 ft); <a href="https://www.outdoorcanada.ca/how-to-go-after-ontario-steelhead-all-season-long-including-winter/4/" target="_blank" rel="noopener">Outdoor Canada</a> (8 to 10 lb mainline, micro swivel, 18 to 30 in fluorocarbon leader); <a href="https://www.glangler.com/blogs/articles/floating-fundamentals-by-dan-robson" target="_blank" rel="noopener">Great Lakes Angler, Dan Robson</a> (shirt-button and stacked patterns, tip level with the surface); <a href="https://ontariofishingforums.com/threads/shotting-patterns-help-for-river-steelhead.22313" target="_blank" rel="noopener">Ontario Fishing Forums</a> (load about the float's gram rating; Raven BB 0.4 g, Water Gremlin BB 0.56 g); <a href="https://www.anglingtimes.co.uk/advice/tackle/shot-conversion-chart-2/" target="_blank" rel="noopener">Angling Times shot chart</a> (shot weights). The float size picked for a depth and current, and where the bulk sits, are judgment within those ranges.</p></div>
 </section>
 <section class="spots" id="vSpots" aria-label="Fishing spots" hidden>
+  <div class="blk"><h2>Find a park</h2><div class="q" style="margin:0"><label for="pkQ">Park or access point</label><input type="search" id="pkQ" placeholder="Type a name, e.g. Erindale, Belfountain, Byng" autocomplete="off"></div><div id="pkRes" class="pkres"></div></div>
   <div class="blk"><h2>Best open spots right now</h2><p class="sub" id="spNote"></p><ol class="best" id="spBest"></ol></div>
   <div class="sg">
     <div class="stripw">
@@ -310,7 +313,7 @@ footer p{max-width:90ch}
 </section>
 
 <footer id="foot">
-<p><strong>Version 2.5</strong>, Dec 12, 2026. 2.5: Float rig moved to the top buttons next to Home; 8 mm bead hook corrected to #12 to #6 per the TroutBeads guide; steelhead bead peg set to 1½ to 2 in; rig builder trimmed to weights and distances only; river maps now letter each section (A, B, C) to match the Plan tab Section list, with bold boundary ticks and a section list under the map; Big Otter Creek map now shows the piers and the creek as separate sections. 2.4: every source checked for fit with southern Ontario trout; sources based on ocean-run fish or other regions replaced with Ontario and Great Lakes ones (Ontario MNRF, Ontario OMAFRA, Michigan DNR, NYSDEC): resident brown best range 10 to 18 °C, resident rainbow 13 to 18 °C, stress zone 18 to 21 °C and cap over 21 °C for all resident trout; open season collapsed by default; new Float rig tab: set water depth, current, visibility, bait and float size, and it draws the rig to scale with every shot size, weight and distance from the hook, from Ontario and Great Lakes sources. 2.3: home page with links to every tab, and a data status panel showing the last good pull and any error for each of the 15 forecasts, 10 gauges and 7 rain stations. 2.2: rule review against NYSDEC, USFWS habitat models, Maryland DNR and the 2026 Zone 16 summary: steelhead temperature bands moved to the NYSDEC 45 to 58 °F optimum and a too-warm band over 18 °C added; spring spawning run extended to Apr 30; sunny-day first and last light rule from NYSDEC replaces the spring-morning rule; lake-run brown peak extended to Dec 10; Humber S-2, C-1 trout limit above Eglinton added; fish profiles cut to where, when and how likely. 2.1: Grand River, Big Creek (Norfolk) and Big Otter Creek added, with regulations checked against the 2026 Zone 16 and Zone 19 summaries, Water Survey of Canada gauges (Brantford, Walsingham, Calton), Environment Canada forecasts (Brantford, Haldimand County, Pine Grove, Tillsonburg), measured rain (Brantford Airport, Hamilton Airport, Delhi, Tillsonburg) and public access spots; forecast chances of precipitation under 60% no longer set the conditions; gauge readings are not applied to windows more than 72 h ahead. 2.0: full rule review; pale yellow beads limited to spring (when steelhead and sucker eggs are in the drift); method notes updated. 1.4: terminal tackle added (bead and worm hook sizes, bead position, leader strength and length, mainline, shot pattern); steelhead colour scheme. 1.3: flow set to Auto now comes from the Water Survey of Canada gauge on each river (provisional real-time data), classed against that month's daily flows since 1995: high at or above the 90th percentile, low below the 25th, rising on a 25% climb in 6 h, dropping when falling after a peak in the last 72 h that reached the 75th percentile. Grindstone's gauge reports level only. For windows more than 12 h after the reading, a rain-based estimate is used when rain is enough to change the river. Rain now uses measured daily totals from Environment Canada climate stations (Pearson, Toronto City, Hamilton RBG) with hourly timing and forecast amounts from Environment Canada's GEM model; the class thresholds are judgment, not calibrated. 1.2: bead size starts from the natural egg size for the run phase (fall 8 to 10 mm, other phases 6 to 8 mm), then steps up for low visibility and down for clear water with sun or water under 4 °C; under 2 ft visibility leads with fluorescent orange (US Navy and diver visibility trials); Credit water temperature and turbidity read from Credit Valley Conservation real-time sensors (lower river and Meadowvale), used only if the reading passes its 24 h range check and is under 6 h old, and a typed reading always overrides. 1.1: target-water positions rebuilt on Orvis reading-water principles.</p>
+<p><strong>Version 2.6</strong>, Dec 12, 2026. 2.6: Score by hour chart for the chosen window (Plan and Score tabs); Find a park search on Fishing spots shows each park's river, stretch and open status; every map tick now uses the same road names as the Section list; upper Credit map shows Britannia Rd; section rules listed under each map. 2.5: Float rig moved to the top buttons next to Home; 8 mm bead hook corrected to #12 to #6 per the TroutBeads guide; steelhead bead peg set to 1½ to 2 in; rig builder trimmed to weights and distances only; river maps now letter each section (A, B, C) to match the Plan tab Section list, with bold boundary ticks and a section list under the map; Big Otter Creek map now shows the piers and the creek as separate sections. 2.4: every source checked for fit with southern Ontario trout; sources based on ocean-run fish or other regions replaced with Ontario and Great Lakes ones (Ontario MNRF, Ontario OMAFRA, Michigan DNR, NYSDEC): resident brown best range 10 to 18 °C, resident rainbow 13 to 18 °C, stress zone 18 to 21 °C and cap over 21 °C for all resident trout; open season collapsed by default; new Float rig tab: set water depth, current, visibility, bait and float size, and it draws the rig to scale with every shot size, weight and distance from the hook, from Ontario and Great Lakes sources. 2.3: home page with links to every tab, and a data status panel showing the last good pull and any error for each of the 15 forecasts, 10 gauges and 7 rain stations. 2.2: rule review against NYSDEC, USFWS habitat models, Maryland DNR and the 2026 Zone 16 summary: steelhead temperature bands moved to the NYSDEC 45 to 58 °F optimum and a too-warm band over 18 °C added; spring spawning run extended to Apr 30; sunny-day first and last light rule from NYSDEC replaces the spring-morning rule; lake-run brown peak extended to Dec 10; Humber S-2, C-1 trout limit above Eglinton added; fish profiles cut to where, when and how likely. 2.1: Grand River, Big Creek (Norfolk) and Big Otter Creek added, with regulations checked against the 2026 Zone 16 and Zone 19 summaries, Water Survey of Canada gauges (Brantford, Walsingham, Calton), Environment Canada forecasts (Brantford, Haldimand County, Pine Grove, Tillsonburg), measured rain (Brantford Airport, Hamilton Airport, Delhi, Tillsonburg) and public access spots; forecast chances of precipitation under 60% no longer set the conditions; gauge readings are not applied to windows more than 72 h ahead. 2.0: full rule review; pale yellow beads limited to spring (when steelhead and sucker eggs are in the drift); method notes updated. 1.4: terminal tackle added (bead and worm hook sizes, bead position, leader strength and length, mainline, shot pattern); steelhead colour scheme. 1.3: flow set to Auto now comes from the Water Survey of Canada gauge on each river (provisional real-time data), classed against that month's daily flows since 1995: high at or above the 90th percentile, low below the 25th, rising on a 25% climb in 6 h, dropping when falling after a peak in the last 72 h that reached the 75th percentile. Grindstone's gauge reports level only. For windows more than 12 h after the reading, a rain-based estimate is used when rain is enough to change the river. Rain now uses measured daily totals from Environment Canada climate stations (Pearson, Toronto City, Hamilton RBG) with hourly timing and forecast amounts from Environment Canada's GEM model; the class thresholds are judgment, not calibrated. 1.2: bead size starts from the natural egg size for the run phase (fall 8 to 10 mm, other phases 6 to 8 mm), then steps up for low visibility and down for clear water with sun or water under 4 °C; under 2 ft visibility leads with fluorescent orange (US Navy and diver visibility trials); Credit water temperature and turbidity read from Credit Valley Conservation real-time sensors (lower river and Meadowvale), used only if the reading passes its 24 h range check and is under 6 h old, and a typed reading always overrides. 1.1: target-water positions rebuilt on Orvis reading-water principles.</p>
 <p><strong>Method.</strong> Score = 5.0 baseline + factor contributions, limited to 1 to 10; a closed section scores 0. Data is refreshed every hour by a scheduled script (no AI): Environment Canada city forecasts and observations, measured hourly rain from the nearest Environment Canada automatic station (Toronto City, Hamilton RBG, Brantford Airport, Delhi, Guelph Turfgrass Institute, Oshawa Executive Airport or Cobourg), forecast rain amounts in mm where the forecast gives them, and Water Survey of Canada river gauges. Credit Valley Conservation water sensors are not pulled; type water temperature and clarity yourself. Any of these more than 6 hours old is not used. Pressure tendency is recorded but unweighted (insufficient evidence). Run phase is set by date (fall run Sep 15 to Nov 30, winter holdover Dec 1 to Feb 29, spring run and spawning Mar 1 to Apr 30, post-spawn dropbacks May 1 to May 31; NYSDEC for the same Lake Ontario fish: fish enter from mid-September, best late October through November, spawning mid-March to late April, drop-backs into mid-May). Water temperature: best 7 to 14.5 °C, the 45 to 58 °F migration optimum (<a href="https://dec.ny.gov/things-to-do/freshwater-fishing/places-to-fish/great-lakes-niagara-river-st-lawrence-river/steelhead-fishing-lake-ontario-tributaries">NYSDEC</a>); under 4.4 °C (40 °F) fish slow down (NYSDEC; <a href="https://www.glangler.com/blogs/articles/that-temperature-thing-for-steelhead-matt-straw">Great Lakes Angler</a>); over 18 °C scores low because few fish run in the 60s °F and 70 °F is a thermal barrier (Great Lakes Angler). Time of day: on sunny or partly sunny days the first and last hours fish best, and overcast or rainy days stay good all day (NYSDEC); in winter or water under 4.4 °C the warmest midday hours score higher (judgment, not sourced). In winter, a fresh-fish trigger (10 mm or more of rain, or a thaw to 5 °C or higher after sub-zero temperatures, in the 72 h before the window) adds 0.5 and moves fresh-fish water up the ranking. The fishing timeframe sets the window: time of day is averaged over its hours, wind and conditions use the forecast periods it overlaps, and rain is counted before and from its start. Factor weights are derived from published Great Lakes steelhead guidance (In-Fisherman, Fly Fisherman, Great Lakes Angler, FishUSA, Drift Outfitters) and have not yet been calibrated against catch data. Target water positions follow NYSDEC's Lake Ontario steelhead guidance (moderate to fast flow 3 to 4 ft deep, seams, pocket water, pool heads and tailouts) and the Orvis Learning Center reading-water lessons (Tom Rosenbauer); presentation follows the steelhead sources above.</p>
 <p><strong>Regulations.</strong> Every section season was verified on Dec 11, 2026 word for word against the official 2026 Ontario Fishing Regulations Summary (Zone 16, effective Jan 1, 2026) and the general rule banning fishing within 23 m downstream of a fishway, obstruction or leap. Windows in 2027 show as unverified until the 2027 summary is checked. Regulations cover the water only; park rules, town bylaws, posted signs and private land still apply.</p>
 </footer>
@@ -360,13 +363,13 @@ const TR={
  lb:{nm:'Lake-run brown',full:'lake-run brown trout',ttl:'Lake-run brown trout conditions assessment',kick:'Western Lake Ontario and eastern Lake Erie tributaries · migratory brown trout · Trout 1.0'},
  rb:{nm:'Resident brown',full:'resident brown trout',ttl:'Resident brown trout conditions assessment',kick:'Upper Credit and Grand River watershed trout streams · stream-resident brown trout · Trout 1.0',
   rivers:[RV.ucredit,RV.grandtw,RV.cones,RV.whit],
-  spots:{ucredit:[['x','Hwy 407'],['x','Old Baseline Rd',1],SPT.belfBr,SPT.kw,['x','Hwy 9']],grandtw:[['x','Hwy 86 (West Montrose)',2],SPT.elora,['x','Elora Gorge boundary',0],['x','Scotland St',1],['x','W. Garafraxa 2nd Line',0],SPT.belw,['x','Shand Dam']],cones:[['x','Downstream'],SPT.cones,['x','Conestogo Dam']],whit:[['x','Grand River'],SPT.lion,['x','Robinson Rd',1],['x','Cleaver Sideroad',0]]}},
+  spots:{ucredit:[['x','Britannia Rd',null,'out'],['x','Hwy 407',0],['x','Old Baseline Rd',1],SPT.belfBr,SPT.kw,['x','Hwy 9']],grandtw:[['x','Hwy 86',2],SPT.elora,['x','Elora Gorge boundary',0],['x','Scotland St',1],['x','West Garafraxa Second Line',0],SPT.belw,['x','Shand Dam']],cones:[['x','Downstream'],SPT.cones,['x','Conestogo Dam']],whit:[['x','Grand River'],SPT.lion,['x','Robinson Rd',1],['x','Cleaver Sideroad',0]]}},
  bk:{nm:'Brook trout',full:'brook trout',ttl:'Brook trout conditions assessment',kick:'Credit and Grand River watershed headwaters · stream-resident brook trout · Trout 1.0',
   rivers:[RV.ucredit,RV.blackck,RV.whit,RV.speed,RV.eramosa],
-  spots:{ucredit:[['x','Hwy 407'],['x','Old Baseline Rd',1],SPT.belfBk,SPT.uc,['x','Hwy 9']],blackck:[['x','Silver Creek'],SPT.lime,['x','Upstream']],whit:[['x','Grand River'],SPT.lion,['x','Robinson Rd',1],['x','Cleaver Sideroad',0]],speed:[['x','Guelph Lake'],['x','Upstream']],eramosa:[['x','Speed River (Guelph)'],['x','Upstream']]}},
+  spots:{ucredit:[['x','Britannia Rd',null,'out'],['x','Hwy 407',0],['x','Old Baseline Rd',1],SPT.belfBk,SPT.uc,['x','Hwy 9']],blackck:[['x','Silver Creek'],SPT.lime,['x','Upstream']],whit:[['x','Grand River'],SPT.lion,['x','Robinson Rd',1],['x','Cleaver Sideroad',0]],speed:[['x','Guelph Lake'],['x','Upstream']],eramosa:[['x','Speed River (Guelph)'],['x','Upstream']]}},
  rr:{nm:'Resident rainbow',full:'resident rainbow trout',ttl:'Resident rainbow trout conditions assessment',kick:'Inland trout streams of the Grand and Credit watersheds · stream-resident rainbow trout · Trout 1.0',
   rivers:[RV.whit,RV.grandtw,RV.ucredit],
-  spots:{whit:[['x','Grand River'],SPT.lion,['x','Robinson Rd',1],['x','Cleaver Sideroad',0]],grandtw:[['x','Hwy 86 (West Montrose)',2],['x','Elora Gorge boundary',0],['x','Scotland St',1],['x','W. Garafraxa 2nd Line',0],['x','Shand Dam']],ucredit:[['x','Hwy 407'],['x','Old Baseline Rd',1],['x','Hwy 9']]}}
+  spots:{whit:[['x','Grand River'],SPT.lion,['x','Robinson Rd',1],['x','Cleaver Sideroad',0]],grandtw:[['x','Hwy 86',2],['x','Elora Gorge boundary',0],['x','Scotland St',1],['x','West Garafraxa Second Line',0],['x','Shand Dam']],ucredit:[['x','Britannia Rd',null,'out'],['x','Hwy 407',0],['x','Old Baseline Rd',1],['x','Hwy 9']]}}
 };
 let SP='sh';try{const v=localStorage.getItem('trSpecies');if(v&&TR[v])SP=v}catch(e){}
 if(TR[SP]&&TR[SP].rivers)RIVERS=TR[SP].rivers;
@@ -481,7 +484,8 @@ function gaugeFlow(rid,S,rs){
   const read=`${g.name} ${g.kind==='discharge'?f2(v):v.toFixed(2)} ${u}${v6!==null?', '+(v>v6?'up':v<v6?'down':'steady')+' from '+(g.kind==='discharge'?f2(v6):v6.toFixed(2))+' 6 h before':''}${typ}`;
   return{cls,read,lead,g};
 }
-function build(){
+function build(){build0();if(!DRY)drawHourly()}
+function build0(){
   st={river:rSel.value,sect:sSel.value,unit:val('unit')||'c',temp:tIn.value,trend:val('trend'),clar:val('clar'),flow:val('flow'),sky:val('sky'),wind:val('wind'),fDate:fD.value,fStart:fS.value,fEnd:fE.value};
   if(!DRY)try{localStorage.setItem(planKey(),JSON.stringify(st))}catch(e){}
   const now=new Date();
@@ -765,7 +769,7 @@ bronte:[['x','Lake Ontario'],
  mkS({id:'b1',sn:'Bronte west pier',n:'Bronte Harbour, west pier',q:'Bronte Harbour west pier, Oakville',w:['mouth'],sec:0,town:'oak',
   f:'Creek mouth into the harbour. The only shore spot the town allows below Rebecca St.',c:'Not documented.',k:80,
   src:[['Town of Oakville: where to fish','https://oakville.ca/culturerec/harbours.html']]}),
- ['x','Lakeshore Rd',1,1],['x','Rebecca St'],
+ ['x','Hwy 2 (Lakeshore Rd)',1,1],['x','Rebecca St'],
  mkS({id:'b2',sn:'Petro Canada Park',n:'Petro Canada Park, north of Rebecca St',q:'Petro Canada Park, Oakville',w:['run','pool'],sec:1,
   f:'Named by the town as a legal creek access. No published pool detail.',c:'Not documented.',k:75,
   src:[['Town of Oakville: where to fish','https://oakville.ca/culturerec/harbours.html']]}),
@@ -782,7 +786,7 @@ oak:[['x','Lake Ontario'],
  mkS({id:'s1',sn:'Above harbour docks',n:'Lower Sixteen Mile, above Oakville Harbour docks',q:'Sixteen Mile Creek, Lakeshore Road East, Oakville',w:['mouth'],sec:0,town:'oak',r:'Town: at least 50 m above the last dock, not from a bridge or road. Tannery and Riverview park shorelines are off limits. The exact legal bank is not verified.',
   f:'Slow lower creek between the harbour and Lakeshore Rd.',c:'Not documented.',k:45,
   src:[['Town of Oakville: where to fish','https://oakville.ca/culturerec/harbours.html']]}),
- ['x','Lakeshore Rd',1],['x','QEW'],
+ ['x','Hwy 2 (Lakeshore Rd)',1],['x','QEW'],
  mkS({id:'s2',sn:'Lions Valley Park',n:'Lions Valley Park',q:'Lions Valley Park, 1227 Lions Valley Park Rd, Oakville',w:['run','pool'],sec:1,
   f:'Wooded ravine under the Dundas St bridge. Trails follow the runs and pools.',c:'Not documented.',k:80,
   src:[['Destination Ontario: Lions Valley','https://www.destinationontario.com/en-ca/articles/where-watch-the-fall-salmon-run-ontario'],['Halton: Lions Valley Park','https://halton.cioc.ca/record/OAK1672']]}),
@@ -800,7 +804,7 @@ grind:[['x','Hamilton Harbour'],
  mkS({id:'g1',sn:'Hendrie Valley',n:'Hendrie Valley (RBG), below Plains Rd',q:'Cherry Hill Gate, 1131 Plains Rd W, Burlington',w:['marsh','pool'],sec:0,
   f:'Wide, slow channel through marsh and floodplain. RBG allows fishing at trail access points. Trails open 8 am to dusk; parking $3/h.',c:'Not documented.',k:70,
   src:[['RBG: can I fish?','https://www.rbg.ca/?p=1764'],['RBG: Hendrie Valley','https://www.rbg.ca/visit/gardens-and-trails/nature-trails/hendrie-valley/'],['Grindstone channel','https://www.komoot.com/highlight/8134784']]}),
- ['x','Plains Rd (Hwy 2)',1],['x','Waterdown Rd']],
+ ['x','Hwy 2 (Plains Rd)',1],['x','Waterdown Rd']],
 grand:[['x','Lake Erie'],
  mkS({id:'gr1',sn:'Port Maitland',n:'Port Maitland, river mouth shoreline',q:'Port Maitland, Haldimand County, Ontario',w:['mouth'],sec:0,
   f:'Grand River mouth at Lake Erie. GRCA lists shoreline fishing and a concrete ramp here. Fresh fish enter from the lake.',c:'Not documented.',k:65,r:'River water is Zone 16 (closes Dec 31); the lake off the piers is Zone 19.',
@@ -820,8 +824,8 @@ grand:[['x','Lake Erie'],
  mkS({id:'gr5',sn:'Brant CA',n:'Brant Conservation Area, Brantford',q:'Brant Conservation Area, 1 Ballantyne Dr, Brantford',w:['plunge','run'],sec:0,
   f:'GRCA park with river access at several places; rainbow trout listed. The Wilkes Dam is here.',c:'Not documented.',k:65,r:'Stay below the pedestrian bridge at the upstream (west) end of the park, or lures-only rules apply. No fishing within 23 m downstream of the Wilkes Dam. Fees and winter opening not confirmed.',
   src:[['GRCA: fishing conservation areas','https://grandriver.ca/outdoor-recreation/fishing/fishing-grand-river-conservation-areas'],['GRCA: routes and dams','https://www.grandriver.ca/en/outdoor-recreation/Routes-and-access-points.aspx']]}),
- ['x','Brant CA bridge',1],['x','Paris (Hwy 2)']],
-bigc:[['x','Long Point Bay'],['x','RR 21 Lynedoch',1],['x','Quance Dam']],
+ ['x','Brantford pedestrian bridge',1],['x','Paris, Hwy 2 bridge']],
+bigc:[['x','Long Point Bay'],['x','Regional Rd 21 (Lynedoch)',1],['x','Quance Dam (Delhi)']],
 otter:[['x','Lake Erie'],
  mkS({id:'o1',sn:'Port Burwell piers',n:'Port Burwell piers',q:'Port Burwell pier, Bayham, Ontario',w:['mouth'],sec:0,
   f:'Two piers on either side of the Big Otter Creek channel into Lake Erie. Fresh fish stage here before running the creek.',c:'Not documented.',k:70,r:'Lake Erie, Zone 19: rainbow trout open all year.',
@@ -830,12 +834,12 @@ otter:[['x','Lake Erie'],
  mkS({id:'o2',sn:'Port Burwell village',n:'Big Otter Creek in Port Burwell (Hurley St)',q:'Hurley Street, Port Burwell, Ontario',w:['mouth'],sec:1,
   f:'Lowest creek reach between the village and Port Burwell Provincial Park. Ontario Parks describes fishing along the creek mouth as limited.',c:'Not documented.',k:55,
   src:[['Ontario Parks: Port Burwell activities','https://www.ontarioparks.ca/park/portburwell/activities'],['Hurley St creek access','https://www.todocanada.ca/port-burwell-provincial-park-2-5-km-long-beach-paradise-you-cant-miss/amp/']]}),
- ['x','Hwy 19'],['x','Vienna'],['x','Tillsonburg line',2],['x','Black’s Dam']],
+ ['x','Hwy 19'],['x','Vienna'],['x','Tillsonburg',2],['x','Black’s Dam']],
 spencer:[['x','Cootes Paradise'],
  mkS({id:'p1',sn:'Below Cootes Dr',n:'Spencer below the Cootes Dr bridge (RBG)',q:'Cootes Drive bridge over Spencer Creek, Dundas',w:['marsh'],sec:0,
   f:'Slow lower creek into Cootes Paradise marsh. RBG allows fishing only at trail access points.',c:'Not documented.',k:55,
   src:[['RBG: can I fish?','https://www.rbg.ca/?p=1764'],['HCA: Lower Spencer','https://conservationhamilton.ca/wp-content/uploads/2017/01/Lower-Spencer-Fact-sheet.pdf']]}),
- ['x','Cootes Dr (Hwy 102)',1],
+ ['x','Hwy 102 (Cootes Dr)',1],
  mkS({id:'p2',sn:'HCA restored reach',n:'Lower Spencer trail, Thorpe St to Cootes Dr',q:'Spencer Creek Trail, Thorpe Street, Dundas',w:['pool','run'],sec:1,
   f:'HCA dug new pools and spawning beds here in 2018 to restore bends; salmon habitat near Thorpe St.',c:'Not documented.',k:80,
   src:[['Hamilton Spectator: restoration','https://www.pressreader.com/canada/the-hamilton-spectator/20181201/281629601336283'],['HCA project summary','https://conservationhamilton.ca/lower-spencer-fish-habitat-restoration-project-summary/']]}),
@@ -875,25 +879,27 @@ function drawStrip(){
   const W=spFig.clientWidth||360,H=spFig.clientHeight||540,n=items.length,cx=Math.round(W*0.46);
   const Y=i=>H-24-i*(H-48)/(n-1),X=i=>cx+(i%2?7:-7);
   const multi=r.s.length>1,LET=i=>String.fromCharCode(65+i);
+  const wrapT=(t,x,y,fs,fw,c)=>{let L=[t];if(t.length>18){const w=t.split(' ');let best=null;for(let j=1;j<w.length;j++){const a=w.slice(0,j).join(' '),b=w.slice(j).join(' '),d=Math.max(a.length,b.length);if(!best||d<best[0])best=[d,a,b]}if(best)L=[best[1],best[2]]}
+    return `<text x="${x}" y="${y+4-(L.length-1)*fs*0.55}" text-anchor="end" font-size="${fs}" font-weight="${fw}" fill="${c}" font-family="Inter">${L.map((l,j)=>`<tspan x="${x}" dy="${j?fs*1.1:0}">${esc(l)}</tspan>`).join('')}</text>`};
   const colOf=(sc,nf)=>{const o=regStatus(r.s[sc][1],T).open;return nf?'var(--mute)':o===true?'var(--slate)':o===false?'var(--red)':'var(--amber)'};
-  let sec=0,nf=false,segs='',marks='',k=0;const runs=[{sec:0,a:0}];
+  let sec=0,nf=false,out=false,segs='',marks='',k=0;const runs=[{sec:0,a:0}];
   items.forEach((it,i)=>{
-    if(it[0]==='x'){if(it[2]!=null&&it[2]!==sec){runs[runs.length-1].b=i;sec=it[2];runs.push({sec,a:i})}nf=!!it[3]}
-    if(i<n-1)segs+=`<line x1="${X(i)}" y1="${Y(i)}" x2="${X(i+1)}" y2="${Y(i+1)}" stroke="${colOf(sec,nf)}" stroke-width="8" stroke-linecap="round"${nf?' stroke-dasharray="2 9"':''}/>`;
+    if(it[0]==='x'){if(it[2]!=null&&(i===0||out)){sec=it[2];runs[0].sec=sec;runs[0].a=i}else if(it[2]!=null&&it[2]!==sec){runs[runs.length-1].b=i;sec=it[2];runs.push({sec,a:i})}out=it[3]==='out';nf=!!it[3]&&!out}
+    if(i<n-1)segs+=out?`<line x1="${X(i)}" y1="${Y(i)}" x2="${X(i+1)}" y2="${Y(i+1)}" stroke="var(--mute)" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"/>`:`<line x1="${X(i)}" y1="${Y(i)}" x2="${X(i+1)}" y2="${Y(i+1)}" stroke="${colOf(sec,nf)}" stroke-width="8" stroke-linecap="round"${nf?' stroke-dasharray="2 9"':''}/>`;
   });
   runs[runs.length-1].b=n-1;
   items.forEach((it,i)=>{
     const x=X(i),y=Y(i);
     if(it[0]==='x'){const bd=it[2]!=null;
-      marks+=bd?`<line x1="${x-17}" y1="${y}" x2="${x+17}" y2="${y}" stroke="var(--ink)" stroke-width="3"/><text x="${x-23}" y="${y+4}" text-anchor="end" font-size="12" font-weight="650" fill="var(--ink)" font-family="Inter">${esc(it[1])}</text>`
-        :`<line x1="${x-11}" y1="${y}" x2="${x+11}" y2="${y}" stroke="var(--mute)" stroke-width="1.2"/><text x="${x-17}" y="${y+4}" text-anchor="end" font-size="11" fill="var(--mute)" font-family="Inter">${esc(it[1])}</text>`}
+      marks+=bd?`<line x1="${x-17}" y1="${y}" x2="${x+17}" y2="${y}" stroke="var(--ink)" stroke-width="3"/>${wrapT(it[1],x-23,y,12,'650','var(--ink)')}`
+        :`<line x1="${x-11}" y1="${y}" x2="${x+11}" y2="${y}" stroke="var(--mute)" stroke-width="1.2"/>${wrapT(it[1],x-17,y,11,'400','var(--mute)')}`}
     else{k++;const s=spStat(rid,it[1],T),c=s.open===true?'var(--slate)':s.open===false?'var(--red)':'var(--amber)';
       marks+=`<circle cx="${x}" cy="${y}" r="12" fill="var(--surf)" stroke="${c}" stroke-width="3"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)" font-family="Inter">${k}</text><text x="${x+20}" y="${y+4}" font-size="13" font-weight="600" fill="var(--ink)" font-family="Inter">${esc(it[1].sn)}</text>`}
   });
   if(multi)runs.forEach(u=>{const y1=Y(u.a),y2=Y(u.b),c=colOf(u.sec,false),m=u.a===u.b?y1-14:(y1+y2)/2;
     marks+=(u.a===u.b?'':`<path d="M14 ${y1-3} L8 ${y1-3} L8 ${y2+3} L14 ${y2+3}" fill="none" stroke="${c}" stroke-width="2"/>`)+`<circle cx="8" cy="${m}" r="9" fill="${c}"/><text x="8" y="${m+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Inter">${LET(u.sec)}</text>`});
   spFig.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Schematic of ${esc(r.n)} with spots and regulation boundaries">${segs}${marks}</svg>`;
-  document.getElementById('spSecs').innerHTML=r.s.map((x,i)=>{const st=regStatus(x[1],T);return`<li><b style="background:${colOf(i,false)}">${multi?LET(i):'•'}</b><span>${esc(x[0])} <span class="m">· ${st.open===true?'open':st.open===false?'closed':'check'} ${esc(SH?SH.when:'today')}</span></span></li>`}).join('');
+  document.getElementById('spSecs').innerHTML=r.s.map((x,i)=>{const st=regStatus(x[1],T);return`<li><b style="background:${colOf(i,false)}">${multi?LET(i):'•'}</b><span>${esc(x[0])} <span class="m">· ${st.open===true?'open':st.open===false?'closed':'check'} ${esc(SH?SH.when:'today')}</span>${x[2]?`<br><small class="m">${esc(x[2])}</small>`:''}</span></li>`}).join('');
 }
 const roS=new ResizeObserver(()=>{if(!vS.hidden)drawStrip()});roS.observe(spFig);
 function renderSpots(){
@@ -1270,7 +1276,7 @@ applySpecies();
 const REPSEC={'Score breakdown':'score','Target water, ranked':'water','Presentation':'bait','Terminal tackle':'tackle','Adjustment sequence if no strikes':'tackle','Regulatory and site notes':'rules'};
 const repEl=document.getElementById('rep'),VIEWS=['home','plan','score','water','bait','tackle','rules','spots','rig','best','highlights'];
 const curView=()=>{const h=location.hash.slice(1);return VIEWS.includes(h)?h:h==='conditions'?'plan':'home'};
-function applySec(){const v=curView();for(const c of repEl.children){const h=c.querySelector('h2');const sec=c.classList.contains('hero')?'hero':h?REPSEC[h.textContent.trim()]||'rules':'rules';c.hidden=v==='plan'?sec!=='hero':v==='score'?!(sec==='hero'||sec==='score'):sec!==v}}
+function applySec(){const v=curView();for(const c of repEl.children){const h=c.querySelector('h2');const sec=c.dataset.sec?c.dataset.sec:c.classList.contains('hero')?'hero':h?REPSEC[h.textContent.trim()]||'rules':'rules';c.hidden=v==='plan'?sec!=='hero':v==='score'?!(sec==='hero'||sec==='score'):sec!==v}}
 const repObs=new MutationObserver(applySec);repObs.observe(repEl,{childList:true});
 function route(){
   const v=curView(),hub=v==='best'||v==='highlights'||v==='home'||v==='rig',sec=['score','water','bait','tackle','rules'].includes(v);
@@ -1283,7 +1289,7 @@ function route(){
     document.documentElement.dataset.sp=v==='home'?'home':'hub';fishEl.style.display=v==='home'?'':'none';if(v==='home')fishEl.innerHTML=SH_FISH;
     spNav.querySelectorAll('[data-sp]').forEach(b=>b.setAttribute('aria-pressed','false'));
     document.getElementById('ttl').textContent=v==='home'?'Trout Oracle':v==='best'?'Best fish today':v==='rig'?'Float rig':'Spot highlights';
-    document.getElementById('kick').textContent=v==='home'?'Steelhead and trout conditions · western Lake Ontario and eastern Lake Erie tributaries · Version 2.5':v==='rig'?'Trout Oracle · Float setup for steelhead and lake-run trout · southern Ontario':'Trout Oracle · '+(v==='best'?'All five fish tabs, ranked':'Public spots with good odds for each fish')+' · uses the date, time and readings on the Plan tab';document.title=v==='home'?'Trout Oracle':'Trout Oracle · '+(v==='best'?'Best fish today':v==='rig'?'Float rig':'Spot highlights');
+    document.getElementById('kick').textContent=v==='home'?'Steelhead and trout conditions · western Lake Ontario and eastern Lake Erie tributaries · Version 2.6':v==='rig'?'Trout Oracle · Float setup for steelhead and lake-run trout · southern Ontario':'Trout Oracle · '+(v==='best'?'All five fish tabs, ranked':'Public spots with good odds for each fish')+' · uses the date, time and readings on the Plan tab';document.title=v==='home'?'Trout Oracle':'Trout Oracle · '+(v==='best'?'Best fish today':v==='rig'?'Float rig':'Spot highlights');
     hubBar.hidden=v==='home'||v==='rig';document.getElementById('t-back').hidden=v==='home';if(v==='home')renderStatus();else if(v==='best')renderBest();else if(v==='rig')renderRig();else renderHi();
   }else{applySpecies();if(v==='spots')renderSpots()}
 }
@@ -1391,6 +1397,51 @@ function renderRig(){
  document.getElementById('rgNotes').innerHTML=notes.map(t=>'<li>'+t+'</li>').join('');
 }
 rgEls.forEach(e=>e.addEventListener('input',renderRig));
+// ---- park search: type a park, get its river stretch ----
+const pkQ=document.getElementById('pkQ'),pkRes=document.getElementById('pkRes');
+const norm=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’']/g,'');
+function pkIndex(){const m=new Map();for(const k of ORDER){const RV=TR[k].rivers||SH_RIVERS,SPS=TR[k].spots||SH_SPOTS;
+  for(const r of RV){(SPS[r.id]||[]).forEach(x=>{if(x[0]!=='s')return;const sp=x[1],key=r.id+':'+sp.id;let e=m.get(key);if(!e){e={r,sp,ks:[]};m.set(key,e)}if(!e.ks.includes(k))e.ks.push(k)})}}
+ return [...m.values()]}
+function renderPk(){const q=norm(pkQ.value).trim();if(q.length<2){pkRes.innerHTML='';return}
+ const T=SH?SH.T:new Date(),when=SH?SH.when:'today';
+ const hits=pkIndex().filter(e=>norm(e.sp.n+' '+e.sp.sn+' '+e.r.n+' '+e.sp.q).includes(q)).slice(0,8);
+ pkRes.innerHTML=hits.length?hits.map(e=>{const sc=e.r.s[e.sp.sec],st=regStatus(sc[1],T),c=st.open===true?'var(--slate)':st.open===false?'var(--red)':'var(--amber)';
+  return `<article class="pkc"><h3>${esc(e.sp.n)}</h3><p>${esc(e.r.n)}</p>
+   <p><span class="sl" style="background:${c}">${e.r.s.length>1?String.fromCharCode(65+e.sp.sec):'•'}</span>Stretch: <b>${esc(sc[0])}</b> <span class="m">· ${st.open===true?'open':st.open===false?'closed':'check'} ${esc(when)}</span></p>
+   <p class="m">Fish tabs: ${e.ks.map(k=>TR[k].nm).join(', ')}</p>
+   <div class="acts"><button type="button" class="btn" data-pkmap="${e.ks.join(',')}:${e.r.id}:${e.sp.id}">Show on map</button><button type="button" class="btn" data-pkplan="${e.ks.join(',')}:${e.r.id}:${e.sp.sec}">Assess conditions here</button><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.sp.q)}" target="_blank" rel="noopener">Google Maps</a></div></article>`}).join('')
+  :'<p class="sub" style="margin:0">No park by that name in the app. Try part of the name.</p>'}
+pkQ.addEventListener('input',renderPk);
+pkRes.addEventListener('click',e=>{const a=e.target.closest('[data-pkmap]'),b=e.target.closest('[data-pkplan]');if(!a&&!b)return;
+ const [k,rid,x]=(a||b).dataset[a?'pkmap':'pkplan'].split(':');const ks=k.split(',');
+ const cur=ks.includes(SP)?SP:ks[0];if(cur!==SP)setSpecies(cur);
+ if(a){spSel.value=rid;try{localStorage.setItem(spotKey(),rid)}catch(er){}if(location.hash!=='#spots')location.hash='#spots';else renderSpots();setTimeout(()=>{renderSpots();const c=document.getElementById('sp-'+x);if(c)c.scrollIntoView({behavior:'smooth',block:'start'})},60)}
+ else{rSel.value=rid;fillSect();sSel.value=x;build();location.hash='#plan';window.scrollTo(0,0)}});
+// ---- score by hour across the chosen window ----
+function hourlyScores(){
+ const mk=(d,t)=>{const[y,mo,dd]=(d||'').split('-').map(Number),[hh,mi]=(t||'').split(':').map(Number);return y&&!isNaN(hh)?new Date(y,mo-1,dd,hh,mi||0):null};
+ const S=mk(fD.value,fS.value),E=mk(fD.value,fE.value);if(!S||!E||E<=S)return null;
+ const keep={SH,fs:fS.value,fe:fE.value,ph:tIn.placeholder,st:JSON.parse(JSON.stringify(st))},out=[];
+ try{for(let t=new Date(S);t<E;t=new Date(t.getTime()+HR)){const u=new Date(Math.min(t.getTime()+HR,E.getTime()));if(u.getDate()!==t.getDate()&&u.getHours()+u.getMinutes()>0)break;
+   fS.value=hm(t);fE.value=u.getHours()===0&&u.getMinutes()===0?'23:59':hm(u);DRY=true;LAST=null;build();DRY=false;if(LAST)out.push({t,sc:LAST.sc,rating:LAST.rating})}}
+ finally{DRY=false;SH=keep.SH;fS.value=keep.fs;fE.value=keep.fe;tIn.placeholder=keep.ph;st=keep.st}
+ return out}
+function drawHourly(){
+ const old=repEl.querySelector('.hrc');if(old)old.remove();
+ const H=hourlyScores();if(!H||H.length<2)return;
+ const W=360,Ht=170,L=26,R=8,top=22,bot=28,bw=(W-L-R)/H.length,best=Math.max(...H.map(h=>h.sc));
+ const y=v=>top+(Ht-top-bot)*(1-v/10);const col=h=>h.rating==='Closed'?'var(--red)':h.sc>=7.5?'var(--ok,#2f8f5b)':h.sc>=5?'var(--slate)':'var(--amber)';
+ let g='';for(const v of [0,5,7.5,10]){g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)" stroke-width="1"${v===0?'':' stroke-dasharray="3 4"'}/><text x="${L-5}" y="${y(v)+4}" text-anchor="end" font-size="10" fill="var(--mute)" font-family="Inter">${v}</text>`}
+ const step=Math.ceil(H.length/8);
+ H.forEach((h,i)=>{const x=L+i*bw+bw*0.15,w=bw*0.7,yy=y(Math.max(h.sc,0.15));
+  g+=`<rect x="${x.toFixed(1)}" y="${yy.toFixed(1)}" width="${w.toFixed(1)}" height="${(y(0)-yy).toFixed(1)}" rx="3" fill="${col(h)}"${h.sc===best?'':' opacity=".78"'}/>`;
+  if(H.length<=12||h.sc===best)g+=`<text x="${(x+w/2).toFixed(1)}" y="${(yy-5).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="${h.sc===best?700:500}" fill="var(--ink)" font-family="Inter">${h.sc.toFixed(1)}</text>`;
+  if(i%step===0){const hr=h.t.getHours(),lab=(hr%12||12)+(hr<12?' AM':' PM');g+=`<text x="${(x+w/2).toFixed(1)}" y="${Ht-10}" text-anchor="middle" font-size="10.5" fill="var(--mute)" font-family="Inter">${lab}</text>`}});
+ const lb=d=>{const hr=d.getHours();return (hr%12||12)+(hr<12?' AM':' PM')};const bh=[];H.forEach((h,i)=>{if(h.sc!==best)return;const p=bh[bh.length-1];if(p&&p.j===i-1){p.j=i;p.e=new Date(h.t.getTime()+HR)}else bh.push({j:i,s:h.t,e:new Date(h.t.getTime()+HR)})});const bt=bh.map(r=>r.e-r.s>HR?lb(r.s)+' to '+lb(r.e):lb(r.s)).join(', ');
+ const d=document.createElement('div');d.className='blk hrc';d.dataset.sec='hero';
+ d.innerHTML=`<h2>Score by hour</h2><svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Score for each hour of your window">${g}</svg><p class="note">Each bar is the score for that hour, using the hourly forecast and time of day. Best: ${bt} (${best.toFixed(1)}). Bars at 7.5 or more are High, 5 to 7.5 Moderate.</p>`;
+ const hero=repEl.querySelector('.hero');if(hero&&hero.nextSibling)repEl.insertBefore(d,hero.nextSibling);else repEl.appendChild(d);applySec()}
 addEventListener('hashchange',route);
 route();
 
