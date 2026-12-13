@@ -101,3 +101,62 @@ Catch logs (date, river, section, water temp, clarity, fish caught) would let th
 | Float size picked for a depth and current (3 g slow, 4 g walking, 6 g fast; -1 g under 4 ft, +1 g from 8 ft, +2 g past 11 ft; kept to 2 to 8 g); dropper count by depth; dropper spacing 4, 3 or 2 in by current; bulk position by current | Judgment within the sourced ranges above |
 
 The steelhead Tackle tab still lists 1/0 and #1 hooks for 4 to 6 in plastic pink worms. Those sizes come from Pacific Northwest guides; no Ontario source for plastic-worm hook size was found.
+
+## Situational bait, colour and size rules
+
+Status: **Sourced** = a source states the rule. **Direction sourced** = sources give the direction (bigger, brighter, duller), but the exact step or cut-off is judgment. **Judgment** = no source found. **Not Ontario** = the only source is from outside the Great Lakes.
+
+Sources: [NYSDEC Lake Ontario tributaries](https://dec.ny.gov/things-to-do/freshwater-fishing/places-to-fish/great-lakes-niagara-river-st-lawrence-river/steelhead-fishing-lake-ontario-tributaries) · [Ontario OUT of DOORS](https://oodmag.com/?p=3026) · [In-Fisherman, Straw: colour code](https://www.in-fisherman.com/editorial/steelhead-color-code/465872) · [In-Fisherman, Straw: colour](https://www.in-fisherman.com/editorial/steelhead-and-that-color-thing/153862) · [Wired2fish, Petrou](https://www.wired2fish.com/trout/matching-the-hatch-to-catch-fall-browns-and-steelhead-trout) · [Wired2fish, Ontario feeders (Whalen)](https://www.wired2fish.com/trout/ontarios-great-lakes-feeder-rivers-and-streams-are-loaded-with-spawning-trout) · [OnTheWater, Lake Ontario browns](https://onthewater.com/the-giant-brown-trout-of-lake-ontario) · [OnTheWater, Lake Erie tributaries (PA FBC)](https://onthewater.com/steelhead-techniques-for-lake-erie-tributaries) · [TroutBeads hook guide](https://fishingworld.ca/products/troutbeads-bead-hooks) · [Outdoor Canada](https://www.outdoorcanada.ca/how-to-go-after-ontario-steelhead-all-season-long-including-winter/4/) · [Northwest Fishing Reports: pink worms](https://northwestfishingreports.com/Articles/Details/645)
+
+### Steelhead
+
+| Rule in the app | Status | Source |
+|---|---|---|
+| Beads are the main bait; size range 6 to 10 mm | Sourced | NYSDEC (beads 6 to 10 mm) |
+| Switch to a worm when visibility is under 2 ft, in heavy rain, or in high or rising coloured water | Direction sourced | Ontario OUT of DOORS: high water after rain, "go big and bright"; Wired2fish: brighter or larger after heavy rain. Picking a pink worm for this is judgment |
+| Pink worm 4 in, or 5 to 6 in for high or muddy water; bubblegum or hot pink | Not Ontario | Northwest Fishing Reports (Pacific Northwest). NYSDEC only says small plastic worms are popular |
+| Worm hooks: #1 for a 4 in worm, 1/0 for 5 to 6 in | Not Ontario | Pacific Northwest guides |
+| Bead base size: 8 to 10 mm in the fall run (salmon eggs), 6 to 8 mm otherwise | Judgment | Inside the NYSDEC 6 to 10 mm range; tying size to salmon eggs is not sourced |
+| Bead size up 2 steps under 1 ft visibility, up 1 at 1 to 2 ft | Direction sourced | Ontario OUT of DOORS (big in high water); Wired2fish; OnTheWater (larger beads get noticed in stained water) |
+| Bead size down 1 in clear water with sun | Direction sourced | Wired2fish (smaller and natural in low, clear water); Ontario OUT of DOORS (downsize in low, clear water) |
+| Bead size down 1 under 4 °C; 6 mm in clear water in January and February | Judgment | |
+| Colour under 2 ft visibility: fluorescent orange first, then hot pink or chartreuse | Direction sourced | Straw: bright colours and glow under 2 ft visibility, chartreuse and yellow in stained water; most fish on bright orange in cloudy water. Orange first is judgment |
+| Colour at 2 to 4 ft: orange or pink; chartreuse in green water | Direction sourced | Straw: try fluorescent chartreuse in green water |
+| Colour in clear water: peach, pale orange, natural; duller on bright days | Sourced | Straw: dull or flat colours on bright days in clear water; Wired2fish: natural colours in low, clear water |
+| Spring colours: pale yellow, light orange or peach (steelhead and sucker eggs) | Judgment | |
+| Low-light colour in clear water: light orange, peach | Judgment | |
+| Hook size by bead size | Sourced | TroutBeads hook guide |
+| Bead pegged 1½ to 2 in above the hook | Sourced | Great Lakes Angler (Bedford); In-Fisherman (Straw) |
+| Leader by visibility: 6 lb 30 in (clear), 8 lb 24 in, 8 to 10 lb 18 to 24 in, 10 lb 18 in (under 1 ft or high water) | Direction sourced | Outdoor Canada: 6 to 10 lb, 18 to 30 in; NYSDEC: 6 to 8 lb; lighter in clear water (Wired2fish, Ontario OUT of DOORS). The steps are judgment |
+| Shot bulked in high or rising water, spread out otherwise | Sourced | Great Lakes Angler (Robson): stacked pattern for fast water |
+| No-strike sequence: depth, drift speed, then size down and duller in clear water, or brighter and bigger in coloured water | Direction sourced | Same sources as the size and colour rules. The order is judgment |
+
+### Lake-run brown trout
+
+| Rule in the app | Status | Source |
+|---|---|---|
+| Bead 6 mm clear, 6 to 8 mm at 2 to 4 ft, 10 to 12 mm at 1 to 2 ft, 12 mm under 1 ft or high water | Direction sourced | OnTheWater: 6 to 7 mm and 10 to 12 mm, larger for high or stained water. The 8 and 14 mm steps are judgment |
+| Colours: peach in clear water; chartreuse, orange, peach at 1 to 2 ft; chartreuse under 1 ft | Sourced (peach, chartreuse) | OnTheWater: peach like natural eggs; chartreuse or brighter in stained or high water. Cream and washed-out pink are judgment |
+| Blue eggs after snow | Sourced | OnTheWater |
+| High water: spawn sac or big weighted streamer | Sourced | OnTheWater (big weighted streamers in murky water); PA FBC via OnTheWater (egg sacs best in murky water) |
+| Streamer colours olive, brown, black | Sourced | OnTheWater (Woolly Buggers in olive, brown, black) |
+| Sac colour chartreuse or orange in high water | Judgment | |
+| Clear water secondary: egg sac with a few eggs for finicky fish | Sourced | OnTheWater |
+| In-line spinner #3 to #4, blue-silver, black-gold, black-red, blue-pink | Sourced (Ontario) | Wired2fish: Jesse Whalen, Cambridge, Ontario. **Corrected** in Version 2.8 (colours were gold/orange, silver/blue, black/chartreuse) |
+| Nightcrawler on a #8 to #10 hook | Sourced (Ontario) | Wired2fish (Whalen). "Under a slip float" was removed in Version 2.8: not in the source |
+| Stonefly nymph in cold water or winter; Woolly Bugger otherwise | Sourced | OnTheWater (stonefly nymphs in fall and winter) |
+| Bead pegged 2 to 3 in above the hook | Sourced | OnTheWater |
+| Leader 6 lb clear to 10 to 12 lb muddy | Direction sourced | OnTheWater: 6 to 12 lb, as light as you can. Steps are judgment |
+| Mainline 10 to 12 lb mono | Judgment | Whalen uses 30 lb braid with an 8 lb fluorocarbon leader |
+
+### Resident brown, brook and rainbow trout
+
+| Rule in the app | Status | Source |
+|---|---|---|
+| Baits and lures listed for each species | Sourced (Ontario) | Ontario.ca species pages |
+| Brook trout: natural bait in high water, flies as the water warms | Sourced (Ontario) | Ontario.ca brook trout page |
+| Rainbow trout: dry fly floated downstream; also spinners, plugs, salmon-egg bait, yarn flies, spoons, worms | Sourced (Ontario) | Ontario.ca rainbow trout page |
+| Brown trout: dries for rising fish, streamers and nymphs on the Grand tailwater | Sourced (Ontario) | Drift Outfitters |
+| Which of those to pick for high water, stained water, bright sun or cold water | Judgment | Ontario pages list the baits but do not tie them to clarity or light |
+| "Bright in coloured water", "dark streamer in high water", "natural, drab in clear sun" | Direction sourced | Same direction as the steelhead colour sources (Straw, Wired2fish) |
+| Rod 7 ft light, line 4 to 8 lb | Sourced (Ontario) | Ontario.ca brook trout guide; reused for browns and rainbows (no Ontario source gives separate tackle) |
