@@ -23,7 +23,11 @@ Every rule that turns inputs into outputs, the source behind it, and whether it 
 | Whitemans Robinson Rd to Cleaver Sideroad: lures only, brown or rainbow S-1 C-1 over 50 cm | Sourced | Zone 16 |
 | No fishing within 23 m below a dam, weir or fishway | Sourced | Ontario general rule |
 | Etobicoke, Speed, Eramosa, Conestogo: zone-wide rules | Sourced (no exception rows on the Zone 16 page) | Zone 16 |
-| All 2027 dates show "unverified" | Kept on purpose until the 2027 summary is out | |
+| 2027 seasons: same as 2026 for every Zone 16 section; 2028 shows "unverified" | **Changed** (Dec 17, 2026; 2027 was unverified) | [Fishing notices and updates](https://www.ontario.ca/page/fishing-notices-and-updates): the 2027 change list covers Zones 6, 7, 8, 14 and 15 only |
+| Credit Hwy 407 to Norval Dam (includes Eldorado Park, Churchville): zone-wide rainbow season, closes Sep 30 | **Changed** (section was "Above Hwy 407"; now ends at Norval Dam with an Eldorado note) | Zone 16 (extended season ends at the south side of the Hwy 407 bridge) |
+| Credit steelhead upper limit: Norval Dam | **Changed** (new) | [Credit River fisheries management plan, draft 2013](https://iwffc.ca/?p=1262): Norval Dam kept as the barrier, Streetsville fishway open; [Mississauga fisheries guide](https://www.visitmississauga.ca/wp-content/uploads/2021/07/fisheries.pdf) |
+| Bronte Hwy 407 to Progreston CPR: sanctuary Jan 1 to opener and Oct 1 to Dec 31 | **Changed** (note added; season was already correct) | Zone 16 |
+| Steelhead upper limits on other rivers | Not shown | No official source confirms them (Grindstone, Bronte, Spencer, Humber, Grand, Big Creek, Sixteen Mile, Big Otter, Etobicoke) |
 
 The Ontario site is blocked from this session's network, so the Zone 16 check above was read through a fetch tool that paraphrases. Dates, limits and boundaries matched, but the page was not read word for word.
 
