@@ -1,4 +1,4 @@
-# Trout Oracle rule review (Dec 12, 2026)
+# Trout Oracle rule review (Dec 12, 2026; regulations rechecked Dec 17, 2026 against the 2027 summary)
 
 Every source was also checked for fit with southern Ontario trout. Steelhead and lake-run brown rules use Lake Ontario and Great Lakes sources (NYSDEC, Great Lakes Angler, Wired2fish, In-Fisherman, OnTheWater). Sources built on ocean-run fish or other regions were replaced: the USFWS steelhead and rainbow model, Maryland DNR and the Orvis West Coast steelhead lesson.
 
@@ -17,19 +17,23 @@ Every rule that turns inputs into outputs, the source behind it, and whether it 
 | Credit above Old Baseline: lures only, 1 barbless hook, all trout released, sanctuary Oct 1 to Dec 31 to Hwy 9 | Sourced | Zone 16 |
 | Humber and tributaries above Eglinton: brook, brown, rainbow combined S-2 C-1 | **Changed** (was missing) | Zone 16 |
 | Humber above Hwy 407: sanctuary Jan 1 to opener and Oct 1 to Dec 31 | **Changed** (note added; season was already correct) | Zone 16 |
-| Grand Paris to Brantford: lures only, trout S-0 C-0, sanctuary Mar 1 to opener | Sourced | Zone 16 |
+| Grand Paris to Brantford: lures only, 1 barbless hook; brown, rainbow, northern pike, smallmouth bass and walleye S-0 C-0; sanctuary Mar 1 to opener | **Changed** (sanctuary and other species now shown in the app note) | Zone 16 (2027) |
 | Grand Brantford to Lake Erie: brown and rainbow combined S-1 C-0, Oct 1 to Dec 31 | Sourced | Zone 16 |
 | Grand, Penman's Dam to William St bridge (Paris): sanctuary Oct 1 to Nov 30 | **Changed** (note added). Where it sits relative to the Paris to Brantford section is not verified | Zone 16 |
 | Whitemans Robinson Rd to Cleaver Sideroad: lures only, brown or rainbow S-1 C-1 over 50 cm | Sourced | Zone 16 |
+| Whitemans Creek and tributaries, East Quarter Town Line Rd to the Grand: sanctuary Jan 1 to opener and Oct 1 to Dec 31 | **Changed** (app said tributaries only) | Zone 16 (2027) |
+| Grand tailwater lures only, 1 barbless hook, trout S-0 C-0: Second Line to Scotland St (Fergus); Tower St (Fergus) to Bissell Dam (Elora); 100 m below the Elora Gorge CA south boundary bridge to 100 m above Hwy 86, with 100 m gaps either side of the Pilkington 8th Line bridge and the Pilkington and Woolwich township line | **Changed** (Tower St to Bissell Dam was missing; Elora Gorge CA moved to zone-wide water) | Zone 16 (2027); street positions from OpenStreetMap |
+| Lake Ontario (Bronte pier): rainbow trout open all year S-2 C-1, brown trout open all year S-5 C-2 | **Changed** (note added) | [Zone 20](https://www.ontario.ca/document/ontario-fishing-regulations-summary/fisheries-management-zone-20) |
+| Lake Erie (Port Burwell, Port Maitland): rainbow and brown trout open all year S-5 C-2 | Sourced | [Zone 19](https://www.ontario.ca/document/ontario-fishing-regulations-summary/fisheries-management-zone-19) |
 | No fishing within 23 m below a dam, weir or fishway | Sourced | Ontario general rule |
 | Etobicoke, Speed, Eramosa, Conestogo: zone-wide rules | Sourced (no exception rows on the Zone 16 page) | Zone 16 |
-| 2027 seasons: same as 2026 for every Zone 16 section; 2028 shows "unverified" | **Changed** (Dec 17, 2026; 2027 was unverified) | [Fishing notices and updates](https://www.ontario.ca/page/fishing-notices-and-updates): the 2027 change list covers Zones 6, 7, 8, 14 and 15 only |
+| 2027 seasons: same as 2026 for every section; 2028 shows "unverified" | **Sourced** (Dec 17, 2026: every row read on the 2027 Zone 16, 19 and 20 pages, which ontario.ca labels effective Jan 1, 2027) | [Fishing notices and updates](https://www.ontario.ca/page/fishing-notices-and-updates): the 2027 change list covers Zones 6, 7, 8, 14 and 15 only |
 | Credit Hwy 407 to Norval Dam (includes Eldorado Park, Churchville): zone-wide rainbow season, closes Sep 30 | **Changed** (section was "Above Hwy 407"; now ends at Norval Dam with an Eldorado note) | Zone 16 (extended season ends at the south side of the Hwy 407 bridge) |
 | Credit steelhead upper limit: Norval Dam | **Changed** (new) | [Credit River fisheries management plan, draft 2013](https://iwffc.ca/?p=1262): Norval Dam kept as the barrier, Streetsville fishway open; [Mississauga fisheries guide](https://www.visitmississauga.ca/wp-content/uploads/2021/07/fisheries.pdf) |
 | Bronte Hwy 407 to Progreston CPR: sanctuary Jan 1 to opener and Oct 1 to Dec 31 | **Changed** (note added; season was already correct) | Zone 16 |
 | Steelhead upper limits on other rivers | Not shown | No official source confirms them (Grindstone, Bronte, Spencer, Humber, Grand, Big Creek, Sixteen Mile, Big Otter, Etobicoke) |
 
-The Ontario site is blocked from this session's network, so the Zone 16 check above was read through a fetch tool that paraphrases. Dates, limits and boundaries matched, but the page was not read word for word.
+Dec 17, 2026: the 2027 Zone 16, 19 and 20 pages and the general regulations page were read word for word in a browser. No date or limit for any water in the app changed from 2026.
 
 ## Steelhead
 
